@@ -242,9 +242,11 @@ export enum Range {
 export declare const RangeSchema: GenEnum<Range>;
 
 /**
- * Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*;
- * tenant combina por bucket los nodos activos del tenant. workload_id acepta
- * WORKLOAD_* y tambien FLOWS_* y CONNECT_LATENCY_*, con el mismo significado
+ * Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*
+ * (incluidos FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_* y
+ * NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combina por bucket los nodos activos
+ * del tenant. workload_id acepta WORKLOAD_* y tambien FLOWS_ALLOWED,
+ * FLOWS_DENIED, FLOWS_DENY_RATE y CONNECT_LATENCY_*, con el mismo significado
  * pero medidos en el nodo de la carga sobre su puerto. Otra combinacion
  * devuelve InvalidArgument.
  *
@@ -399,6 +401,78 @@ export enum Metric {
    * @generated from enum value: WORKLOAD_DIAL_ERRORS = 18;
    */
   WORKLOAD_DIAL_ERRORS = 18,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_TCP_ALLOWED = 19;
+   */
+  FLOWS_TCP_ALLOWED = 19,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_TCP_DENIED = 20;
+   */
+  FLOWS_TCP_DENIED = 20,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_UDP_ALLOWED = 21;
+   */
+  FLOWS_UDP_ALLOWED = 21,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_UDP_DENIED = 22;
+   */
+  FLOWS_UDP_DENIED = 22,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_ICMP_ALLOWED = 23;
+   */
+  FLOWS_ICMP_ALLOWED = 23,
+
+  /**
+   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: FLOWS_ICMP_DENIED = 24;
+   */
+  FLOWS_ICMP_DENIED = 24,
+
+  /**
+   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: NODE_N2X_TCP_BYTES = 25;
+   */
+  NODE_N2X_TCP_BYTES = 25,
+
+  /**
+   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: NODE_N2X_UDP_BYTES = 26;
+   */
+  NODE_N2X_UDP_BYTES = 26,
+
+  /**
+   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * buf:lint:ignore ENUM_VALUE_PREFIX
+   *
+   * @generated from enum value: NODE_N2X_ICMP_BYTES = 27;
+   */
+  NODE_N2X_ICMP_BYTES = 27,
 }
 
 /**

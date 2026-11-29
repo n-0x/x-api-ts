@@ -674,6 +674,18 @@ export declare type NodeQuery = Message<"n0x.signed.v1.NodeQuery"> & {
      */
     value: NodeFlowTapQuery;
     case: "flowTap";
+  } | {
+    /**
+     * @generated from field: n0x.signed.v1.NodeDiagnosticsQuery diagnostics = 15;
+     */
+    value: NodeDiagnosticsQuery;
+    case: "diagnostics";
+  } | {
+    /**
+     * @generated from field: n0x.signed.v1.NodeLogsQuery logs = 16;
+     */
+    value: NodeLogsQuery;
+    case: "logs";
   } | { case: undefined; value?: undefined };
 };
 
@@ -938,4 +950,86 @@ export declare type NodeFlowTapQuery = Message<"n0x.signed.v1.NodeFlowTapQuery">
  * Use `create(NodeFlowTapQuerySchema)` to create a new message.
  */
 export declare const NodeFlowTapQuerySchema: GenMessage<NodeFlowTapQuery>;
+
+/**
+ * @generated from message n0x.signed.v1.NodeDiagnosticsQuery
+ */
+export declare type NodeDiagnosticsQuery = Message<"n0x.signed.v1.NodeDiagnosticsQuery"> & {
+  /**
+   * @generated from field: bool include_processes = 1;
+   */
+  includeProcesses: boolean;
+
+  /**
+   * @generated from field: bool include_sockets = 2;
+   */
+  includeSockets: boolean;
+
+  /**
+   * @generated from field: bool include_peers = 3;
+   */
+  includePeers: boolean;
+
+  /**
+   * @generated from field: bool include_mounts = 4;
+   */
+  includeMounts: boolean;
+
+  /**
+   * @generated from field: bool include_top_ports = 5;
+   */
+  includeTopPorts: boolean;
+
+  /**
+   * @generated from field: uint32 max_processes = 6;
+   */
+  maxProcesses: number;
+};
+
+/**
+ * Describes the message n0x.signed.v1.NodeDiagnosticsQuery.
+ * Use `create(NodeDiagnosticsQuerySchema)` to create a new message.
+ */
+export declare const NodeDiagnosticsQuerySchema: GenMessage<NodeDiagnosticsQuery>;
+
+/**
+ * @generated from message n0x.signed.v1.NodeLogsQuery
+ */
+export declare type NodeLogsQuery = Message<"n0x.signed.v1.NodeLogsQuery"> & {
+  /**
+   * @generated from field: repeated string sources = 1;
+   */
+  sources: string[];
+
+  /**
+   * @generated from field: string min_level = 2;
+   */
+  minLevel: string;
+
+  /**
+   * @generated from field: int64 since_unix_ms = 3;
+   */
+  sinceUnixMs: bigint;
+
+  /**
+   * @generated from field: string contains = 4;
+   */
+  contains: string;
+
+  /**
+   * @generated from field: string workload_id = 5;
+   */
+  workloadId: string;
+
+  /**
+   * @generated from field: uint32 limit = 6;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message n0x.signed.v1.NodeLogsQuery.
+ * Use `create(NodeLogsQuerySchema)` to create a new message.
+ */
+export declare const NodeLogsQuerySchema: GenMessage<NodeLogsQuery>;
 

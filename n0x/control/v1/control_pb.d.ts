@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { NodeFlowTapQuery, NodeMetricsQuery, NodeProbeQuery, NodeReport } from "../../signed/v1/signed_pb.js";
+import type { NodeDiagnosticsQuery, NodeFlowTapQuery, NodeLogsQuery, NodeMetricsQuery, NodeProbeQuery, NodeReport } from "../../signed/v1/signed_pb.js";
 import type { ListeningPort, RegisterWorkloadFromHostRequest as RegisterWorkloadFromHostRequest$1, RegisterWorkloadFromHostResponse as RegisterWorkloadFromHostResponse$1 } from "../../workloads/v1/workloads_pb.js";
 import type { AdmitResult, AdmitWorkloadOfferRequest as AdmitWorkloadOfferRequest$1, AdmitWorkloadOfferResponse as AdmitWorkloadOfferResponse$1, RenewWorkloadOfferRequest as RenewWorkloadOfferRequest$1, RenewWorkloadOfferResponse as RenewWorkloadOfferResponse$1 } from "../../connectivity/v1/connectivity_pb.js";
 import type { Alert, Rule } from "../../alerts/v1/alerts_pb.js";
@@ -1220,6 +1220,51 @@ export declare type FlowCounters = Message<"n0x.control.v1.FlowCounters"> & {
    * @generated from field: repeated uint64 connect_latency_counts = 4;
    */
   connectLatencyCounts: bigint[];
+
+  /**
+   * @generated from field: optional uint64 tcp_allowed_total = 5;
+   */
+  tcpAllowedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 tcp_denied_total = 6;
+   */
+  tcpDeniedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 udp_allowed_total = 7;
+   */
+  udpAllowedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 udp_denied_total = 8;
+   */
+  udpDeniedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 icmp_allowed_total = 9;
+   */
+  icmpAllowedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 icmp_denied_total = 10;
+   */
+  icmpDeniedTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 tcp_bytes_total = 11;
+   */
+  tcpBytesTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 udp_bytes_total = 12;
+   */
+  udpBytesTotal?: bigint | undefined;
+
+  /**
+   * @generated from field: optional uint64 icmp_bytes_total = 13;
+   */
+  icmpBytesTotal?: bigint | undefined;
 };
 
 /**
@@ -1432,6 +1477,18 @@ export declare type AnswerNodeQueryRequest = Message<"n0x.control.v1.AnswerNodeQ
      */
     value: NodeFlowTapAnswer;
     case: "flowTap";
+  } | {
+    /**
+     * @generated from field: n0x.control.v1.NodeDiagnosticsAnswer diagnostics = 7;
+     */
+    value: NodeDiagnosticsAnswer;
+    case: "diagnostics";
+  } | {
+    /**
+     * @generated from field: n0x.control.v1.NodeLogsAnswer logs = 8;
+     */
+    value: NodeLogsAnswer;
+    case: "logs";
   } | { case: undefined; value?: undefined };
 };
 
@@ -3307,6 +3364,519 @@ export declare type QueryNodeFlowTapResponse = Message<"n0x.control.v1.QueryNode
 export declare const QueryNodeFlowTapResponseSchema: GenMessage<QueryNodeFlowTapResponse>;
 
 /**
+ * @generated from message n0x.control.v1.MemoryDetail
+ */
+export declare type MemoryDetail = Message<"n0x.control.v1.MemoryDetail"> & {
+  /**
+   * @generated from field: uint64 total_bytes = 1;
+   */
+  totalBytes: bigint;
+
+  /**
+   * @generated from field: uint64 available_bytes = 2;
+   */
+  availableBytes: bigint;
+
+  /**
+   * @generated from field: uint64 used_bytes = 3;
+   */
+  usedBytes: bigint;
+
+  /**
+   * @generated from field: uint64 swap_total_bytes = 4;
+   */
+  swapTotalBytes: bigint;
+
+  /**
+   * @generated from field: uint64 swap_used_bytes = 5;
+   */
+  swapUsedBytes: bigint;
+
+  /**
+   * @generated from field: double used_percent = 6;
+   */
+  usedPercent: number;
+};
+
+/**
+ * Describes the message n0x.control.v1.MemoryDetail.
+ * Use `create(MemoryDetailSchema)` to create a new message.
+ */
+export declare const MemoryDetailSchema: GenMessage<MemoryDetail>;
+
+/**
+ * @generated from message n0x.control.v1.ProcessInfo
+ */
+export declare type ProcessInfo = Message<"n0x.control.v1.ProcessInfo"> & {
+  /**
+   * @generated from field: uint32 pid = 1;
+   */
+  pid: number;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string user = 3;
+   */
+  user: string;
+
+  /**
+   * @generated from field: double cpu_percent = 4;
+   */
+  cpuPercent: number;
+
+  /**
+   * @generated from field: uint64 memory_rss_bytes = 5;
+   */
+  memoryRssBytes: bigint;
+
+  /**
+   * @generated from field: double memory_percent = 6;
+   */
+  memoryPercent: number;
+
+  /**
+   * @generated from field: string state = 7;
+   */
+  state: string;
+
+  /**
+   * @generated from field: string command = 8;
+   */
+  command: string;
+};
+
+/**
+ * Describes the message n0x.control.v1.ProcessInfo.
+ * Use `create(ProcessInfoSchema)` to create a new message.
+ */
+export declare const ProcessInfoSchema: GenMessage<ProcessInfo>;
+
+/**
+ * @generated from message n0x.control.v1.MountInfo
+ */
+export declare type MountInfo = Message<"n0x.control.v1.MountInfo"> & {
+  /**
+   * @generated from field: string device = 1;
+   */
+  device: string;
+
+  /**
+   * @generated from field: string mount_point = 2;
+   */
+  mountPoint: string;
+
+  /**
+   * @generated from field: string fs_type = 3;
+   */
+  fsType: string;
+
+  /**
+   * @generated from field: uint64 total_bytes = 4;
+   */
+  totalBytes: bigint;
+
+  /**
+   * @generated from field: uint64 used_bytes = 5;
+   */
+  usedBytes: bigint;
+
+  /**
+   * @generated from field: uint64 available_bytes = 6;
+   */
+  availableBytes: bigint;
+
+  /**
+   * @generated from field: double used_percent = 7;
+   */
+  usedPercent: number;
+};
+
+/**
+ * Describes the message n0x.control.v1.MountInfo.
+ * Use `create(MountInfoSchema)` to create a new message.
+ */
+export declare const MountInfoSchema: GenMessage<MountInfo>;
+
+/**
+ * @generated from message n0x.control.v1.SocketSummary
+ */
+export declare type SocketSummary = Message<"n0x.control.v1.SocketSummary"> & {
+  /**
+   * @generated from field: uint32 tcp_established = 1;
+   */
+  tcpEstablished: number;
+
+  /**
+   * @generated from field: uint32 tcp_listen = 2;
+   */
+  tcpListen: number;
+
+  /**
+   * @generated from field: uint32 tcp_time_wait = 3;
+   */
+  tcpTimeWait: number;
+
+  /**
+   * @generated from field: uint32 tcp_close_wait = 4;
+   */
+  tcpCloseWait: number;
+
+  /**
+   * @generated from field: uint32 udp_active = 5;
+   */
+  udpActive: number;
+
+  /**
+   * @generated from field: uint32 total_sockets = 6;
+   */
+  totalSockets: number;
+};
+
+/**
+ * Describes the message n0x.control.v1.SocketSummary.
+ * Use `create(SocketSummarySchema)` to create a new message.
+ */
+export declare const SocketSummarySchema: GenMessage<SocketSummary>;
+
+/**
+ * @generated from message n0x.control.v1.PeerHealth
+ */
+export declare type PeerHealth = Message<"n0x.control.v1.PeerHealth"> & {
+  /**
+   * @generated from field: string peer_id = 1;
+   */
+  peerId: string;
+
+  /**
+   * @generated from field: string peer_ip = 2;
+   */
+  peerIp: string;
+
+  /**
+   * @generated from field: bool connected = 3;
+   */
+  connected: boolean;
+
+  /**
+   * @generated from field: string transport = 4;
+   */
+  transport: string;
+
+  /**
+   * @generated from field: optional uint32 rtt_ms = 5;
+   */
+  rttMs?: number | undefined;
+
+  /**
+   * @generated from field: uint64 rx_bytes = 6;
+   */
+  rxBytes: bigint;
+
+  /**
+   * @generated from field: uint64 tx_bytes = 7;
+   */
+  txBytes: bigint;
+
+  /**
+   * @generated from field: int64 last_handshake_unix_ms = 8;
+   */
+  lastHandshakeUnixMs: bigint;
+};
+
+/**
+ * Describes the message n0x.control.v1.PeerHealth.
+ * Use `create(PeerHealthSchema)` to create a new message.
+ */
+export declare const PeerHealthSchema: GenMessage<PeerHealth>;
+
+/**
+ * @generated from message n0x.control.v1.TopPortCounter
+ */
+export declare type TopPortCounter = Message<"n0x.control.v1.TopPortCounter"> & {
+  /**
+   * @generated from field: string protocol = 1;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: uint32 port = 2;
+   */
+  port: number;
+
+  /**
+   * @generated from field: uint64 packets = 3;
+   */
+  packets: bigint;
+
+  /**
+   * @generated from field: uint64 bytes = 4;
+   */
+  bytes: bigint;
+
+  /**
+   * @generated from field: uint64 denied_packets = 5;
+   */
+  deniedPackets: bigint;
+};
+
+/**
+ * Describes the message n0x.control.v1.TopPortCounter.
+ * Use `create(TopPortCounterSchema)` to create a new message.
+ */
+export declare const TopPortCounterSchema: GenMessage<TopPortCounter>;
+
+/**
+ * @generated from message n0x.control.v1.NodeDiagnosticsAnswer
+ */
+export declare type NodeDiagnosticsAnswer = Message<"n0x.control.v1.NodeDiagnosticsAnswer"> & {
+  /**
+   * @generated from field: int64 observed_at_ms = 1;
+   */
+  observedAtMs: bigint;
+
+  /**
+   * @generated from field: uint64 uptime_seconds = 2;
+   */
+  uptimeSeconds: bigint;
+
+  /**
+   * @generated from field: double load_1 = 3;
+   */
+  load1: number;
+
+  /**
+   * @generated from field: double load_5 = 4;
+   */
+  load5: number;
+
+  /**
+   * @generated from field: double load_15 = 5;
+   */
+  load15: number;
+
+  /**
+   * @generated from field: double cpu_percent = 6;
+   */
+  cpuPercent: number;
+
+  /**
+   * @generated from field: n0x.control.v1.MemoryDetail memory = 7;
+   */
+  memory?: MemoryDetail | undefined;
+
+  /**
+   * @generated from field: repeated n0x.control.v1.ProcessInfo processes = 8;
+   */
+  processes: ProcessInfo[];
+
+  /**
+   * @generated from field: repeated n0x.control.v1.MountInfo mounts = 9;
+   */
+  mounts: MountInfo[];
+
+  /**
+   * @generated from field: n0x.control.v1.SocketSummary sockets = 10;
+   */
+  sockets?: SocketSummary | undefined;
+
+  /**
+   * @generated from field: repeated n0x.control.v1.PeerHealth peers = 11;
+   */
+  peers: PeerHealth[];
+
+  /**
+   * @generated from field: repeated n0x.control.v1.TopPortCounter top_ports = 12;
+   */
+  topPorts: TopPortCounter[];
+};
+
+/**
+ * Describes the message n0x.control.v1.NodeDiagnosticsAnswer.
+ * Use `create(NodeDiagnosticsAnswerSchema)` to create a new message.
+ */
+export declare const NodeDiagnosticsAnswerSchema: GenMessage<NodeDiagnosticsAnswer>;
+
+/**
+ * @generated from message n0x.control.v1.NodeLogEntry
+ */
+export declare type NodeLogEntry = Message<"n0x.control.v1.NodeLogEntry"> & {
+  /**
+   * @generated from field: int64 timestamp_unix_ms = 1;
+   */
+  timestampUnixMs: bigint;
+
+  /**
+   * @generated from field: string source = 2;
+   */
+  source: string;
+
+  /**
+   * @generated from field: string level = 3;
+   */
+  level: string;
+
+  /**
+   * @generated from field: string message = 4;
+   */
+  message: string;
+
+  /**
+   * @generated from field: string workload_id = 5;
+   */
+  workloadId: string;
+
+  /**
+   * @generated from field: map<string, string> fields = 6;
+   */
+  fields: { [key: string]: string };
+};
+
+/**
+ * Describes the message n0x.control.v1.NodeLogEntry.
+ * Use `create(NodeLogEntrySchema)` to create a new message.
+ */
+export declare const NodeLogEntrySchema: GenMessage<NodeLogEntry>;
+
+/**
+ * @generated from message n0x.control.v1.NodeLogsAnswer
+ */
+export declare type NodeLogsAnswer = Message<"n0x.control.v1.NodeLogsAnswer"> & {
+  /**
+   * @generated from field: repeated n0x.control.v1.NodeLogEntry entries = 1;
+   */
+  entries: NodeLogEntry[];
+
+  /**
+   * @generated from field: bool truncated = 2;
+   */
+  truncated: boolean;
+
+  /**
+   * @generated from field: uint32 total_available = 3;
+   */
+  totalAvailable: number;
+
+  /**
+   * @generated from field: map<string, uint32> level_counts = 4;
+   */
+  levelCounts: { [key: string]: number };
+};
+
+/**
+ * Describes the message n0x.control.v1.NodeLogsAnswer.
+ * Use `create(NodeLogsAnswerSchema)` to create a new message.
+ */
+export declare const NodeLogsAnswerSchema: GenMessage<NodeLogsAnswer>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeDiagnosticsRequest
+ */
+export declare type QueryNodeDiagnosticsRequest = Message<"n0x.control.v1.QueryNodeDiagnosticsRequest"> & {
+  /**
+   * @generated from field: n0x.control.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 2;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: n0x.signed.v1.NodeDiagnosticsQuery query = 3;
+   */
+  query?: NodeDiagnosticsQuery | undefined;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeDiagnosticsRequest.
+ * Use `create(QueryNodeDiagnosticsRequestSchema)` to create a new message.
+ */
+export declare const QueryNodeDiagnosticsRequestSchema: GenMessage<QueryNodeDiagnosticsRequest>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeDiagnosticsResponse
+ */
+export declare type QueryNodeDiagnosticsResponse = Message<"n0x.control.v1.QueryNodeDiagnosticsResponse"> & {
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryStatus status = 1;
+   */
+  status: NodeQueryStatus;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeDiagnosticsAnswer answer = 2;
+   */
+  answer?: NodeDiagnosticsAnswer | undefined;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryErrorCode error = 3;
+   */
+  error: NodeQueryErrorCode;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeDiagnosticsResponse.
+ * Use `create(QueryNodeDiagnosticsResponseSchema)` to create a new message.
+ */
+export declare const QueryNodeDiagnosticsResponseSchema: GenMessage<QueryNodeDiagnosticsResponse>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeLogsRequest
+ */
+export declare type QueryNodeLogsRequest = Message<"n0x.control.v1.QueryNodeLogsRequest"> & {
+  /**
+   * @generated from field: n0x.control.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 2;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: n0x.signed.v1.NodeLogsQuery query = 3;
+   */
+  query?: NodeLogsQuery | undefined;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeLogsRequest.
+ * Use `create(QueryNodeLogsRequestSchema)` to create a new message.
+ */
+export declare const QueryNodeLogsRequestSchema: GenMessage<QueryNodeLogsRequest>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeLogsResponse
+ */
+export declare type QueryNodeLogsResponse = Message<"n0x.control.v1.QueryNodeLogsResponse"> & {
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryStatus status = 1;
+   */
+  status: NodeQueryStatus;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeLogsAnswer answer = 2;
+   */
+  answer?: NodeLogsAnswer | undefined;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryErrorCode error = 3;
+   */
+  error: NodeQueryErrorCode;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeLogsResponse.
+ * Use `create(QueryNodeLogsResponseSchema)` to create a new message.
+ */
+export declare const QueryNodeLogsResponseSchema: GenMessage<QueryNodeLogsResponse>;
+
+/**
  * @generated from enum n0x.control.v1.NodeQueryErrorCode
  */
 export enum NodeQueryErrorCode {
@@ -3726,6 +4296,22 @@ export declare const ControlObservationsService: GenService<{
     methodKind: "unary";
     input: typeof QueryNodeFlowTapRequestSchema;
     output: typeof QueryNodeFlowTapResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.control.v1.ControlObservationsService.QueryNodeDiagnostics
+   */
+  queryNodeDiagnostics: {
+    methodKind: "unary";
+    input: typeof QueryNodeDiagnosticsRequestSchema;
+    output: typeof QueryNodeDiagnosticsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.control.v1.ControlObservationsService.QueryNodeLogs
+   */
+  queryNodeLogs: {
+    methodKind: "unary";
+    input: typeof QueryNodeLogsRequestSchema;
+    output: typeof QueryNodeLogsResponseSchema;
   },
 }>;
 
