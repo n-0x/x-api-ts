@@ -31,7 +31,7 @@ export declare type Rule = Message<"n0x.alerts.v1.Rule"> & {
   name: string;
 
   /**
-   * offline, restarted, cpu_high or memory_high.
+   * offline, restarted, cpu_high, memory_high, or data_query.
    *
    * @generated from field: string type = 4;
    */
@@ -66,6 +66,27 @@ export declare type Rule = Message<"n0x.alerts.v1.Rule"> & {
    * @generated from field: string version = 10;
    */
   version: string;
+
+  /**
+   * JSON-encoded n0x.observability.v1.DataQuery when type == "data_query".
+   *
+   * @generated from field: string data_query_json = 11;
+   */
+  dataQueryJson: string;
+
+  /**
+   * gt, gte, lt, lte, or eq when type == "data_query".
+   *
+   * @generated from field: string condition_op = 12;
+   */
+  conditionOp: string;
+
+  /**
+   * last, sum, avg, max, min, or count when type == "data_query".
+   *
+   * @generated from field: string eval_reducer = 13;
+   */
+  evalReducer: string;
 };
 
 /**

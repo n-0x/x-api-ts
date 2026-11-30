@@ -1292,6 +1292,13 @@ export enum CanvasArtifactKind {
    * @generated from enum value: CANVAS_ARTIFACT_KIND_NOTE = 12;
    */
   NOTE = 12,
+
+  /**
+   * {"viz":"timeseries|area|bar|horizontal_bar|donut|stat|table|sankey","queries":[{...DataQuery...}],"options":{...}}
+   *
+   * @generated from enum value: CANVAS_ARTIFACT_KIND_DATA_PANEL = 13;
+   */
+  DATA_PANEL = 13,
 }
 
 /**

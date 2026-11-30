@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { Availability } from "../../metrics/v1/metrics_pb.js";
+import type { Availability, Range } from "../../metrics/v1/metrics_pb.js";
 import type { NodeDiagnosticsAnswer, NodeLogsAnswer, TrafficFlowRecord } from "../../control/v1/control_pb.js";
 
 /**
@@ -376,6 +376,776 @@ export declare type QueryFlowsResponse = Message<"n0x.observability.v1.QueryFlow
 export declare const QueryFlowsResponseSchema: GenMessage<QueryFlowsResponse>;
 
 /**
+ * @generated from message n0x.observability.v1.DataFilter
+ */
+export declare type DataFilter = Message<"n0x.observability.v1.DataFilter"> & {
+  /**
+   * @generated from field: string scope = 1;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string interface_name = 2;
+   */
+  interfaceName: string;
+
+  /**
+   * @generated from field: repeated string l2_protos = 3;
+   */
+  l2Protos: string[];
+
+  /**
+   * @generated from field: repeated string l4_protos = 4;
+   */
+  l4Protos: string[];
+
+  /**
+   * @generated from field: repeated string app_protos = 5;
+   */
+  appProtos: string[];
+
+  /**
+   * @generated from field: string any_ip = 6;
+   */
+  anyIp: string;
+
+  /**
+   * @generated from field: string src_ip = 7;
+   */
+  srcIp: string;
+
+  /**
+   * @generated from field: string dst_ip = 8;
+   */
+  dstIp: string;
+
+  /**
+   * @generated from field: uint32 port = 9;
+   */
+  port: number;
+
+  /**
+   * @generated from field: string action = 10;
+   */
+  action: string;
+
+  /**
+   * @generated from field: string contains = 11;
+   */
+  contains: string;
+
+  /**
+   * @generated from field: string metric = 12;
+   */
+  metric: string;
+
+  /**
+   * @generated from field: repeated string log_sources = 13;
+   */
+  logSources: string[];
+
+  /**
+   * @generated from field: string min_level = 14;
+   */
+  minLevel: string;
+
+  /**
+   * @generated from field: repeated string event_kinds = 15;
+   */
+  eventKinds: string[];
+
+  /**
+   * @generated from field: string http_host = 16;
+   */
+  httpHost: string;
+
+  /**
+   * @generated from field: string tls_sni = 17;
+   */
+  tlsSni: string;
+
+  /**
+   * @generated from field: string dns_qname = 18;
+   */
+  dnsQname: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataFilter.
+ * Use `create(DataFilterSchema)` to create a new message.
+ */
+export declare const DataFilterSchema: GenMessage<DataFilter>;
+
+/**
+ * @generated from message n0x.observability.v1.DataQuery
+ */
+export declare type DataQuery = Message<"n0x.observability.v1.DataQuery"> & {
+  /**
+   * @generated from field: string ref_id = 1;
+   */
+  refId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * flows, metrics, logs, events, or nodes.
+   *
+   * @generated from field: string source = 3;
+   */
+  source: string;
+
+  /**
+   * @generated from field: repeated string node_ids = 4;
+   */
+  nodeIds: string[];
+
+  /**
+   * @generated from field: n0x.metrics.v1.Range range = 5;
+   */
+  range: Range;
+
+  /**
+   * @generated from field: int64 since_unix_ms = 6;
+   */
+  sinceUnixMs: bigint;
+
+  /**
+   * @generated from field: int64 until_unix_ms = 7;
+   */
+  untilUnixMs: bigint;
+
+  /**
+   * @generated from field: n0x.observability.v1.DataFilter filter = 8;
+   */
+  filter?: DataFilter | undefined;
+
+  /**
+   * auto, 10s, 30s, 1m, 5m, 15m, or 1h.
+   *
+   * @generated from field: string bucket_size = 9;
+   */
+  bucketSize: string;
+
+  /**
+   * @generated from field: repeated string group_by = 10;
+   */
+  groupBy: string[];
+
+  /**
+   * sum_bytes, sum_bytes_in, sum_bytes_out, sum_packets, count, avg, min, max, p95, rate_bps, rate_pps, or raw.
+   *
+   * @generated from field: string aggregation = 11;
+   */
+  aggregation: string;
+
+  /**
+   * @generated from field: uint32 limit = 12;
+   */
+  limit: number;
+
+  /**
+   * desc or asc.
+   *
+   * @generated from field: string sort_dir = 13;
+   */
+  sortDir: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataQuery.
+ * Use `create(DataQuerySchema)` to create a new message.
+ */
+export declare const DataQuerySchema: GenMessage<DataQuery>;
+
+/**
+ * @generated from message n0x.observability.v1.ExecuteDataQueryRequest
+ */
+export declare type ExecuteDataQueryRequest = Message<"n0x.observability.v1.ExecuteDataQueryRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataQuery queries = 3;
+   */
+  queries: DataQuery[];
+};
+
+/**
+ * Describes the message n0x.observability.v1.ExecuteDataQueryRequest.
+ * Use `create(ExecuteDataQueryRequestSchema)` to create a new message.
+ */
+export declare const ExecuteDataQueryRequestSchema: GenMessage<ExecuteDataQueryRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.DataColumn
+ */
+export declare type DataColumn = Message<"n0x.observability.v1.DataColumn"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * time, number, string, or bool.
+   *
+   * @generated from field: string type = 2;
+   */
+  type: string;
+
+  /**
+   * @generated from field: string unit = 3;
+   */
+  unit: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataColumn.
+ * Use `create(DataColumnSchema)` to create a new message.
+ */
+export declare const DataColumnSchema: GenMessage<DataColumn>;
+
+/**
+ * @generated from message n0x.observability.v1.DataValue
+ */
+export declare type DataValue = Message<"n0x.observability.v1.DataValue"> & {
+  /**
+   * @generated from oneof n0x.observability.v1.DataValue.kind
+   */
+  kind: {
+    /**
+     * @generated from field: string text = 1;
+     */
+    value: string;
+    case: "text";
+  } | {
+    /**
+     * @generated from field: double number = 2;
+     */
+    value: number;
+    case: "number";
+  } | {
+    /**
+     * @generated from field: int64 timestamp_ms = 3;
+     */
+    value: bigint;
+    case: "timestampMs";
+  } | {
+    /**
+     * @generated from field: bool flag = 4;
+     */
+    value: boolean;
+    case: "flag";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataValue.
+ * Use `create(DataValueSchema)` to create a new message.
+ */
+export declare const DataValueSchema: GenMessage<DataValue>;
+
+/**
+ * @generated from message n0x.observability.v1.DataRow
+ */
+export declare type DataRow = Message<"n0x.observability.v1.DataRow"> & {
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataValue values = 1;
+   */
+  values: DataValue[];
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataRow.
+ * Use `create(DataRowSchema)` to create a new message.
+ */
+export declare const DataRowSchema: GenMessage<DataRow>;
+
+/**
+ * @generated from message n0x.observability.v1.DataPoint
+ */
+export declare type DataPoint = Message<"n0x.observability.v1.DataPoint"> & {
+  /**
+   * @generated from field: int64 timestamp_ms = 1;
+   */
+  timestampMs: bigint;
+
+  /**
+   * @generated from field: double value = 2;
+   */
+  value: number;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataPoint.
+ * Use `create(DataPointSchema)` to create a new message.
+ */
+export declare const DataPointSchema: GenMessage<DataPoint>;
+
+/**
+ * @generated from message n0x.observability.v1.TimeSeriesData
+ */
+export declare type TimeSeriesData = Message<"n0x.observability.v1.TimeSeriesData"> & {
+  /**
+   * @generated from field: string key = 1;
+   */
+  key: string;
+
+  /**
+   * @generated from field: string label = 2;
+   */
+  label: string;
+
+  /**
+   * @generated from field: map<string, string> labels = 3;
+   */
+  labels: { [key: string]: string };
+
+  /**
+   * @generated from field: string unit = 4;
+   */
+  unit: string;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataPoint points = 5;
+   */
+  points: DataPoint[];
+
+  /**
+   * @generated from field: double total = 6;
+   */
+  total: number;
+
+  /**
+   * @generated from field: double latest = 7;
+   */
+  latest: number;
+};
+
+/**
+ * Describes the message n0x.observability.v1.TimeSeriesData.
+ * Use `create(TimeSeriesDataSchema)` to create a new message.
+ */
+export declare const TimeSeriesDataSchema: GenMessage<TimeSeriesData>;
+
+/**
+ * @generated from message n0x.observability.v1.DataFrame
+ */
+export declare type DataFrame = Message<"n0x.observability.v1.DataFrame"> & {
+  /**
+   * @generated from field: string ref_id = 1;
+   */
+  refId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * timeseries, categorical, table, or stat.
+   *
+   * @generated from field: string frame_kind = 3;
+   */
+  frameKind: string;
+
+  /**
+   * bytes, bps, packets, pps, count, percent, or ms.
+   *
+   * @generated from field: string unit = 4;
+   */
+  unit: string;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataColumn columns = 5;
+   */
+  columns: DataColumn[];
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataRow rows = 6;
+   */
+  rows: DataRow[];
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.TimeSeriesData series = 7;
+   */
+  series: TimeSeriesData[];
+
+  /**
+   * @generated from field: uint32 total_matched = 8;
+   */
+  totalMatched: number;
+
+  /**
+   * @generated from field: bool truncated = 9;
+   */
+  truncated: boolean;
+
+  /**
+   * central, live_node, or merged.
+   *
+   * @generated from field: string data_source = 10;
+   */
+  dataSource: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DataFrame.
+ * Use `create(DataFrameSchema)` to create a new message.
+ */
+export declare const DataFrameSchema: GenMessage<DataFrame>;
+
+/**
+ * @generated from message n0x.observability.v1.ExecuteDataQueryResponse
+ */
+export declare type ExecuteDataQueryResponse = Message<"n0x.observability.v1.ExecuteDataQueryResponse"> & {
+  /**
+   * @generated from field: n0x.metrics.v1.Availability availability = 1;
+   */
+  availability: Availability;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataFrame frames = 2;
+   */
+  frames: DataFrame[];
+};
+
+/**
+ * Describes the message n0x.observability.v1.ExecuteDataQueryResponse.
+ * Use `create(ExecuteDataQueryResponseSchema)` to create a new message.
+ */
+export declare const ExecuteDataQueryResponseSchema: GenMessage<ExecuteDataQueryResponse>;
+
+/**
+ * @generated from message n0x.observability.v1.DashboardPanel
+ */
+export declare type DashboardPanel = Message<"n0x.observability.v1.DashboardPanel"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * timeseries, area, bar, horizontal_bar, donut, stat, table, or sankey.
+   *
+   * @generated from field: string viz = 3;
+   */
+  viz: string;
+
+  /**
+   * @generated from field: uint32 col_span = 4;
+   */
+  colSpan: number;
+
+  /**
+   * @generated from field: uint32 height = 5;
+   */
+  height: number;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DataQuery queries = 6;
+   */
+  queries: DataQuery[];
+
+  /**
+   * @generated from field: string options_json = 7;
+   */
+  optionsJson: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DashboardPanel.
+ * Use `create(DashboardPanelSchema)` to create a new message.
+ */
+export declare const DashboardPanelSchema: GenMessage<DashboardPanel>;
+
+/**
+ * @generated from message n0x.observability.v1.Dashboard
+ */
+export declare type Dashboard = Message<"n0x.observability.v1.Dashboard"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string title = 3;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string description = 4;
+   */
+  description: string;
+
+  /**
+   * @generated from field: string variables_json = 5;
+   */
+  variablesJson: string;
+
+  /**
+   * @generated from field: repeated n0x.observability.v1.DashboardPanel panels = 6;
+   */
+  panels: DashboardPanel[];
+
+  /**
+   * @generated from field: int64 created_at_unix_ms = 7;
+   */
+  createdAtUnixMs: bigint;
+
+  /**
+   * @generated from field: int64 updated_at_unix_ms = 8;
+   */
+  updatedAtUnixMs: bigint;
+
+  /**
+   * @generated from field: string version = 9;
+   */
+  version: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.Dashboard.
+ * Use `create(DashboardSchema)` to create a new message.
+ */
+export declare const DashboardSchema: GenMessage<Dashboard>;
+
+/**
+ * @generated from message n0x.observability.v1.ListDashboardsRequest
+ */
+export declare type ListDashboardsRequest = Message<"n0x.observability.v1.ListDashboardsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.ListDashboardsRequest.
+ * Use `create(ListDashboardsRequestSchema)` to create a new message.
+ */
+export declare const ListDashboardsRequestSchema: GenMessage<ListDashboardsRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.ListDashboardsResponse
+ */
+export declare type ListDashboardsResponse = Message<"n0x.observability.v1.ListDashboardsResponse"> & {
+  /**
+   * @generated from field: repeated n0x.observability.v1.Dashboard dashboards = 1;
+   */
+  dashboards: Dashboard[];
+};
+
+/**
+ * Describes the message n0x.observability.v1.ListDashboardsResponse.
+ * Use `create(ListDashboardsResponseSchema)` to create a new message.
+ */
+export declare const ListDashboardsResponseSchema: GenMessage<ListDashboardsResponse>;
+
+/**
+ * @generated from message n0x.observability.v1.GetDashboardRequest
+ */
+export declare type GetDashboardRequest = Message<"n0x.observability.v1.GetDashboardRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string id = 3;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.GetDashboardRequest.
+ * Use `create(GetDashboardRequestSchema)` to create a new message.
+ */
+export declare const GetDashboardRequestSchema: GenMessage<GetDashboardRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.GetDashboardResponse
+ */
+export declare type GetDashboardResponse = Message<"n0x.observability.v1.GetDashboardResponse"> & {
+  /**
+   * @generated from field: n0x.observability.v1.Dashboard dashboard = 1;
+   */
+  dashboard?: Dashboard | undefined;
+};
+
+/**
+ * Describes the message n0x.observability.v1.GetDashboardResponse.
+ * Use `create(GetDashboardResponseSchema)` to create a new message.
+ */
+export declare const GetDashboardResponseSchema: GenMessage<GetDashboardResponse>;
+
+/**
+ * @generated from message n0x.observability.v1.CreateDashboardRequest
+ */
+export declare type CreateDashboardRequest = Message<"n0x.observability.v1.CreateDashboardRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.observability.v1.Dashboard dashboard = 3;
+   */
+  dashboard?: Dashboard | undefined;
+
+  /**
+   * @generated from field: string request_id = 4;
+   */
+  requestId: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.CreateDashboardRequest.
+ * Use `create(CreateDashboardRequestSchema)` to create a new message.
+ */
+export declare const CreateDashboardRequestSchema: GenMessage<CreateDashboardRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.CreateDashboardResponse
+ */
+export declare type CreateDashboardResponse = Message<"n0x.observability.v1.CreateDashboardResponse"> & {
+  /**
+   * @generated from field: n0x.observability.v1.Dashboard dashboard = 1;
+   */
+  dashboard?: Dashboard | undefined;
+};
+
+/**
+ * Describes the message n0x.observability.v1.CreateDashboardResponse.
+ * Use `create(CreateDashboardResponseSchema)` to create a new message.
+ */
+export declare const CreateDashboardResponseSchema: GenMessage<CreateDashboardResponse>;
+
+/**
+ * @generated from message n0x.observability.v1.UpdateDashboardRequest
+ */
+export declare type UpdateDashboardRequest = Message<"n0x.observability.v1.UpdateDashboardRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.observability.v1.Dashboard dashboard = 3;
+   */
+  dashboard?: Dashboard | undefined;
+
+  /**
+   * @generated from field: string expected_version = 4;
+   */
+  expectedVersion: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.UpdateDashboardRequest.
+ * Use `create(UpdateDashboardRequestSchema)` to create a new message.
+ */
+export declare const UpdateDashboardRequestSchema: GenMessage<UpdateDashboardRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.UpdateDashboardResponse
+ */
+export declare type UpdateDashboardResponse = Message<"n0x.observability.v1.UpdateDashboardResponse"> & {
+  /**
+   * @generated from field: n0x.observability.v1.Dashboard dashboard = 1;
+   */
+  dashboard?: Dashboard | undefined;
+};
+
+/**
+ * Describes the message n0x.observability.v1.UpdateDashboardResponse.
+ * Use `create(UpdateDashboardResponseSchema)` to create a new message.
+ */
+export declare const UpdateDashboardResponseSchema: GenMessage<UpdateDashboardResponse>;
+
+/**
+ * @generated from message n0x.observability.v1.DeleteDashboardRequest
+ */
+export declare type DeleteDashboardRequest = Message<"n0x.observability.v1.DeleteDashboardRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string id = 3;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string expected_version = 4;
+   */
+  expectedVersion: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.DeleteDashboardRequest.
+ * Use `create(DeleteDashboardRequestSchema)` to create a new message.
+ */
+export declare const DeleteDashboardRequestSchema: GenMessage<DeleteDashboardRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.DeleteDashboardResponse
+ */
+export declare type DeleteDashboardResponse = Message<"n0x.observability.v1.DeleteDashboardResponse"> & {
+};
+
+/**
+ * Describes the message n0x.observability.v1.DeleteDashboardResponse.
+ * Use `create(DeleteDashboardResponseSchema)` to create a new message.
+ */
+export declare const DeleteDashboardResponseSchema: GenMessage<DeleteDashboardResponse>;
+
+/**
  * Public observability API for live node diagnostics, bounded node log
  * queries, and tenant observability retention policy inspection.
  *
@@ -413,6 +1183,54 @@ export declare const ObservabilityService: GenService<{
     methodKind: "unary";
     input: typeof QueryFlowsRequestSchema;
     output: typeof QueryFlowsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.ExecuteDataQuery
+   */
+  executeDataQuery: {
+    methodKind: "unary";
+    input: typeof ExecuteDataQueryRequestSchema;
+    output: typeof ExecuteDataQueryResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.ListDashboards
+   */
+  listDashboards: {
+    methodKind: "unary";
+    input: typeof ListDashboardsRequestSchema;
+    output: typeof ListDashboardsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.GetDashboard
+   */
+  getDashboard: {
+    methodKind: "unary";
+    input: typeof GetDashboardRequestSchema;
+    output: typeof GetDashboardResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.CreateDashboard
+   */
+  createDashboard: {
+    methodKind: "unary";
+    input: typeof CreateDashboardRequestSchema;
+    output: typeof CreateDashboardResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.UpdateDashboard
+   */
+  updateDashboard: {
+    methodKind: "unary";
+    input: typeof UpdateDashboardRequestSchema;
+    output: typeof UpdateDashboardResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.DeleteDashboard
+   */
+  deleteDashboard: {
+    methodKind: "unary";
+    input: typeof DeleteDashboardRequestSchema;
+    output: typeof DeleteDashboardResponseSchema;
   },
 }>;
 
