@@ -686,6 +686,12 @@ export declare type NodeQuery = Message<"n0x.signed.v1.NodeQuery"> & {
      */
     value: NodeLogsQuery;
     case: "logs";
+  } | {
+    /**
+     * @generated from field: n0x.signed.v1.NodeFlowsQuery flows = 17;
+     */
+    value: NodeFlowsQuery;
+    case: "flows";
   } | { case: undefined; value?: undefined };
 };
 
@@ -1032,4 +1038,80 @@ export declare type NodeLogsQuery = Message<"n0x.signed.v1.NodeLogsQuery"> & {
  * Use `create(NodeLogsQuerySchema)` to create a new message.
  */
 export declare const NodeLogsQuerySchema: GenMessage<NodeLogsQuery>;
+
+/**
+ * @generated from message n0x.signed.v1.NodeFlowsQuery
+ */
+export declare type NodeFlowsQuery = Message<"n0x.signed.v1.NodeFlowsQuery"> & {
+  /**
+   * @generated from field: string scope = 1;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string interface_name = 2;
+   */
+  interfaceName: string;
+
+  /**
+   * @generated from field: repeated string l2_protos = 3;
+   */
+  l2Protos: string[];
+
+  /**
+   * @generated from field: repeated string l4_protos = 4;
+   */
+  l4Protos: string[];
+
+  /**
+   * @generated from field: repeated string app_protos = 5;
+   */
+  appProtos: string[];
+
+  /**
+   * @generated from field: string src_ip = 6;
+   */
+  srcIp: string;
+
+  /**
+   * @generated from field: string dst_ip = 7;
+   */
+  dstIp: string;
+
+  /**
+   * @generated from field: uint32 port = 8;
+   */
+  port: number;
+
+  /**
+   * @generated from field: string action = 9;
+   */
+  action: string;
+
+  /**
+   * @generated from field: int64 since_unix_ms = 10;
+   */
+  sinceUnixMs: bigint;
+
+  /**
+   * @generated from field: int64 until_unix_ms = 11;
+   */
+  untilUnixMs: bigint;
+
+  /**
+   * @generated from field: string contains = 12;
+   */
+  contains: string;
+
+  /**
+   * @generated from field: uint32 limit = 13;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message n0x.signed.v1.NodeFlowsQuery.
+ * Use `create(NodeFlowsQuerySchema)` to create a new message.
+ */
+export declare const NodeFlowsQuerySchema: GenMessage<NodeFlowsQuery>;
 

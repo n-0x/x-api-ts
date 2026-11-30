@@ -4,7 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { NodeDiagnosticsQuery, NodeFlowTapQuery, NodeLogsQuery, NodeMetricsQuery, NodeProbeQuery, NodeReport } from "../../signed/v1/signed_pb.js";
+import type { NodeDiagnosticsQuery, NodeFlowsQuery, NodeFlowTapQuery, NodeLogsQuery, NodeMetricsQuery, NodeProbeQuery, NodeReport } from "../../signed/v1/signed_pb.js";
 import type { ListeningPort, RegisterWorkloadFromHostRequest as RegisterWorkloadFromHostRequest$1, RegisterWorkloadFromHostResponse as RegisterWorkloadFromHostResponse$1 } from "../../workloads/v1/workloads_pb.js";
 import type { AdmitResult, AdmitWorkloadOfferRequest as AdmitWorkloadOfferRequest$1, AdmitWorkloadOfferResponse as AdmitWorkloadOfferResponse$1, RenewWorkloadOfferRequest as RenewWorkloadOfferRequest$1, RenewWorkloadOfferResponse as RenewWorkloadOfferResponse$1 } from "../../connectivity/v1/connectivity_pb.js";
 import type { Alert, Rule } from "../../alerts/v1/alerts_pb.js";
@@ -1175,6 +1175,13 @@ export declare type FlowTelemetry = Message<"n0x.control.v1.FlowTelemetry"> & {
    * @generated from field: repeated string capabilities = 10;
    */
   capabilities: string[];
+
+  /**
+   * L2-L7 classified flows observed during the interval on overlay or physical NICs.
+   *
+   * @generated from field: repeated n0x.control.v1.TrafficFlowRecord traffic_flows = 11;
+   */
+  trafficFlows: TrafficFlowRecord[];
 };
 
 /**
@@ -1489,6 +1496,12 @@ export declare type AnswerNodeQueryRequest = Message<"n0x.control.v1.AnswerNodeQ
      */
     value: NodeLogsAnswer;
     case: "logs";
+  } | {
+    /**
+     * @generated from field: n0x.control.v1.NodeFlowsAnswer flows = 9;
+     */
+    value: NodeFlowsAnswer;
+    case: "flows";
   } | { case: undefined; value?: undefined };
 };
 
@@ -3877,6 +3890,235 @@ export declare type QueryNodeLogsResponse = Message<"n0x.control.v1.QueryNodeLog
 export declare const QueryNodeLogsResponseSchema: GenMessage<QueryNodeLogsResponse>;
 
 /**
+ * @generated from message n0x.control.v1.TrafficFlowRecord
+ */
+export declare type TrafficFlowRecord = Message<"n0x.control.v1.TrafficFlowRecord"> & {
+  /**
+   * @generated from field: int64 observed_at_unix_ms = 1;
+   */
+  observedAtUnixMs: bigint;
+
+  /**
+   * @generated from field: string scope = 2;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string interface_name = 3;
+   */
+  interfaceName: string;
+
+  /**
+   * @generated from field: string l2_proto = 4;
+   */
+  l2Proto: string;
+
+  /**
+   * @generated from field: string l4_proto = 5;
+   */
+  l4Proto: string;
+
+  /**
+   * @generated from field: string app_proto = 6;
+   */
+  appProto: string;
+
+  /**
+   * @generated from field: string app_proto_confidence = 7;
+   */
+  appProtoConfidence: string;
+
+  /**
+   * @generated from field: string src_ip = 8;
+   */
+  srcIp: string;
+
+  /**
+   * @generated from field: string dst_ip = 9;
+   */
+  dstIp: string;
+
+  /**
+   * @generated from field: uint32 src_port = 10;
+   */
+  srcPort: number;
+
+  /**
+   * @generated from field: uint32 dst_port = 11;
+   */
+  dstPort: number;
+
+  /**
+   * @generated from field: string src_mac = 12;
+   */
+  srcMac: string;
+
+  /**
+   * @generated from field: string dst_mac = 13;
+   */
+  dstMac: string;
+
+  /**
+   * @generated from field: string direction = 14;
+   */
+  direction: string;
+
+  /**
+   * @generated from field: string action = 15;
+   */
+  action: string;
+
+  /**
+   * @generated from field: uint64 bytes_in = 16;
+   */
+  bytesIn: bigint;
+
+  /**
+   * @generated from field: uint64 bytes_out = 17;
+   */
+  bytesOut: bigint;
+
+  /**
+   * @generated from field: uint64 packets_in = 18;
+   */
+  packetsIn: bigint;
+
+  /**
+   * @generated from field: uint64 packets_out = 19;
+   */
+  packetsOut: bigint;
+
+  /**
+   * @generated from field: string tls_sni = 20;
+   */
+  tlsSni: string;
+
+  /**
+   * @generated from field: string http_method = 21;
+   */
+  httpMethod: string;
+
+  /**
+   * @generated from field: string http_host = 22;
+   */
+  httpHost: string;
+
+  /**
+   * @generated from field: string dns_qname = 23;
+   */
+  dnsQname: string;
+
+  /**
+   * @generated from field: string arp_op = 24;
+   */
+  arpOp: string;
+
+  /**
+   * @generated from field: string node_id = 25;
+   */
+  nodeId: string;
+};
+
+/**
+ * Describes the message n0x.control.v1.TrafficFlowRecord.
+ * Use `create(TrafficFlowRecordSchema)` to create a new message.
+ */
+export declare const TrafficFlowRecordSchema: GenMessage<TrafficFlowRecord>;
+
+/**
+ * @generated from message n0x.control.v1.NodeFlowsAnswer
+ */
+export declare type NodeFlowsAnswer = Message<"n0x.control.v1.NodeFlowsAnswer"> & {
+  /**
+   * @generated from field: repeated n0x.control.v1.TrafficFlowRecord flows = 1;
+   */
+  flows: TrafficFlowRecord[];
+
+  /**
+   * @generated from field: bool truncated = 2;
+   */
+  truncated: boolean;
+
+  /**
+   * @generated from field: uint32 total_matched = 3;
+   */
+  totalMatched: number;
+
+  /**
+   * @generated from field: map<string, uint64> bytes_by_app_proto = 4;
+   */
+  bytesByAppProto: { [key: string]: bigint };
+
+  /**
+   * @generated from field: map<string, uint64> counts_by_app_proto = 5;
+   */
+  countsByAppProto: { [key: string]: bigint };
+
+  /**
+   * @generated from field: map<uint32, uint64> bytes_by_port = 6;
+   */
+  bytesByPort: { [key: number]: bigint };
+};
+
+/**
+ * Describes the message n0x.control.v1.NodeFlowsAnswer.
+ * Use `create(NodeFlowsAnswerSchema)` to create a new message.
+ */
+export declare const NodeFlowsAnswerSchema: GenMessage<NodeFlowsAnswer>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeFlowsRequest
+ */
+export declare type QueryNodeFlowsRequest = Message<"n0x.control.v1.QueryNodeFlowsRequest"> & {
+  /**
+   * @generated from field: n0x.control.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 2;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: n0x.signed.v1.NodeFlowsQuery query = 3;
+   */
+  query?: NodeFlowsQuery | undefined;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeFlowsRequest.
+ * Use `create(QueryNodeFlowsRequestSchema)` to create a new message.
+ */
+export declare const QueryNodeFlowsRequestSchema: GenMessage<QueryNodeFlowsRequest>;
+
+/**
+ * @generated from message n0x.control.v1.QueryNodeFlowsResponse
+ */
+export declare type QueryNodeFlowsResponse = Message<"n0x.control.v1.QueryNodeFlowsResponse"> & {
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryStatus status = 1;
+   */
+  status: NodeQueryStatus;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeFlowsAnswer answer = 2;
+   */
+  answer?: NodeFlowsAnswer | undefined;
+
+  /**
+   * @generated from field: n0x.control.v1.NodeQueryErrorCode error = 3;
+   */
+  error: NodeQueryErrorCode;
+};
+
+/**
+ * Describes the message n0x.control.v1.QueryNodeFlowsResponse.
+ * Use `create(QueryNodeFlowsResponseSchema)` to create a new message.
+ */
+export declare const QueryNodeFlowsResponseSchema: GenMessage<QueryNodeFlowsResponse>;
+
+/**
  * @generated from enum n0x.control.v1.NodeQueryErrorCode
  */
 export enum NodeQueryErrorCode {
@@ -4312,6 +4554,14 @@ export declare const ControlObservationsService: GenService<{
     methodKind: "unary";
     input: typeof QueryNodeLogsRequestSchema;
     output: typeof QueryNodeLogsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.control.v1.ControlObservationsService.QueryNodeFlows
+   */
+  queryNodeFlows: {
+    methodKind: "unary";
+    input: typeof QueryNodeFlowsRequestSchema;
+    output: typeof QueryNodeFlowsResponseSchema;
   },
 }>;
 

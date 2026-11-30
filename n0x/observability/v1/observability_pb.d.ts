@@ -5,7 +5,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Availability } from "../../metrics/v1/metrics_pb.js";
-import type { NodeDiagnosticsAnswer, NodeLogsAnswer } from "../../control/v1/control_pb.js";
+import type { NodeDiagnosticsAnswer, NodeLogsAnswer, TrafficFlowRecord } from "../../control/v1/control_pb.js";
 
 /**
  * Describes the file n0x/observability/v1/observability.proto.
@@ -234,6 +234,148 @@ export declare type GetRetentionPolicyResponse = Message<"n0x.observability.v1.G
 export declare const GetRetentionPolicyResponseSchema: GenMessage<GetRetentionPolicyResponse>;
 
 /**
+ * @generated from message n0x.observability.v1.QueryFlowsRequest
+ */
+export declare type QueryFlowsRequest = Message<"n0x.observability.v1.QueryFlowsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: repeated string node_ids = 3;
+   */
+  nodeIds: string[];
+
+  /**
+   * @generated from field: string scope = 4;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string interface_name = 5;
+   */
+  interfaceName: string;
+
+  /**
+   * @generated from field: repeated string l2_protos = 6;
+   */
+  l2Protos: string[];
+
+  /**
+   * @generated from field: repeated string l4_protos = 7;
+   */
+  l4Protos: string[];
+
+  /**
+   * @generated from field: repeated string app_protos = 8;
+   */
+  appProtos: string[];
+
+  /**
+   * @generated from field: string src_ip = 9;
+   */
+  srcIp: string;
+
+  /**
+   * @generated from field: string dst_ip = 10;
+   */
+  dstIp: string;
+
+  /**
+   * @generated from field: uint32 port = 11;
+   */
+  port: number;
+
+  /**
+   * @generated from field: string action = 12;
+   */
+  action: string;
+
+  /**
+   * @generated from field: int64 since_unix_ms = 13;
+   */
+  sinceUnixMs: bigint;
+
+  /**
+   * @generated from field: int64 until_unix_ms = 14;
+   */
+  untilUnixMs: bigint;
+
+  /**
+   * @generated from field: string contains = 15;
+   */
+  contains: string;
+
+  /**
+   * @generated from field: uint32 limit = 16;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message n0x.observability.v1.QueryFlowsRequest.
+ * Use `create(QueryFlowsRequestSchema)` to create a new message.
+ */
+export declare const QueryFlowsRequestSchema: GenMessage<QueryFlowsRequest>;
+
+/**
+ * @generated from message n0x.observability.v1.QueryFlowsResponse
+ */
+export declare type QueryFlowsResponse = Message<"n0x.observability.v1.QueryFlowsResponse"> & {
+  /**
+   * @generated from field: n0x.metrics.v1.Availability availability = 1;
+   */
+  availability: Availability;
+
+  /**
+   * @generated from field: repeated n0x.control.v1.TrafficFlowRecord flows = 2;
+   */
+  flows: TrafficFlowRecord[];
+
+  /**
+   * @generated from field: bool truncated = 3;
+   */
+  truncated: boolean;
+
+  /**
+   * @generated from field: uint32 total_matched = 4;
+   */
+  totalMatched: number;
+
+  /**
+   * @generated from field: map<string, uint64> bytes_by_app_proto = 5;
+   */
+  bytesByAppProto: { [key: string]: bigint };
+
+  /**
+   * @generated from field: map<string, uint64> counts_by_app_proto = 6;
+   */
+  countsByAppProto: { [key: string]: bigint };
+
+  /**
+   * @generated from field: map<uint32, uint64> bytes_by_port = 7;
+   */
+  bytesByPort: { [key: number]: bigint };
+
+  /**
+   * @generated from field: string source = 8;
+   */
+  source: string;
+};
+
+/**
+ * Describes the message n0x.observability.v1.QueryFlowsResponse.
+ * Use `create(QueryFlowsResponseSchema)` to create a new message.
+ */
+export declare const QueryFlowsResponseSchema: GenMessage<QueryFlowsResponse>;
+
+/**
  * Public observability API for live node diagnostics, bounded node log
  * queries, and tenant observability retention policy inspection.
  *
@@ -263,6 +405,14 @@ export declare const ObservabilityService: GenService<{
     methodKind: "unary";
     input: typeof GetRetentionPolicyRequestSchema;
     output: typeof GetRetentionPolicyResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.observability.v1.ObservabilityService.QueryFlows
+   */
+  queryFlows: {
+    methodKind: "unary";
+    input: typeof QueryFlowsRequestSchema;
+    output: typeof QueryFlowsResponseSchema;
   },
 }>;
 
