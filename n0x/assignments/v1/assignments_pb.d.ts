@@ -12,6 +12,221 @@ import type { Duration, Timestamp } from "@bufbuild/protobuf/wkt";
 export declare const file_n0x_assignments_v1_assignments: GenFile;
 
 /**
+ * @generated from message n0x.assignments.v1.CustomAssignmentRead
+ */
+export declare type CustomAssignmentRead = Message<"n0x.assignments.v1.CustomAssignmentRead"> & {
+  /**
+   * @generated from field: string operation = 1;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: string request_json = 2;
+   */
+  requestJson: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CustomAssignmentRead.
+ * Use `create(CustomAssignmentReadSchema)` to create a new message.
+ */
+export declare const CustomAssignmentReadSchema: GenMessage<CustomAssignmentRead>;
+
+/**
+ * @generated from message n0x.assignments.v1.CustomAssignmentEvaluator
+ */
+export declare type CustomAssignmentEvaluator = Message<"n0x.assignments.v1.CustomAssignmentEvaluator"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentEvaluatorMode mode = 1;
+   */
+  mode: CustomAssignmentEvaluatorMode;
+
+  /**
+   * @generated from field: string instructions = 2;
+   */
+  instructions: string;
+
+  /**
+   * @generated from field: string rule_json = 3;
+   */
+  ruleJson: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CustomAssignmentEvaluator.
+ * Use `create(CustomAssignmentEvaluatorSchema)` to create a new message.
+ */
+export declare const CustomAssignmentEvaluatorSchema: GenMessage<CustomAssignmentEvaluator>;
+
+/**
+ * @generated from message n0x.assignments.v1.CustomAssignmentBlueprint
+ */
+export declare type CustomAssignmentBlueprint = Message<"n0x.assignments.v1.CustomAssignmentBlueprint"> & {
+  /**
+   * @generated from field: repeated n0x.assignments.v1.CustomAssignmentRead reads = 1;
+   */
+  reads: CustomAssignmentRead[];
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentEvaluator evaluator = 2;
+   */
+  evaluator?: CustomAssignmentEvaluator | undefined;
+
+  /**
+   * @generated from field: repeated string proposed_operations = 3;
+   */
+  proposedOperations: string[];
+
+  /**
+   * @generated from field: repeated string derived_permissions = 4;
+   */
+  derivedPermissions: string[];
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CustomAssignmentBlueprint.
+ * Use `create(CustomAssignmentBlueprintSchema)` to create a new message.
+ */
+export declare const CustomAssignmentBlueprintSchema: GenMessage<CustomAssignmentBlueprint>;
+
+/**
+ * @generated from message n0x.assignments.v1.CustomAssignmentDefinition
+ */
+export declare type CustomAssignmentDefinition = Message<"n0x.assignments.v1.CustomAssignmentDefinition"> & {
+  /**
+   * @generated from field: string definition_id = 1;
+   */
+  definitionId: string;
+
+  /**
+   * @generated from field: string account_id = 2;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 3;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: uint64 version = 4;
+   */
+  version: bigint;
+
+  /**
+   * @generated from field: string title = 5;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string mission = 6;
+   */
+  mission: string;
+
+  /**
+   * @generated from field: repeated n0x.assignments.v1.AssignmentTriggerType supported_triggers = 7;
+   */
+  supportedTriggers: AssignmentTriggerType[];
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentBlueprint blueprint = 8;
+   */
+  blueprint?: CustomAssignmentBlueprint | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentOriginKind origin_kind = 9;
+   */
+  originKind: CustomAssignmentOriginKind;
+
+  /**
+   * @generated from field: string origin_conversation_id = 10;
+   */
+  originConversationId: string;
+
+  /**
+   * @generated from field: string category = 11;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string created_by_identity_id = 12;
+   */
+  createdByIdentityId: string;
+
+  /**
+   * @generated from field: uint64 revision_number = 13;
+   */
+  revisionNumber: bigint;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 14;
+   */
+  createdAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp updated_at = 15;
+   */
+  updatedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CustomAssignmentDefinition.
+ * Use `create(CustomAssignmentDefinitionSchema)` to create a new message.
+ */
+export declare const CustomAssignmentDefinitionSchema: GenMessage<CustomAssignmentDefinition>;
+
+/**
+ * @generated from message n0x.assignments.v1.CustomAssignmentPatternSummary
+ */
+export declare type CustomAssignmentPatternSummary = Message<"n0x.assignments.v1.CustomAssignmentPatternSummary"> & {
+  /**
+   * @generated from field: string pattern_key = 1;
+   */
+  patternKey: string;
+
+  /**
+   * @generated from field: string category = 2;
+   */
+  category: string;
+
+  /**
+   * @generated from field: repeated string read_operations = 3;
+   */
+  readOperations: string[];
+
+  /**
+   * @generated from field: repeated string proposed_operations = 4;
+   */
+  proposedOperations: string[];
+
+  /**
+   * @generated from field: repeated n0x.assignments.v1.AssignmentTriggerType trigger_types = 5;
+   */
+  triggerTypes: AssignmentTriggerType[];
+
+  /**
+   * @generated from field: uint64 definitions_count = 6;
+   */
+  definitionsCount: bigint;
+
+  /**
+   * @generated from field: uint64 active_instances_count = 7;
+   */
+  activeInstancesCount: bigint;
+
+  /**
+   * @generated from field: uint64 recommendations_accepted = 8;
+   */
+  recommendationsAccepted: bigint;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CustomAssignmentPatternSummary.
+ * Use `create(CustomAssignmentPatternSummarySchema)` to create a new message.
+ */
+export declare const CustomAssignmentPatternSummarySchema: GenMessage<CustomAssignmentPatternSummary>;
+
+/**
  * @generated from message n0x.assignments.v1.AssignmentCharterStep
  */
 export declare type AssignmentCharterStep = Message<"n0x.assignments.v1.AssignmentCharterStep"> & {
@@ -284,6 +499,16 @@ export declare type AssignmentInstance = Message<"n0x.assignments.v1.AssignmentI
    * @generated from field: google.protobuf.Timestamp updated_at = 13;
    */
   updatedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string custom_definition_id = 14;
+   */
+  customDefinitionId: string;
+
+  /**
+   * @generated from field: uint64 custom_definition_version = 15;
+   */
+  customDefinitionVersion: bigint;
 };
 
 /**
@@ -524,6 +749,8 @@ export declare const AssignmentFindingSchema: GenMessage<AssignmentFinding>;
  * A ready-to-prefill API action, independent of imports from other new packages.
  * This is a proposal, never executable authority. x-api validates an allowlisted
  * rpc_method and its strict request schema, IAM, tenant scope and protections.
+ * Allowlisted GOVERNED policy mutations include CreatePolicy, UpdatePolicy, and
+ * RemovePolicy on n0x.policy.v1.NetworkPolicyService.
  *
  * @generated from message n0x.assignments.v1.AssignmentAction
  */
@@ -1099,6 +1326,11 @@ export declare type ActivateAssignmentRequest = Message<"n0x.assignments.v1.Acti
    * @generated from field: string request_id = 9;
    */
   requestId: string;
+
+  /**
+   * @generated from field: string custom_definition_id = 10;
+   */
+  customDefinitionId: string;
 };
 
 /**
@@ -1715,6 +1947,8 @@ export declare const RevertAssignmentChangeResponseSchema: GenMessage<RevertAssi
  * Human owner/admin only. Opens a prefilled draft, never applies an action.
  * Only governed-state proposals can be accepted here; effect-only proposals
  * require the relevant human-operated effect API and never create a revision.
+ * Custom assignment blueprints may propose allowlisted GOVERNED policy
+ * mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
  *
  * @generated from message n0x.assignments.v1.AcceptRecommendationRequest
  */
@@ -2130,6 +2364,408 @@ export declare type FinishAssignmentRunResponse = Message<"n0x.assignments.v1.Fi
 export declare const FinishAssignmentRunResponseSchema: GenMessage<FinishAssignmentRunResponse>;
 
 /**
+ * @generated from message n0x.assignments.v1.CreateCustomAssignmentRequest
+ */
+export declare type CreateCustomAssignmentRequest = Message<"n0x.assignments.v1.CreateCustomAssignmentRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string title = 3;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string mission = 4;
+   */
+  mission: string;
+
+  /**
+   * @generated from field: repeated n0x.assignments.v1.AssignmentTriggerType supported_triggers = 5;
+   */
+  supportedTriggers: AssignmentTriggerType[];
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentBlueprint blueprint = 6;
+   */
+  blueprint?: CustomAssignmentBlueprint | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentOriginKind origin_kind = 7;
+   */
+  originKind: CustomAssignmentOriginKind;
+
+  /**
+   * @generated from field: string origin_conversation_id = 8;
+   */
+  originConversationId: string;
+
+  /**
+   * @generated from field: string category = 9;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string reason = 10;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 11;
+   */
+  draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * @generated from field: string request_id = 12;
+   */
+  requestId: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CreateCustomAssignmentRequest.
+ * Use `create(CreateCustomAssignmentRequestSchema)` to create a new message.
+ */
+export declare const CreateCustomAssignmentRequestSchema: GenMessage<CreateCustomAssignmentRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.CreateCustomAssignmentResponse
+ */
+export declare type CreateCustomAssignmentResponse = Message<"n0x.assignments.v1.CreateCustomAssignmentResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentDefinition definition = 1;
+   */
+  definition?: CustomAssignmentDefinition | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.CreateCustomAssignmentResponse.
+ * Use `create(CreateCustomAssignmentResponseSchema)` to create a new message.
+ */
+export declare const CreateCustomAssignmentResponseSchema: GenMessage<CreateCustomAssignmentResponse>;
+
+/**
+ * @generated from message n0x.assignments.v1.ListCustomAssignmentsRequest
+ */
+export declare type ListCustomAssignmentsRequest = Message<"n0x.assignments.v1.ListCustomAssignmentsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string category = 3;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string page_token = 4;
+   */
+  pageToken: string;
+
+  /**
+   * @generated from field: int32 page_size = 5;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.ListCustomAssignmentsRequest.
+ * Use `create(ListCustomAssignmentsRequestSchema)` to create a new message.
+ */
+export declare const ListCustomAssignmentsRequestSchema: GenMessage<ListCustomAssignmentsRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.ListCustomAssignmentsResponse
+ */
+export declare type ListCustomAssignmentsResponse = Message<"n0x.assignments.v1.ListCustomAssignmentsResponse"> & {
+  /**
+   * @generated from field: repeated n0x.assignments.v1.CustomAssignmentDefinition definitions = 1;
+   */
+  definitions: CustomAssignmentDefinition[];
+
+  /**
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.ListCustomAssignmentsResponse.
+ * Use `create(ListCustomAssignmentsResponseSchema)` to create a new message.
+ */
+export declare const ListCustomAssignmentsResponseSchema: GenMessage<ListCustomAssignmentsResponse>;
+
+/**
+ * @generated from message n0x.assignments.v1.GetCustomAssignmentRequest
+ */
+export declare type GetCustomAssignmentRequest = Message<"n0x.assignments.v1.GetCustomAssignmentRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string definition_id = 3;
+   */
+  definitionId: string;
+
+  /**
+   * @generated from field: optional uint64 version = 4;
+   */
+  version?: bigint | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.GetCustomAssignmentRequest.
+ * Use `create(GetCustomAssignmentRequestSchema)` to create a new message.
+ */
+export declare const GetCustomAssignmentRequestSchema: GenMessage<GetCustomAssignmentRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.GetCustomAssignmentResponse
+ */
+export declare type GetCustomAssignmentResponse = Message<"n0x.assignments.v1.GetCustomAssignmentResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentDefinition definition = 1;
+   */
+  definition?: CustomAssignmentDefinition | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.GetCustomAssignmentResponse.
+ * Use `create(GetCustomAssignmentResponseSchema)` to create a new message.
+ */
+export declare const GetCustomAssignmentResponseSchema: GenMessage<GetCustomAssignmentResponse>;
+
+/**
+ * @generated from message n0x.assignments.v1.UpdateCustomAssignmentRequest
+ */
+export declare type UpdateCustomAssignmentRequest = Message<"n0x.assignments.v1.UpdateCustomAssignmentRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string definition_id = 3;
+   */
+  definitionId: string;
+
+  /**
+   * @generated from field: string title = 4;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string mission = 5;
+   */
+  mission: string;
+
+  /**
+   * @generated from field: repeated n0x.assignments.v1.AssignmentTriggerType supported_triggers = 6;
+   */
+  supportedTriggers: AssignmentTriggerType[];
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentBlueprint blueprint = 7;
+   */
+  blueprint?: CustomAssignmentBlueprint | undefined;
+
+  /**
+   * @generated from field: string category = 8;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string reason = 9;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 10;
+   */
+  draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * @generated from field: string request_id = 11;
+   */
+  requestId: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.UpdateCustomAssignmentRequest.
+ * Use `create(UpdateCustomAssignmentRequestSchema)` to create a new message.
+ */
+export declare const UpdateCustomAssignmentRequestSchema: GenMessage<UpdateCustomAssignmentRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.UpdateCustomAssignmentResponse
+ */
+export declare type UpdateCustomAssignmentResponse = Message<"n0x.assignments.v1.UpdateCustomAssignmentResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentDefinition definition = 1;
+   */
+  definition?: CustomAssignmentDefinition | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.UpdateCustomAssignmentResponse.
+ * Use `create(UpdateCustomAssignmentResponseSchema)` to create a new message.
+ */
+export declare const UpdateCustomAssignmentResponseSchema: GenMessage<UpdateCustomAssignmentResponse>;
+
+/**
+ * @generated from message n0x.assignments.v1.DeleteCustomAssignmentRequest
+ */
+export declare type DeleteCustomAssignmentRequest = Message<"n0x.assignments.v1.DeleteCustomAssignmentRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string definition_id = 3;
+   */
+  definitionId: string;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 5;
+   */
+  draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * @generated from field: string request_id = 6;
+   */
+  requestId: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.DeleteCustomAssignmentRequest.
+ * Use `create(DeleteCustomAssignmentRequestSchema)` to create a new message.
+ */
+export declare const DeleteCustomAssignmentRequestSchema: GenMessage<DeleteCustomAssignmentRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.DeleteCustomAssignmentResponse
+ */
+export declare type DeleteCustomAssignmentResponse = Message<"n0x.assignments.v1.DeleteCustomAssignmentResponse"> & {
+  /**
+   * @generated from field: string definition_id = 1;
+   */
+  definitionId: string;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.DeleteCustomAssignmentResponse.
+ * Use `create(DeleteCustomAssignmentResponseSchema)` to create a new message.
+ */
+export declare const DeleteCustomAssignmentResponseSchema: GenMessage<DeleteCustomAssignmentResponse>;
+
+/**
+ * @generated from message n0x.assignments.v1.ListCustomAssignmentPatternsRequest
+ */
+export declare type ListCustomAssignmentPatternsRequest = Message<"n0x.assignments.v1.ListCustomAssignmentPatternsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string category = 3;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string page_token = 4;
+   */
+  pageToken: string;
+
+  /**
+   * @generated from field: int32 page_size = 5;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.ListCustomAssignmentPatternsRequest.
+ * Use `create(ListCustomAssignmentPatternsRequestSchema)` to create a new message.
+ */
+export declare const ListCustomAssignmentPatternsRequestSchema: GenMessage<ListCustomAssignmentPatternsRequest>;
+
+/**
+ * @generated from message n0x.assignments.v1.ListCustomAssignmentPatternsResponse
+ */
+export declare type ListCustomAssignmentPatternsResponse = Message<"n0x.assignments.v1.ListCustomAssignmentPatternsResponse"> & {
+  /**
+   * @generated from field: repeated n0x.assignments.v1.CustomAssignmentPatternSummary patterns = 1;
+   */
+  patterns: CustomAssignmentPatternSummary[];
+
+  /**
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.ListCustomAssignmentPatternsResponse.
+ * Use `create(ListCustomAssignmentPatternsResponseSchema)` to create a new message.
+ */
+export declare const ListCustomAssignmentPatternsResponseSchema: GenMessage<ListCustomAssignmentPatternsResponse>;
+
+/**
  * @generated from enum n0x.assignments.v1.AssignmentTriggerType
  */
 export enum AssignmentTriggerType {
@@ -2278,6 +2914,61 @@ export enum AssignmentRunResult {
 export declare const AssignmentRunResultSchema: GenEnum<AssignmentRunResult>;
 
 /**
+ * @generated from enum n0x.assignments.v1.CustomAssignmentOriginKind
+ */
+export enum CustomAssignmentOriginKind {
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_ORIGIN_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_ORIGIN_KIND_ASSISTANT = 1;
+   */
+  ASSISTANT = 1,
+
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_ORIGIN_KIND_CONSOLE = 2;
+   */
+  CONSOLE = 2,
+
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_ORIGIN_KIND_API = 3;
+   */
+  API = 3,
+}
+
+/**
+ * Describes the enum n0x.assignments.v1.CustomAssignmentOriginKind.
+ */
+export declare const CustomAssignmentOriginKindSchema: GenEnum<CustomAssignmentOriginKind>;
+
+/**
+ * @generated from enum n0x.assignments.v1.CustomAssignmentEvaluatorMode
+ */
+export enum CustomAssignmentEvaluatorMode {
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_EVALUATOR_MODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_EVALUATOR_MODE_DETERMINISTIC = 1;
+   */
+  DETERMINISTIC = 1,
+
+  /**
+   * @generated from enum value: CUSTOM_ASSIGNMENT_EVALUATOR_MODE_LLM_ANALYZE = 2;
+   */
+  LLM_ANALYZE = 2,
+}
+
+/**
+ * Describes the enum n0x.assignments.v1.CustomAssignmentEvaluatorMode.
+ */
+export declare const CustomAssignmentEvaluatorModeSchema: GenEnum<CustomAssignmentEvaluatorMode>;
+
+/**
  * @generated from service n0x.assignments.v1.AssignmentsService
  */
 export declare const AssignmentsService: GenService<{
@@ -2384,12 +3075,62 @@ export declare const AssignmentsService: GenService<{
     output: typeof RevertAssignmentChangeResponseSchema;
   },
   /**
+   * Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
+   *
    * @generated from rpc n0x.assignments.v1.AssignmentsService.AcceptRecommendation
    */
   acceptRecommendation: {
     methodKind: "unary";
     input: typeof AcceptRecommendationRequestSchema;
     output: typeof AcceptRecommendationResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.CreateCustomAssignment
+   */
+  createCustomAssignment: {
+    methodKind: "unary";
+    input: typeof CreateCustomAssignmentRequestSchema;
+    output: typeof CreateCustomAssignmentResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.ListCustomAssignments
+   */
+  listCustomAssignments: {
+    methodKind: "unary";
+    input: typeof ListCustomAssignmentsRequestSchema;
+    output: typeof ListCustomAssignmentsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.GetCustomAssignment
+   */
+  getCustomAssignment: {
+    methodKind: "unary";
+    input: typeof GetCustomAssignmentRequestSchema;
+    output: typeof GetCustomAssignmentResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.UpdateCustomAssignment
+   */
+  updateCustomAssignment: {
+    methodKind: "unary";
+    input: typeof UpdateCustomAssignmentRequestSchema;
+    output: typeof UpdateCustomAssignmentResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.DeleteCustomAssignment
+   */
+  deleteCustomAssignment: {
+    methodKind: "unary";
+    input: typeof DeleteCustomAssignmentRequestSchema;
+    output: typeof DeleteCustomAssignmentResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v1.AssignmentsService.ListCustomAssignmentPatterns
+   */
+  listCustomAssignmentPatterns: {
+    methodKind: "unary";
+    input: typeof ListCustomAssignmentPatternsRequestSchema;
+    output: typeof ListCustomAssignmentPatternsResponseSchema;
   },
   /**
    * Runtime writes require /system/assignments mTLS plus a short-lived instance

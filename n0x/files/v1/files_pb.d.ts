@@ -761,6 +761,31 @@ export declare type ManagerProcessConfig_AssistantConfig = Message<"n0x.files.v1
    * @generated from field: bool tools_enabled = 5;
    */
   toolsEnabled: boolean;
+
+  /**
+   * @generated from field: string router_model = 6;
+   */
+  routerModel: string;
+
+  /**
+   * @generated from field: string fast_model = 7;
+   */
+  fastModel: string;
+
+  /**
+   * @generated from field: string smart_model = 8;
+   */
+  smartModel: string;
+
+  /**
+   * @generated from field: string reasoning_effort = 9;
+   */
+  reasoningEffort: string;
+
+  /**
+   * @generated from field: double router_min_confidence = 10;
+   */
+  routerMinConfidence: number;
 };
 
 /**
@@ -2663,6 +2688,41 @@ export declare type AssignmentsProcessConfig = Message<"n0x.files.v1.Assignments
    * @generated from field: optional uint32 poll_seconds = 9;
    */
   pollSeconds?: number | undefined;
+
+  /**
+   * @generated from field: string socket = 10;
+   */
+  socket: string;
+
+  /**
+   * @generated from field: string spiffe_id = 11;
+   */
+  spiffeId: string;
+
+  /**
+   * @generated from field: string trust_domain = 12;
+   */
+  trustDomain: string;
+
+  /**
+   * @generated from field: repeated string federated_trust_domains = 13;
+   */
+  federatedTrustDomains: string[];
+
+  /**
+   * @generated from field: double renew_seconds = 14;
+   */
+  renewSeconds: number;
+
+  /**
+   * @generated from field: uint32 concurrency = 15;
+   */
+  concurrency: number;
+
+  /**
+   * @generated from field: double inference_timeout_seconds = 16;
+   */
+  inferenceTimeoutSeconds: number;
 };
 
 /**
