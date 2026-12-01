@@ -154,6 +154,11 @@ export declare type Message = Message$1<"n0x.assistant.v1.Message"> & {
    * @generated from field: repeated n0x.assistant.v1.CanvasArtifact canvas = 8;
    */
   canvas: CanvasArtifact[];
+
+  /**
+   * @generated from field: n0x.assistant.v1.TurnMetrics metrics = 9;
+   */
+  metrics?: TurnMetrics | undefined;
 };
 
 /**
@@ -196,6 +201,19 @@ export declare type Turn = Message$1<"n0x.assistant.v1.Turn"> & {
    * @generated from field: repeated n0x.assistant.v1.CanvasArtifact canvas = 5;
    */
   canvas: CanvasArtifact[];
+
+  /**
+   * Texto acumulado mientras el turno sigue en curso (streaming); vacio
+   * cuando el turno se completo (esta en el mensaje).
+   *
+   * @generated from field: string partial_text = 6;
+   */
+  partialText: string;
+
+  /**
+   * @generated from field: n0x.assistant.v1.TurnMetrics metrics = 7;
+   */
+  metrics?: TurnMetrics | undefined;
 };
 
 /**
@@ -203,6 +221,62 @@ export declare type Turn = Message$1<"n0x.assistant.v1.Turn"> & {
  * Use `create(TurnSchema)` to create a new message.
  */
 export declare const TurnSchema: GenMessage<Turn>;
+
+/**
+ * @generated from message n0x.assistant.v1.TurnMetrics
+ */
+export declare type TurnMetrics = Message$1<"n0x.assistant.v1.TurnMetrics"> & {
+  /**
+   * @generated from field: string effective_model = 1;
+   */
+  effectiveModel: string;
+
+  /**
+   * @generated from field: string effective_tier = 2;
+   */
+  effectiveTier: string;
+
+  /**
+   * @generated from field: int64 router_ms = 3;
+   */
+  routerMs: bigint;
+
+  /**
+   * @generated from field: int64 prompt_tokens = 4;
+   */
+  promptTokens: bigint;
+
+  /**
+   * @generated from field: int64 cached_tokens = 5;
+   */
+  cachedTokens: bigint;
+
+  /**
+   * @generated from field: int64 completion_tokens = 6;
+   */
+  completionTokens: bigint;
+
+  /**
+   * @generated from field: int64 reasoning_tokens = 7;
+   */
+  reasoningTokens: bigint;
+
+  /**
+   * @generated from field: uint32 tool_calls = 8;
+   */
+  toolCalls: number;
+
+  /**
+   * @generated from field: int64 duration_ms = 9;
+   */
+  durationMs: bigint;
+};
+
+/**
+ * Describes the message n0x.assistant.v1.TurnMetrics.
+ * Use `create(TurnMetricsSchema)` to create a new message.
+ */
+export declare const TurnMetricsSchema: GenMessage<TurnMetrics>;
 
 /**
  * Obsoleto: tarjetas de comando anteriores al catalogo. Se conserva para
@@ -378,7 +452,8 @@ export declare type ToolActivity = Message$1<"n0x.assistant.v1.ToolActivity"> & 
   /**
    * Solo con REJECTED. Codigo fijo: operation_unknown, operation_excluded,
    * person_only, invalid_request, server_field, permission_denied,
-   * read_failed, proposal_full, effects_full, call_limit.
+   * read_failed, proposal_full, effects_full, call_limit, probe_limit,
+   * autonomy_revoked.
    *
    * @generated from field: string error = 8;
    */

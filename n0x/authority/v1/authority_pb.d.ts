@@ -1359,6 +1359,261 @@ export declare type CreateEnrollmentCodeResponse = Message<"n0x.authority.v1.Cre
 export declare const CreateEnrollmentCodeResponseSchema: GenMessage<CreateEnrollmentCodeResponse>;
 
 /**
+ * @generated from message n0x.authority.v1.SetNodeTagsRequest
+ */
+export declare type SetNodeTagsRequest = Message<"n0x.authority.v1.SetNodeTagsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.authority.v1.Scope scope = 3;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string expected_revision = 4;
+   */
+  expectedRevision: string;
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string incarnation_id = 6;
+   */
+  incarnationId: string;
+
+  /**
+   * Replaces all tags on the node; an empty list clears tags.
+   *
+   * @generated from field: repeated string tags = 7;
+   */
+  tags: string[];
+};
+
+/**
+ * Describes the message n0x.authority.v1.SetNodeTagsRequest.
+ * Use `create(SetNodeTagsRequestSchema)` to create a new message.
+ */
+export declare const SetNodeTagsRequestSchema: GenMessage<SetNodeTagsRequest>;
+
+/**
+ * @generated from message n0x.authority.v1.SetNodeTagsResponse
+ */
+export declare type SetNodeTagsResponse = Message<"n0x.authority.v1.SetNodeTagsResponse"> & {
+  /**
+   * @generated from field: n0x.authority.v1.Operation operation = 1;
+   */
+  operation?: Operation | undefined;
+};
+
+/**
+ * Describes the message n0x.authority.v1.SetNodeTagsResponse.
+ * Use `create(SetNodeTagsResponseSchema)` to create a new message.
+ */
+export declare const SetNodeTagsResponseSchema: GenMessage<SetNodeTagsResponse>;
+
+/**
+ * @generated from message n0x.authority.v1.SetNodeRouteRequest
+ */
+export declare type SetNodeRouteRequest = Message<"n0x.authority.v1.SetNodeRouteRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.authority.v1.Scope scope = 3;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string expected_revision = 4;
+   */
+  expectedRevision: string;
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string incarnation_id = 6;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: bool advertised = 7;
+   */
+  advertised: boolean;
+};
+
+/**
+ * Describes the message n0x.authority.v1.SetNodeRouteRequest.
+ * Use `create(SetNodeRouteRequestSchema)` to create a new message.
+ */
+export declare const SetNodeRouteRequestSchema: GenMessage<SetNodeRouteRequest>;
+
+/**
+ * @generated from message n0x.authority.v1.SetNodeRouteResponse
+ */
+export declare type SetNodeRouteResponse = Message<"n0x.authority.v1.SetNodeRouteResponse"> & {
+  /**
+   * @generated from field: n0x.authority.v1.Operation operation = 1;
+   */
+  operation?: Operation | undefined;
+};
+
+/**
+ * Describes the message n0x.authority.v1.SetNodeRouteResponse.
+ * Use `create(SetNodeRouteResponseSchema)` to create a new message.
+ */
+export declare const SetNodeRouteResponseSchema: GenMessage<SetNodeRouteResponse>;
+
+/**
+ * @generated from message n0x.authority.v1.RetireNodeRequest
+ */
+export declare type RetireNodeRequest = Message<"n0x.authority.v1.RetireNodeRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.authority.v1.Scope scope = 3;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string expected_revision = 4;
+   */
+  expectedRevision: string;
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string incarnation_id = 6;
+   */
+  incarnationId: string;
+};
+
+/**
+ * Describes the message n0x.authority.v1.RetireNodeRequest.
+ * Use `create(RetireNodeRequestSchema)` to create a new message.
+ */
+export declare const RetireNodeRequestSchema: GenMessage<RetireNodeRequest>;
+
+/**
+ * @generated from message n0x.authority.v1.RetireNodeResponse
+ */
+export declare type RetireNodeResponse = Message<"n0x.authority.v1.RetireNodeResponse"> & {
+  /**
+   * @generated from field: n0x.authority.v1.Operation operation = 1;
+   */
+  operation?: Operation | undefined;
+};
+
+/**
+ * Describes the message n0x.authority.v1.RetireNodeResponse.
+ * Use `create(RetireNodeResponseSchema)` to create a new message.
+ */
+export declare const RetireNodeResponseSchema: GenMessage<RetireNodeResponse>;
+
+/**
+ * @generated from message n0x.authority.v1.CreateExternalNodeRequest
+ */
+export declare type CreateExternalNodeRequest = Message<"n0x.authority.v1.CreateExternalNodeRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.authority.v1.Scope scope = 3;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string expected_revision = 4;
+   */
+  expectedRevision: string;
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string name = 6;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string endpoint = 7;
+   */
+  endpoint: string;
+
+  /**
+   * @generated from field: bool advertised = 8;
+   */
+  advertised: boolean;
+
+  /**
+   * @generated from field: repeated string tags = 9;
+   */
+  tags: string[];
+};
+
+/**
+ * Describes the message n0x.authority.v1.CreateExternalNodeRequest.
+ * Use `create(CreateExternalNodeRequestSchema)` to create a new message.
+ */
+export declare const CreateExternalNodeRequestSchema: GenMessage<CreateExternalNodeRequest>;
+
+/**
+ * @generated from message n0x.authority.v1.CreateExternalNodeResponse
+ */
+export declare type CreateExternalNodeResponse = Message<"n0x.authority.v1.CreateExternalNodeResponse"> & {
+  /**
+   * @generated from field: n0x.authority.v1.Operation operation = 1;
+   */
+  operation?: Operation | undefined;
+};
+
+/**
+ * Describes the message n0x.authority.v1.CreateExternalNodeResponse.
+ * Use `create(CreateExternalNodeResponseSchema)` to create a new message.
+ */
+export declare const CreateExternalNodeResponseSchema: GenMessage<CreateExternalNodeResponse>;
+
+/**
  * @generated from message n0x.authority.v1.ListTenantsRequest
  */
 export declare type ListTenantsRequest = Message<"n0x.authority.v1.ListTenantsRequest"> & {
@@ -2529,6 +2784,38 @@ export declare const ResourceService: GenService<{
     methodKind: "unary";
     input: typeof CreateEnrollmentCodeRequestSchema;
     output: typeof CreateEnrollmentCodeResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.authority.v1.ResourceService.SetNodeTags
+   */
+  setNodeTags: {
+    methodKind: "unary";
+    input: typeof SetNodeTagsRequestSchema;
+    output: typeof SetNodeTagsResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.authority.v1.ResourceService.SetNodeRoute
+   */
+  setNodeRoute: {
+    methodKind: "unary";
+    input: typeof SetNodeRouteRequestSchema;
+    output: typeof SetNodeRouteResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.authority.v1.ResourceService.RetireNode
+   */
+  retireNode: {
+    methodKind: "unary";
+    input: typeof RetireNodeRequestSchema;
+    output: typeof RetireNodeResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.authority.v1.ResourceService.CreateExternalNode
+   */
+  createExternalNode: {
+    methodKind: "unary";
+    input: typeof CreateExternalNodeRequestSchema;
+    output: typeof CreateExternalNodeResponseSchema;
   },
 }>;
 
