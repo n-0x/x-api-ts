@@ -96,6 +96,11 @@ export declare type Conversation = Message$1<"n0x.assistant.v1.Conversation"> & 
    * @generated from field: repeated n0x.assistant.v1.VerificationRecord verifications = 15;
    */
   verifications: VerificationRecord[];
+
+  /**
+   * @generated from field: n0x.assistant.v1.ConversationOrigin origin = 16;
+   */
+  origin?: ConversationOrigin | undefined;
 };
 
 /**
@@ -103,6 +108,42 @@ export declare type Conversation = Message$1<"n0x.assistant.v1.Conversation"> & 
  * Use `create(ConversationSchema)` to create a new message.
  */
 export declare const ConversationSchema: GenMessage<Conversation>;
+
+/**
+ * @generated from message n0x.assistant.v1.ConversationOrigin
+ */
+export declare type ConversationOrigin = Message$1<"n0x.assistant.v1.ConversationOrigin"> & {
+  /**
+   * @generated from field: n0x.assistant.v1.ConversationOriginKind kind = 1;
+   */
+  kind: ConversationOriginKind;
+
+  /**
+   * @generated from field: string assignment_instance_id = 2;
+   */
+  assignmentInstanceId: string;
+
+  /**
+   * @generated from field: string initiative_id = 3;
+   */
+  initiativeId: string;
+
+  /**
+   * @generated from field: string charter_id = 4;
+   */
+  charterId: string;
+
+  /**
+   * @generated from field: string run_id = 5;
+   */
+  runId: string;
+};
+
+/**
+ * Describes the message n0x.assistant.v1.ConversationOrigin.
+ * Use `create(ConversationOriginSchema)` to create a new message.
+ */
+export declare const ConversationOriginSchema: GenMessage<ConversationOrigin>;
 
 /**
  * @generated from message n0x.assistant.v1.Message
@@ -375,8 +416,8 @@ export declare type ConversationContext = Message$1<"n0x.assistant.v1.Conversati
   /**
    * Objeto abierto en la vista, si hay uno. Tipo estable en minusculas: node,
    * workload, identity, group, permission, revision, assignment_instance,
-   * assignment_run, task, alert_rule, event, session. Ambos vacios o ambos
-   * presentes.
+   * assignment_run, assignment_initiative, task, alert_rule, event, session.
+   * Ambos vacios o ambos presentes.
    *
    * @generated from field: string object_type = 4;
    */
@@ -1204,6 +1245,31 @@ export declare type WatchConversationResponse = Message$1<"n0x.assistant.v1.Watc
 export declare const WatchConversationResponseSchema: GenMessage<WatchConversationResponse>;
 
 /**
+ * @generated from enum n0x.assistant.v1.ConversationOriginKind
+ */
+export enum ConversationOriginKind {
+  /**
+   * @generated from enum value: CONVERSATION_ORIGIN_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CONVERSATION_ORIGIN_KIND_USER_CHAT = 1;
+   */
+  USER_CHAT = 1,
+
+  /**
+   * @generated from enum value: CONVERSATION_ORIGIN_KIND_ASSIGNMENT_INITIATIVE = 2;
+   */
+  ASSIGNMENT_INITIATIVE = 2,
+}
+
+/**
+ * Describes the enum n0x.assistant.v1.ConversationOriginKind.
+ */
+export declare const ConversationOriginKindSchema: GenEnum<ConversationOriginKind>;
+
+/**
  * @generated from enum n0x.assistant.v1.AssistantTool
  */
 export enum AssistantTool {
@@ -1374,6 +1440,13 @@ export enum CanvasArtifactKind {
    * @generated from enum value: CANVAS_ARTIFACT_KIND_DATA_PANEL = 13;
    */
   DATA_PANEL = 13,
+
+  /**
+   * {"initiative_id":"...","run_id":"...","simulation_revision_number":0}
+   *
+   * @generated from enum value: CANVAS_ARTIFACT_KIND_INITIATIVE_IMPACT = 14;
+   */
+  INITIATIVE_IMPACT = 14,
 }
 
 /**
