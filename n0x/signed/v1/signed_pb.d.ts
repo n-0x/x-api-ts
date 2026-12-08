@@ -66,7 +66,8 @@ export declare type Member = Message<"n0x.signed.v1.Member"> & {
   endpoints: string[];
 
   /**
-   * @generated from field: repeated string tags = 6;
+   * @generated from field: repeated string tags = 6 [deprecated = true];
+   * @deprecated
    */
   tags: string[];
 };
@@ -130,12 +131,14 @@ export declare type Rule = Message<"n0x.signed.v1.Rule"> & {
   portEnd: number;
 
   /**
-   * @generated from field: string source_tag = 6;
+   * @generated from field: string source_tag = 6 [deprecated = true];
+   * @deprecated
    */
   sourceTag: string;
 
   /**
-   * @generated from field: string destination_tag = 7;
+   * @generated from field: string destination_tag = 7 [deprecated = true];
+   * @deprecated
    */
   destinationTag: string;
 };

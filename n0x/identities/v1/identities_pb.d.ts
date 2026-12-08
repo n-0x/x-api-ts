@@ -246,6 +246,11 @@ export declare type Identity = Message<"n0x.identities.v1.Identity"> & {
    * @generated from field: map<string, string> labels = 15;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 16;
+   */
+  tags: string[];
 };
 
 /**
@@ -490,6 +495,11 @@ export declare type CreatePersonRequest = Message<"n0x.identities.v1.CreatePerso
    * @generated from field: map<string, string> labels = 9;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 10;
+   */
+  tags: string[];
 };
 
 /**
@@ -577,6 +587,11 @@ export declare type CreateServiceAccountRequest = Message<"n0x.identities.v1.Cre
    * @generated from field: map<string, string> labels = 11;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 12;
+   */
+  tags: string[];
 };
 
 /**
@@ -676,6 +691,11 @@ export declare type CreateNodeEnrollmentRequest = Message<"n0x.identities.v1.Cre
    * @generated from field: map<string, string> labels = 10;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 11;
+   */
+  tags: string[];
 };
 
 /**
@@ -1390,6 +1410,11 @@ export declare type CreateGroupRequest = Message<"n0x.identities.v1.CreateGroupR
    * @generated from field: map<string, string> labels = 9;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 10;
+   */
+  tags: string[];
 };
 
 /**
@@ -1399,10 +1424,8 @@ export declare type CreateGroupRequest = Message<"n0x.identities.v1.CreateGroupR
 export declare const CreateGroupRequestSchema: GenMessage<CreateGroupRequest>;
 
 /**
- * Replaces the full label map. Keys and values use the policy label grammar;
- * a resource may have at most 32 labels. Direct changes recompile and run the
- * active policy test suite atomically. A failure leaves the active state intact.
- * Staged changes run through the gate at PublishDraft.
+ * Replaces the organizational label map. Labels are metadata only and do not
+ * trigger policy recompilation or PolicyTestSuite evaluation.
  *
  * @generated from message n0x.identities.v1.SetIdentityLabelsRequest
  */
@@ -1469,6 +1492,78 @@ export declare type SetIdentityLabelsResponse = Message<"n0x.identities.v1.SetId
  * Use `create(SetIdentityLabelsResponseSchema)` to create a new message.
  */
 export declare const SetIdentityLabelsResponseSchema: GenMessage<SetIdentityLabelsResponse>;
+
+/**
+ * Replaces the governed policy tags on an identity. Tags use lowercase
+ * identifiers ([a-z0-9][a-z0-9-]{0,31}; max 16 per resource). Direct changes
+ * recompile and run the active policy test suite atomically; staged changes run
+ * through the gate at PublishDraft.
+ *
+ * @generated from message n0x.identities.v1.SetIdentityTagsRequest
+ */
+export declare type SetIdentityTagsRequest = Message<"n0x.identities.v1.SetIdentityTagsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string identity_id = 3;
+   */
+  identityId: string;
+
+  /**
+   * @generated from field: repeated string tags = 4;
+   */
+  tags: string[];
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 7;
+   */
+  draftRevisionNumber?: bigint | undefined;
+};
+
+/**
+ * Describes the message n0x.identities.v1.SetIdentityTagsRequest.
+ * Use `create(SetIdentityTagsRequestSchema)` to create a new message.
+ */
+export declare const SetIdentityTagsRequestSchema: GenMessage<SetIdentityTagsRequest>;
+
+/**
+ * @generated from message n0x.identities.v1.SetIdentityTagsResponse
+ */
+export declare type SetIdentityTagsResponse = Message<"n0x.identities.v1.SetIdentityTagsResponse"> & {
+  /**
+   * @generated from field: n0x.identities.v1.Identity identity = 1;
+   */
+  identity?: Identity | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+};
+
+/**
+ * Describes the message n0x.identities.v1.SetIdentityTagsResponse.
+ * Use `create(SetIdentityTagsResponseSchema)` to create a new message.
+ */
+export declare const SetIdentityTagsResponseSchema: GenMessage<SetIdentityTagsResponse>;
 
 /**
  * @generated from message n0x.identities.v1.CreateGroupResponse
@@ -1852,9 +1947,8 @@ export declare const IdentitiesService: GenService<{
     output: typeof UpdateIdentityResponseSchema;
   },
   /**
-   * Requires iam.write on the target. Also requires policies.write in the
-   * tenant when the change alters any policy selector match. Check against
-   * active and applicable draft policies in the mutation transaction.
+   * Requires iam.write on the target. Labels are organizational metadata only
+   * and do not alter policy selectors or trigger policy recompilation.
    *
    * @generated from rpc n0x.identities.v1.IdentitiesService.SetIdentityLabels
    */
@@ -1862,6 +1956,17 @@ export declare const IdentitiesService: GenService<{
     methodKind: "unary";
     input: typeof SetIdentityLabelsRequestSchema;
     output: typeof SetIdentityLabelsResponseSchema;
+  },
+  /**
+   * Requires policies.write on the tenant. Replaces governed policy tags and
+   * reconciles network policies against the active PolicyTestSuite gate.
+   *
+   * @generated from rpc n0x.identities.v1.IdentitiesService.SetIdentityTags
+   */
+  setIdentityTags: {
+    methodKind: "unary";
+    input: typeof SetIdentityTagsRequestSchema;
+    output: typeof SetIdentityTagsResponseSchema;
   },
   /**
    * @generated from rpc n0x.identities.v1.IdentitiesService.SetIdentityProtection

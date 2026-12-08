@@ -175,7 +175,8 @@ export declare type NodeView = Message<"n0x.authority.v1.NodeView"> & {
   fresh: boolean;
 
   /**
-   * @generated from field: repeated string tags = 22;
+   * @generated from field: repeated string tags = 22 [deprecated = true];
+   * @deprecated
    */
   tags: string[];
 
@@ -497,7 +498,8 @@ export declare type Node = Message<"n0x.authority.v1.Node"> & {
   operationId: string;
 
   /**
-   * @generated from field: repeated string tags = 10;
+   * @generated from field: repeated string tags = 10 [deprecated = true];
+   * @deprecated
    */
   tags: string[];
 };
@@ -1034,7 +1036,8 @@ export declare type ExecuteCommandRequest = Message<"n0x.authority.v1.ExecuteCom
   /**
    * Present only for node.tags.set; an empty set clears tags.
    *
-   * @generated from field: n0x.authority.v1.TagSet tags = 14;
+   * @generated from field: n0x.authority.v1.TagSet tags = 14 [deprecated = true];
+   * @deprecated
    */
   tags?: TagSet | undefined;
 };
@@ -1586,7 +1589,8 @@ export declare type CreateExternalNodeRequest = Message<"n0x.authority.v1.Create
   advertised: boolean;
 
   /**
-   * @generated from field: repeated string tags = 9;
+   * @generated from field: repeated string tags = 9 [deprecated = true];
+   * @deprecated
    */
   tags: string[];
 };
@@ -2406,7 +2410,8 @@ export declare type ExecuteAdminCommandRequest = Message<"n0x.authority.v1.Execu
   /**
    * Present only for node.tags.set; an empty set clears tags.
    *
-   * @generated from field: n0x.authority.v1.TagSet tags = 14;
+   * @generated from field: n0x.authority.v1.TagSet tags = 14 [deprecated = true];
+   * @deprecated
    */
   tags?: TagSet | undefined;
 };
@@ -2787,6 +2792,7 @@ export declare const ResourceService: GenService<{
   },
   /**
    * @generated from rpc n0x.authority.v1.ResourceService.SetNodeTags
+   * @deprecated
    */
   setNodeTags: {
     methodKind: "unary";

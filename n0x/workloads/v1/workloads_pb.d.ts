@@ -235,6 +235,11 @@ export declare type Workload = Message<"n0x.workloads.v1.Workload"> & {
    * @generated from field: map<string, string> labels = 19;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 20;
+   */
+  tags: string[];
 };
 
 /**
@@ -763,6 +768,11 @@ export declare type CreateWorkloadRequest = Message<"n0x.workloads.v1.CreateWork
    * @generated from field: map<string, string> labels = 16;
    */
   labels: { [key: string]: string };
+
+  /**
+   * @generated from field: repeated string tags = 17;
+   */
+  tags: string[];
 };
 
 /**
@@ -1115,10 +1125,8 @@ export declare type SetWorkloadProtectionResponse = Message<"n0x.workloads.v1.Se
 export declare const SetWorkloadProtectionResponseSchema: GenMessage<SetWorkloadProtectionResponse>;
 
 /**
- * Replaces the full label map. Keys and values use the policy label grammar;
- * a resource may have at most 32 labels. Direct changes recompile and run the
- * active policy test suite atomically. A failure leaves the active state intact.
- * Staged changes run through the gate at PublishDraft.
+ * Replaces the organizational label map. Labels are metadata only and do not
+ * trigger policy recompilation or PolicyTestSuite evaluation.
  *
  * @generated from message n0x.workloads.v1.SetWorkloadLabelsRequest
  */
@@ -1185,6 +1193,78 @@ export declare type SetWorkloadLabelsResponse = Message<"n0x.workloads.v1.SetWor
  * Use `create(SetWorkloadLabelsResponseSchema)` to create a new message.
  */
 export declare const SetWorkloadLabelsResponseSchema: GenMessage<SetWorkloadLabelsResponse>;
+
+/**
+ * Replaces the governed policy tags on a workload. Tags use lowercase
+ * identifiers ([a-z0-9][a-z0-9-]{0,31}; max 16 per resource). Direct changes
+ * recompile and run the active policy test suite atomically; staged changes run
+ * through the gate at PublishDraft.
+ *
+ * @generated from message n0x.workloads.v1.SetWorkloadTagsRequest
+ */
+export declare type SetWorkloadTagsRequest = Message<"n0x.workloads.v1.SetWorkloadTagsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string workload_id = 3;
+   */
+  workloadId: string;
+
+  /**
+   * @generated from field: repeated string tags = 4;
+   */
+  tags: string[];
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 7;
+   */
+  draftRevisionNumber?: bigint | undefined;
+};
+
+/**
+ * Describes the message n0x.workloads.v1.SetWorkloadTagsRequest.
+ * Use `create(SetWorkloadTagsRequestSchema)` to create a new message.
+ */
+export declare const SetWorkloadTagsRequestSchema: GenMessage<SetWorkloadTagsRequest>;
+
+/**
+ * @generated from message n0x.workloads.v1.SetWorkloadTagsResponse
+ */
+export declare type SetWorkloadTagsResponse = Message<"n0x.workloads.v1.SetWorkloadTagsResponse"> & {
+  /**
+   * @generated from field: n0x.workloads.v1.Workload workload = 1;
+   */
+  workload?: Workload | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+};
+
+/**
+ * Describes the message n0x.workloads.v1.SetWorkloadTagsResponse.
+ * Use `create(SetWorkloadTagsResponseSchema)` to create a new message.
+ */
+export declare const SetWorkloadTagsResponseSchema: GenMessage<SetWorkloadTagsResponse>;
 
 /**
  * Detection is advisory; publishing does not require a matching observation.
@@ -1681,9 +1761,8 @@ export declare const WorkloadsService: GenService<{
     output: typeof SetWorkloadProtectionResponseSchema;
   },
   /**
-   * Requires nodes.write on the target. Also requires policies.write in the
-   * tenant when the change alters any policy selector match. Check against
-   * active and applicable draft policies in the mutation transaction.
+   * Requires nodes.write on the target. Labels are organizational metadata only
+   * and do not alter policy selectors or trigger policy recompilation.
    *
    * @generated from rpc n0x.workloads.v1.WorkloadsService.SetWorkloadLabels
    */
@@ -1691,6 +1770,17 @@ export declare const WorkloadsService: GenService<{
     methodKind: "unary";
     input: typeof SetWorkloadLabelsRequestSchema;
     output: typeof SetWorkloadLabelsResponseSchema;
+  },
+  /**
+   * Requires policies.write on the tenant. Replaces governed policy tags and
+   * reconciles network policies against the active PolicyTestSuite gate.
+   *
+   * @generated from rpc n0x.workloads.v1.WorkloadsService.SetWorkloadTags
+   */
+  setWorkloadTags: {
+    methodKind: "unary";
+    input: typeof SetWorkloadTagsRequestSchema;
+    output: typeof SetWorkloadTagsResponseSchema;
   },
   /**
    * @generated from rpc n0x.workloads.v1.WorkloadsService.ListListeningPorts

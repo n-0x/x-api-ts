@@ -138,12 +138,14 @@ export declare type IdentitySelector = Message<"n0x.policy.v1.IdentitySelector">
   identityIds: string[];
 
   /**
-   * @generated from field: repeated string group_ids = 2;
+   * @generated from field: repeated string group_ids = 2 [deprecated = true];
+   * @deprecated
    */
   groupIds: string[];
 
   /**
-   * @generated from field: map<string, string> match_labels = 3;
+   * @generated from field: map<string, string> match_labels = 3 [deprecated = true];
+   * @deprecated
    */
   matchLabels: { [key: string]: string };
 
@@ -153,9 +155,15 @@ export declare type IdentitySelector = Message<"n0x.policy.v1.IdentitySelector">
   any: boolean;
 
   /**
-   * @generated from field: n0x.policy.v1.IdentityExclusion except = 5;
+   * @generated from field: n0x.policy.v1.IdentityExclusion except = 5 [deprecated = true];
+   * @deprecated
    */
   except?: IdentityExclusion | undefined;
+
+  /**
+   * @generated from field: repeated string tags = 6;
+   */
+  tags: string[];
 };
 
 /**
@@ -195,7 +203,8 @@ export declare type WorkloadSelector = Message<"n0x.policy.v1.WorkloadSelector">
   workloadIds: string[];
 
   /**
-   * @generated from field: map<string, string> match_labels = 2;
+   * @generated from field: map<string, string> match_labels = 2 [deprecated = true];
+   * @deprecated
    */
   matchLabels: { [key: string]: string };
 
@@ -205,9 +214,15 @@ export declare type WorkloadSelector = Message<"n0x.policy.v1.WorkloadSelector">
   any: boolean;
 
   /**
-   * @generated from field: n0x.policy.v1.WorkloadExclusion except = 4;
+   * @generated from field: n0x.policy.v1.WorkloadExclusion except = 4 [deprecated = true];
+   * @deprecated
    */
   except?: WorkloadExclusion | undefined;
+
+  /**
+   * @generated from field: repeated string tags = 5;
+   */
+  tags: string[];
 };
 
 /**
@@ -316,12 +331,14 @@ export declare type PolicyRule = Message<"n0x.policy.v1.PolicyRule"> & {
   } | { case: undefined; value?: undefined };
 
   /**
-   * @generated from field: n0x.policy.v1.AccessLayer layer = 5;
+   * @generated from field: n0x.policy.v1.AccessLayer layer = 5 [deprecated = true];
+   * @deprecated
    */
   layer: AccessLayer;
 
   /**
-   * @generated from field: n0x.policy.v1.PolicyConditions conditions = 6;
+   * @generated from field: n0x.policy.v1.PolicyConditions conditions = 6 [deprecated = true];
+   * @deprecated
    */
   conditions?: PolicyConditions | undefined;
 };
@@ -3143,12 +3160,14 @@ export enum AccessMissingReason {
   DENIED_BY_GUARDRAIL = 2,
 
   /**
-   * @generated from enum value: ACCESS_MISSING_REASON_NOT_IN_GROUP = 3;
+   * @generated from enum value: ACCESS_MISSING_REASON_NOT_IN_GROUP = 3 [deprecated = true];
+   * @deprecated
    */
   NOT_IN_GROUP = 3,
 
   /**
-   * @generated from enum value: ACCESS_MISSING_REASON_LABEL_MISMATCH = 4;
+   * @generated from enum value: ACCESS_MISSING_REASON_LABEL_MISMATCH = 4 [deprecated = true];
+   * @deprecated
    */
   LABEL_MISMATCH = 4,
 
@@ -3196,6 +3215,11 @@ export enum AccessMissingReason {
    * @generated from enum value: ACCESS_MISSING_REASON_HTTP_PATH_DENIED = 13;
    */
   HTTP_PATH_DENIED = 13,
+
+  /**
+   * @generated from enum value: ACCESS_MISSING_REASON_TAG_MISMATCH = 14;
+   */
+  TAG_MISMATCH = 14,
 }
 
 /**
