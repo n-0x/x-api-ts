@@ -2,7 +2,7 @@
 // @generated from file n0x/authority/v1/authority.proto (package n0x.authority.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { FlowTelemetry } from "../../control/v1/control_pb.js";
 import type { Rule } from "../../signed/v1/signed_pb.js";
@@ -668,6 +668,13 @@ export declare type Tenant = Message<"n0x.authority.v1.Tenant"> & {
    * @generated from field: optional uint64 revision_number = 12;
    */
   revisionNumber?: bigint | undefined;
+
+  /**
+   * Policy mutation governance mode (FLEXIBLE default vs REQUIRE_DRAFT_REVIEW).
+   *
+   * @generated from field: n0x.authority.v1.PolicyWorkflowMode policy_workflow_mode = 13;
+   */
+  policyWorkflowMode: PolicyWorkflowMode;
 };
 
 /**
@@ -1739,6 +1746,11 @@ export declare type CreateTenantRequest = Message<"n0x.authority.v1.CreateTenant
    * @generated from field: optional string reason = 8;
    */
   reason?: string | undefined;
+
+  /**
+   * @generated from field: n0x.authority.v1.PolicyWorkflowMode policy_workflow_mode = 9;
+   */
+  policyWorkflowMode: PolicyWorkflowMode;
 };
 
 /**
@@ -1814,6 +1826,13 @@ export declare type UpdateTenantSettingsRequest = Message<"n0x.authority.v1.Upda
    * @generated from field: optional uint64 draft_revision_number = 8;
    */
   draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * Optional workflow mode update; UNSPECIFIED preserves the current setting.
+   *
+   * @generated from field: n0x.authority.v1.PolicyWorkflowMode policy_workflow_mode = 9;
+   */
+  policyWorkflowMode: PolicyWorkflowMode;
 };
 
 /**
@@ -2729,6 +2748,34 @@ export declare type CreateAdminEnrollmentCodeResponse = Message<"n0x.authority.v
  * Use `create(CreateAdminEnrollmentCodeResponseSchema)` to create a new message.
  */
 export declare const CreateAdminEnrollmentCodeResponseSchema: GenMessage<CreateAdminEnrollmentCodeResponse>;
+
+/**
+ * Controls whether human policy mutations may apply directly or must pass
+ * through a draft review cycle. FLEXIBLE (and UNSPECIFIED) is the default.
+ *
+ * @generated from enum n0x.authority.v1.PolicyWorkflowMode
+ */
+export enum PolicyWorkflowMode {
+  /**
+   * @generated from enum value: POLICY_WORKFLOW_MODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: POLICY_WORKFLOW_MODE_FLEXIBLE = 1;
+   */
+  FLEXIBLE = 1,
+
+  /**
+   * @generated from enum value: POLICY_WORKFLOW_MODE_REQUIRE_DRAFT_REVIEW = 2;
+   */
+  REQUIRE_DRAFT_REVIEW = 2,
+}
+
+/**
+ * Describes the enum n0x.authority.v1.PolicyWorkflowMode.
+ */
+export declare const PolicyWorkflowModeSchema: GenEnum<PolicyWorkflowMode>;
 
 /**
  * @generated from service n0x.authority.v1.ResourceService

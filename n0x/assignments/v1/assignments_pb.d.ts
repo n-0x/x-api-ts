@@ -5,6 +5,7 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Duration, Timestamp } from "@bufbuild/protobuf/wkt";
+import type { ApplyMode, PolicyTestFailure, PolicyWarning } from "../../policy/v1/policy_pb.js";
 
 /**
  * Describes the file n0x/assignments/v1/assignments.proto.
@@ -1989,6 +1990,19 @@ export declare type AcceptRecommendationRequest = Message<"n0x.assignments.v1.Ac
    * @generated from field: string request_id = 7;
    */
   requestId: string;
+
+  /**
+   * APPLY_MODE_DIRECT publishes directly (subject to tenant PolicyWorkflowMode
+   * and active policy tests); APPLY_MODE_STAGE_DRAFT or UNSPECIFIED stages in a draft.
+   *
+   * @generated from field: n0x.policy.v1.ApplyMode apply_mode = 8;
+   */
+  applyMode: ApplyMode;
+
+  /**
+   * @generated from field: bool validate_only = 9;
+   */
+  validateOnly: boolean;
 };
 
 /**
@@ -2032,6 +2046,16 @@ export declare type AcceptRecommendationResponse = Message<"n0x.assignments.v1.A
    * @generated from field: uint64 revision_number = 6;
    */
   revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 7;
+   */
+  failedTests: PolicyTestFailure[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyWarning warnings = 8;
+   */
+  warnings: PolicyWarning[];
 };
 
 /**

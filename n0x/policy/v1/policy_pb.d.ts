@@ -1370,6 +1370,13 @@ export declare type CreatePolicyRequest = Message<"n0x.policy.v1.CreatePolicyReq
    * @generated from field: n0x.policy.v1.RevisionOrigin origin = 7;
    */
   origin?: RevisionOrigin | undefined;
+
+  /**
+   * Validate and evaluate active policy tests without writing any revision.
+   *
+   * @generated from field: bool validate_only = 8;
+   */
+  validateOnly: boolean;
 };
 
 /**
@@ -1401,6 +1408,11 @@ export declare type CreatePolicyResponse = Message<"n0x.policy.v1.CreatePolicyRe
    * @generated from field: repeated n0x.policy.v1.LayerRecommendation layer_recommendations = 4;
    */
   layerRecommendations: LayerRecommendation[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 5;
+   */
+  failedTests: PolicyTestFailure[];
 };
 
 /**
@@ -1452,6 +1464,11 @@ export declare type UpdatePolicyRequest = Message<"n0x.policy.v1.UpdatePolicyReq
    * @generated from field: n0x.policy.v1.RevisionOrigin origin = 8;
    */
   origin?: RevisionOrigin | undefined;
+
+  /**
+   * @generated from field: bool validate_only = 9;
+   */
+  validateOnly: boolean;
 };
 
 /**
@@ -1483,6 +1500,11 @@ export declare type UpdatePolicyResponse = Message<"n0x.policy.v1.UpdatePolicyRe
    * @generated from field: repeated n0x.policy.v1.LayerRecommendation layer_recommendations = 4;
    */
   layerRecommendations: LayerRecommendation[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 5;
+   */
+  failedTests: PolicyTestFailure[];
 };
 
 /**
@@ -1534,6 +1556,11 @@ export declare type RemovePolicyRequest = Message<"n0x.policy.v1.RemovePolicyReq
    * @generated from field: n0x.policy.v1.RevisionOrigin origin = 8;
    */
   origin?: RevisionOrigin | undefined;
+
+  /**
+   * @generated from field: bool validate_only = 9;
+   */
+  validateOnly: boolean;
 };
 
 /**
@@ -1550,6 +1577,16 @@ export declare type RemovePolicyResponse = Message<"n0x.policy.v1.RemovePolicyRe
    * @generated from field: uint64 revision_number = 1;
    */
   revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyWarning warnings = 2;
+   */
+  warnings: PolicyWarning[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 3;
+   */
+  failedTests: PolicyTestFailure[];
 };
 
 /**
@@ -1557,6 +1594,147 @@ export declare type RemovePolicyResponse = Message<"n0x.policy.v1.RemovePolicyRe
  * Use `create(RemovePolicyResponseSchema)` to create a new message.
  */
 export declare const RemovePolicyResponseSchema: GenMessage<RemovePolicyResponse>;
+
+/**
+ * @generated from message n0x.policy.v1.PolicyUpsert
+ */
+export declare type PolicyUpsert = Message<"n0x.policy.v1.PolicyUpsert"> & {
+  /**
+   * @generated from field: n0x.policy.v1.NetworkPolicy policy = 1;
+   */
+  policy?: NetworkPolicy | undefined;
+
+  /**
+   * Empty when creating a new policy; required when updating an existing policy_id.
+   *
+   * @generated from field: string expected_version = 2;
+   */
+  expectedVersion: string;
+};
+
+/**
+ * Describes the message n0x.policy.v1.PolicyUpsert.
+ * Use `create(PolicyUpsertSchema)` to create a new message.
+ */
+export declare const PolicyUpsertSchema: GenMessage<PolicyUpsert>;
+
+/**
+ * @generated from message n0x.policy.v1.PolicyRemoval
+ */
+export declare type PolicyRemoval = Message<"n0x.policy.v1.PolicyRemoval"> & {
+  /**
+   * @generated from field: string policy_id = 1;
+   */
+  policyId: string;
+
+  /**
+   * @generated from field: string expected_version = 2;
+   */
+  expectedVersion: string;
+};
+
+/**
+ * Describes the message n0x.policy.v1.PolicyRemoval.
+ * Use `create(PolicyRemovalSchema)` to create a new message.
+ */
+export declare const PolicyRemovalSchema: GenMessage<PolicyRemoval>;
+
+/**
+ * @generated from message n0x.policy.v1.ApplyPolicyBatchRequest
+ */
+export declare type ApplyPolicyBatchRequest = Message<"n0x.policy.v1.ApplyPolicyBatchRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyUpsert upserts = 3;
+   */
+  upserts: PolicyUpsert[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyRemoval removals = 4;
+   */
+  removals: PolicyRemoval[];
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: optional uint64 draft_revision_number = 7;
+   */
+  draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * @generated from field: n0x.policy.v1.RevisionOrigin origin = 8;
+   */
+  origin?: RevisionOrigin | undefined;
+
+  /**
+   * @generated from field: bool validate_only = 9;
+   */
+  validateOnly: boolean;
+};
+
+/**
+ * Describes the message n0x.policy.v1.ApplyPolicyBatchRequest.
+ * Use `create(ApplyPolicyBatchRequestSchema)` to create a new message.
+ */
+export declare const ApplyPolicyBatchRequestSchema: GenMessage<ApplyPolicyBatchRequest>;
+
+/**
+ * @generated from message n0x.policy.v1.ApplyPolicyBatchResponse
+ */
+export declare type ApplyPolicyBatchResponse = Message<"n0x.policy.v1.ApplyPolicyBatchResponse"> & {
+  /**
+   * @generated from field: n0x.policy.v1.Revision revision = 1;
+   */
+  revision?: Revision | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 2;
+   */
+  revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.NetworkPolicy policies = 3;
+   */
+  policies: NetworkPolicy[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyWarning warnings = 4;
+   */
+  warnings: PolicyWarning[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.LayerRecommendation layer_recommendations = 5;
+   */
+  layerRecommendations: LayerRecommendation[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 6;
+   */
+  failedTests: PolicyTestFailure[];
+};
+
+/**
+ * Describes the message n0x.policy.v1.ApplyPolicyBatchResponse.
+ * Use `create(ApplyPolicyBatchResponseSchema)` to create a new message.
+ */
+export declare const ApplyPolicyBatchResponseSchema: GenMessage<ApplyPolicyBatchResponse>;
 
 /**
  * @generated from message n0x.policy.v1.SetPolicyProtectionRequest
@@ -2137,6 +2315,30 @@ export declare type CompareResponse = Message<"n0x.policy.v1.CompareResponse"> &
 export declare const CompareResponseSchema: GenMessage<CompareResponse>;
 
 /**
+ * Ephemeral candidate changes applied in memory during SimulatePolicy without
+ * mutating live policies or creating a draft revision.
+ *
+ * @generated from message n0x.policy.v1.PolicyOverlay
+ */
+export declare type PolicyOverlay = Message<"n0x.policy.v1.PolicyOverlay"> & {
+  /**
+   * @generated from field: repeated n0x.policy.v1.NetworkPolicy upsert_policies = 1;
+   */
+  upsertPolicies: NetworkPolicy[];
+
+  /**
+   * @generated from field: repeated string remove_policy_ids = 2;
+   */
+  removePolicyIds: string[];
+};
+
+/**
+ * Describes the message n0x.policy.v1.PolicyOverlay.
+ * Use `create(PolicyOverlaySchema)` to create a new message.
+ */
+export declare const PolicyOverlaySchema: GenMessage<PolicyOverlay>;
+
+/**
  * @generated from message n0x.policy.v1.SimulatePolicyRequest
  */
 export declare type SimulatePolicyRequest = Message<"n0x.policy.v1.SimulatePolicyRequest"> & {
@@ -2159,6 +2361,19 @@ export declare type SimulatePolicyRequest = Message<"n0x.policy.v1.SimulatePolic
    * @generated from field: optional uint64 draft_revision_number = 4;
    */
   draftRevisionNumber?: bigint | undefined;
+
+  /**
+   * @generated from field: n0x.policy.v1.PolicyOverlay candidate_overlay = 5;
+   */
+  candidateOverlay?: PolicyOverlay | undefined;
+
+  /**
+   * When true (or when candidate_overlay is present), evaluate active policy
+   * tests and static warnings against the effective candidate snapshot.
+   *
+   * @generated from field: bool include_test_evaluation = 6;
+   */
+  includeTestEvaluation: boolean;
 };
 
 /**
@@ -2184,6 +2399,21 @@ export declare type SimulatePolicyResponse = Message<"n0x.policy.v1.SimulatePoli
    * @generated from field: uint64 revision_number = 2;
    */
   revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 3;
+   */
+  failedTests: PolicyTestFailure[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyWarning warnings = 4;
+   */
+  warnings: PolicyWarning[];
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.LayerRecommendation layer_recommendations = 5;
+   */
+  layerRecommendations: LayerRecommendation[];
 };
 
 /**
@@ -2235,6 +2465,23 @@ export declare type SynthesizePolicyDraftRequest = Message<"n0x.policy.v1.Synthe
    * @generated from field: n0x.policy.v1.RevisionOrigin origin = 8;
    */
   origin?: RevisionOrigin | undefined;
+
+  /**
+   * APPLY_MODE_DIRECT publishes synthesized candidates directly (subject to
+   * tenant PolicyWorkflowMode and active tests); APPLY_MODE_STAGE_DRAFT or
+   * UNSPECIFIED stages into a draft.
+   *
+   * @generated from field: n0x.policy.v1.ApplyMode apply_mode = 9;
+   */
+  applyMode: ApplyMode;
+
+  /**
+   * When true, synthesize and return candidates/conflicts/warnings without
+   * creating a draft or publishing a revision.
+   *
+   * @generated from field: bool preview_only = 10;
+   */
+  previewOnly: boolean;
 };
 
 /**
@@ -2244,8 +2491,9 @@ export declare type SynthesizePolicyDraftRequest = Message<"n0x.policy.v1.Synthe
 export declare const SynthesizePolicyDraftRequestSchema: GenMessage<SynthesizePolicyDraftRequest>;
 
 /**
- * Writes only to the draft and preserves guardrails. If any EXACT probe is
- * unrepresentable, report the per-probe conflict and leave the draft intact.
+ * Synthesizes candidate policies from probes while preserving guardrails.
+ * If any EXACT probe is unrepresentable, report per-probe conflicts and leave
+ * live and draft state intact.
  *
  * @generated from message n0x.policy.v1.SynthesizePolicyDraftResponse
  */
@@ -2269,6 +2517,16 @@ export declare type SynthesizePolicyDraftResponse = Message<"n0x.policy.v1.Synth
    * @generated from field: repeated n0x.policy.v1.PolicyWarning warnings = 4;
    */
   warnings: PolicyWarning[];
+
+  /**
+   * @generated from field: uint64 revision_number = 5;
+   */
+  revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.policy.v1.PolicyTestFailure failed_tests = 6;
+   */
+  failedTests: PolicyTestFailure[];
 };
 
 /**
@@ -2784,6 +3042,34 @@ export enum PolicyEffect {
  * Describes the enum n0x.policy.v1.PolicyEffect.
  */
 export declare const PolicyEffectSchema: GenEnum<PolicyEffect>;
+
+/**
+ * Controls whether a governed mutation publishes directly or stages in a draft.
+ * UNSPECIFIED preserves each RPC's historical default.
+ *
+ * @generated from enum n0x.policy.v1.ApplyMode
+ */
+export enum ApplyMode {
+  /**
+   * @generated from enum value: APPLY_MODE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: APPLY_MODE_DIRECT = 1;
+   */
+  DIRECT = 1,
+
+  /**
+   * @generated from enum value: APPLY_MODE_STAGE_DRAFT = 2;
+   */
+  STAGE_DRAFT = 2,
+}
+
+/**
+ * Describes the enum n0x.policy.v1.ApplyMode.
+ */
+export declare const ApplyModeSchema: GenEnum<ApplyMode>;
 
 /**
  * @generated from enum n0x.policy.v1.AccessLayer
@@ -3431,6 +3717,14 @@ export declare const NetworkPolicyService: GenService<{
     methodKind: "unary";
     input: typeof RemovePolicyRequestSchema;
     output: typeof RemovePolicyResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.policy.v1.NetworkPolicyService.ApplyPolicyBatch
+   */
+  applyPolicyBatch: {
+    methodKind: "unary";
+    input: typeof ApplyPolicyBatchRequestSchema;
+    output: typeof ApplyPolicyBatchResponseSchema;
   },
   /**
    * @generated from rpc n0x.policy.v1.NetworkPolicyService.SetPolicyProtection

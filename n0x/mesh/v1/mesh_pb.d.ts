@@ -540,6 +540,16 @@ export declare type ForwardRequest = Message<"n0x.mesh.v1.ForwardRequest"> & {
      */
     value: AnswerNodeQueryRequest;
     case: "answerNodeQuery";
+  } | {
+    /**
+     * Forward between controllers to the scope owner; carries the node session
+     * and returns n0x.workloads.v1.ListWorkloadsResponse bytes in
+     * ForwardResponse.response.
+     *
+     * @generated from field: n0x.control.v1.RenewLeaseRequest list_assigned_workloads = 25;
+     */
+    value: RenewLeaseRequest;
+    case: "listAssignedWorkloads";
   } | { case: undefined; value?: undefined };
 };
 
