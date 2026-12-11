@@ -837,6 +837,39 @@ export declare type RenewLeaseRequest = Message<"n0x.control.v1.RenewLeaseReques
 export declare const RenewLeaseRequestSchema: GenMessage<RenewLeaseRequest>;
 
 /**
+ * @generated from message n0x.control.v1.MetricsUploadGrant
+ */
+export declare type MetricsUploadGrant = Message<"n0x.control.v1.MetricsUploadGrant"> & {
+  /**
+   * @generated from field: string grant = 1;
+   */
+  grant: string;
+
+  /**
+   * @generated from field: string kid = 2;
+   */
+  kid: string;
+
+  /**
+   * Unix seconds when the Ed25519 upload grant expires.
+   *
+   * @generated from field: int64 expires_at = 3;
+   */
+  expiresAt: bigint;
+
+  /**
+   * @generated from field: string ingest_url = 4;
+   */
+  ingestUrl: string;
+};
+
+/**
+ * Describes the message n0x.control.v1.MetricsUploadGrant.
+ * Use `create(MetricsUploadGrantSchema)` to create a new message.
+ */
+export declare const MetricsUploadGrantSchema: GenMessage<MetricsUploadGrant>;
+
+/**
  * @generated from message n0x.control.v1.RenewLeaseResponse
  */
 export declare type RenewLeaseResponse = Message<"n0x.control.v1.RenewLeaseResponse"> & {
@@ -844,6 +877,11 @@ export declare type RenewLeaseResponse = Message<"n0x.control.v1.RenewLeaseRespo
    * @generated from field: bytes jws = 1;
    */
   jws: Uint8Array;
+
+  /**
+   * @generated from field: n0x.control.v1.MetricsUploadGrant metrics_upload_grant = 2;
+   */
+  metricsUploadGrant?: MetricsUploadGrant | undefined;
 };
 
 /**

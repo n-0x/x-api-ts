@@ -5,11 +5,71 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { MetricsDocument } from "../../control/v1/control_pb.js";
 
 /**
  * Describes the file n0x/metrics/v1/metrics.proto.
  */
 export declare const file_n0x_metrics_v1_metrics: GenFile;
+
+/**
+ * @generated from message n0x.metrics.v1.IssueReadGrantRequest
+ */
+export declare type IssueReadGrantRequest = Message<"n0x.metrics.v1.IssueReadGrantRequest"> & {
+  /**
+   * @generated from field: optional string account_id = 1;
+   */
+  accountId?: string | undefined;
+
+  /**
+   * @generated from field: optional string tenant_id = 2;
+   */
+  tenantId?: string | undefined;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.IssueReadGrantRequest.
+ * Use `create(IssueReadGrantRequestSchema)` to create a new message.
+ */
+export declare const IssueReadGrantRequestSchema: GenMessage<IssueReadGrantRequest>;
+
+/**
+ * @generated from message n0x.metrics.v1.IssueReadGrantResponse
+ */
+export declare type IssueReadGrantResponse = Message<"n0x.metrics.v1.IssueReadGrantResponse"> & {
+  /**
+   * Compact JWS/Ed25519 token.
+   *
+   * @generated from field: string grant = 1;
+   */
+  grant: string;
+
+  /**
+   * @generated from field: string kid = 2;
+   */
+  kid: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 3;
+   */
+  expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string edge_base_url = 4;
+   */
+  edgeBaseUrl: string;
+
+  /**
+   * @generated from field: repeated string allowed_incarnation_ids = 5;
+   */
+  allowedIncarnationIds: string[];
+};
+
+/**
+ * Describes the message n0x.metrics.v1.IssueReadGrantResponse.
+ * Use `create(IssueReadGrantResponseSchema)` to create a new message.
+ */
+export declare const IssueReadGrantResponseSchema: GenMessage<IssueReadGrantResponse>;
 
 /**
  * @generated from message n0x.metrics.v1.GetSeriesRequest
@@ -188,6 +248,120 @@ export declare type Bucket = Message<"n0x.metrics.v1.Bucket"> & {
  * Use `create(BucketSchema)` to create a new message.
  */
 export declare const BucketSchema: GenMessage<Bucket>;
+
+/**
+ * @generated from message n0x.metrics.v1.SubjectMetricsDocuments
+ */
+export declare type SubjectMetricsDocuments = Message<"n0x.metrics.v1.SubjectMetricsDocuments"> & {
+  /**
+   * "node" for host-level metrics, or "w:<workload_id>" for workload metrics.
+   *
+   * @generated from field: string subject_key = 1;
+   */
+  subjectKey: string;
+
+  /**
+   * @generated from field: repeated n0x.control.v1.MetricsDocument documents = 2;
+   */
+  documents: MetricsDocument[];
+};
+
+/**
+ * Describes the message n0x.metrics.v1.SubjectMetricsDocuments.
+ * Use `create(SubjectMetricsDocumentsSchema)` to create a new message.
+ */
+export declare const SubjectMetricsDocumentsSchema: GenMessage<SubjectMetricsDocuments>;
+
+/**
+ * @generated from message n0x.metrics.v1.TrailingWindow
+ */
+export declare type TrailingWindow = Message<"n0x.metrics.v1.TrailingWindow"> & {
+  /**
+   * @generated from field: n0x.metrics.v1.Range range = 1;
+   */
+  range: Range;
+
+  /**
+   * @generated from field: uint32 bucket_seconds = 2;
+   */
+  bucketSeconds: number;
+
+  /**
+   * @generated from field: int64 start_unix = 3;
+   */
+  startUnix: bigint;
+
+  /**
+   * @generated from field: int64 end_unix = 4;
+   */
+  endUnix: bigint;
+
+  /**
+   * @generated from field: bytes completeness_mask = 5;
+   */
+  completenessMask: Uint8Array;
+
+  /**
+   * @generated from field: repeated n0x.metrics.v1.SubjectMetricsDocuments subject_documents = 6;
+   */
+  subjectDocuments: SubjectMetricsDocuments[];
+};
+
+/**
+ * Describes the message n0x.metrics.v1.TrailingWindow.
+ * Use `create(TrailingWindowSchema)` to create a new message.
+ */
+export declare const TrailingWindowSchema: GenMessage<TrailingWindow>;
+
+/**
+ * @generated from message n0x.metrics.v1.MetricsBlock
+ */
+export declare type MetricsBlock = Message<"n0x.metrics.v1.MetricsBlock"> & {
+  /**
+   * @generated from field: uint32 schema_version = 1;
+   */
+  schemaVersion: number;
+
+  /**
+   * @generated from field: n0x.metrics.v1.WindowTier window_tier = 2;
+   */
+  windowTier: WindowTier;
+
+  /**
+   * @generated from field: int64 epoch_start_unix = 3;
+   */
+  epochStartUnix: bigint;
+
+  /**
+   * @generated from field: uint32 bucket_seconds = 4;
+   */
+  bucketSeconds: number;
+
+  /**
+   * @generated from field: bytes completeness_mask = 5;
+   */
+  completenessMask: Uint8Array;
+
+  /**
+   * Primary closed hour @ 1m (WINDOW_TIER_HOURLY) or closed day @ 15m (WINDOW_TIER_DAILY).
+   *
+   * @generated from field: repeated n0x.metrics.v1.SubjectMetricsDocuments subject_documents = 6;
+   */
+  subjectDocuments: SubjectMetricsDocuments[];
+
+  /**
+   * Pre-rolled trailing windows: {6h @ 5m, 24h @ 15m} for HOURLY; {7d @ 1h, 30d @ 4h} for DAILY.
+   *
+   * @generated from field: repeated n0x.metrics.v1.TrailingWindow trailing_windows = 7;
+   */
+  trailingWindows: TrailingWindow[];
+};
+
+/**
+ * Describes the message n0x.metrics.v1.MetricsBlock.
+ * Use `create(MetricsBlockSchema)` to create a new message.
+ */
+export declare const MetricsBlockSchema: GenMessage<MetricsBlock>;
 
 /**
  * Cada rango fija el numero de buckets y su duracion, tambien para previous.
@@ -596,6 +770,31 @@ export enum Unit {
 export declare const UnitSchema: GenEnum<Unit>;
 
 /**
+ * @generated from enum n0x.metrics.v1.WindowTier
+ */
+export enum WindowTier {
+  /**
+   * @generated from enum value: WINDOW_TIER_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: WINDOW_TIER_HOURLY = 1;
+   */
+  HOURLY = 1,
+
+  /**
+   * @generated from enum value: WINDOW_TIER_DAILY = 2;
+   */
+  DAILY = 2,
+}
+
+/**
+ * Describes the enum n0x.metrics.v1.WindowTier.
+ */
+export declare const WindowTierSchema: GenEnum<WindowTier>;
+
+/**
  * Historico servido por resources. Los agregados por minuto y por hora viven
  * en cada nodo y resources los pide al nodo bajo demanda (ADR 0028); no hay
  * copia central. Sin IPs, puertos ni filas por flujo (ADR 0026, punto 1).
@@ -614,6 +813,17 @@ export declare const MetricsService: GenService<{
     methodKind: "unary";
     input: typeof GetSeriesRequestSchema;
     output: typeof GetSeriesResponseSchema;
+  },
+  /**
+   * Mints a short-lived Ed25519 read grant for browser/console access to
+   * Cloudflare Edge R2 trailing-window metrics blocks (ADR 0047 D3).
+   *
+   * @generated from rpc n0x.metrics.v1.MetricsService.IssueReadGrant
+   */
+  issueReadGrant: {
+    methodKind: "unary";
+    input: typeof IssueReadGrantRequestSchema;
+    output: typeof IssueReadGrantResponseSchema;
   },
 }>;
 
