@@ -4157,6 +4157,56 @@ export declare type QueryNodeFlowsResponse = Message<"n0x.control.v1.QueryNodeFl
 export declare const QueryNodeFlowsResponseSchema: GenMessage<QueryNodeFlowsResponse>;
 
 /**
+ * Ephemeral wake signal delivered to a node when a live metrics lease is issued,
+ * directing it to open an outbound stream to the assigned n0x-livemetrics replica
+ * (ADR 0047 D4).
+ *
+ * @generated from message n0x.control.v1.LiveMetricsWake
+ */
+export declare type LiveMetricsWake = Message<"n0x.control.v1.LiveMetricsWake"> & {
+  /**
+   * @generated from field: string wake_id = 1;
+   */
+  wakeId: string;
+
+  /**
+   * @generated from field: n0x.control.v1.Scope scope = 2;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 3;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: string replica_host = 4;
+   */
+  replicaHost: string;
+
+  /**
+   * @generated from field: string stream_url = 5;
+   */
+  streamUrl: string;
+
+  /**
+   * @generated from field: int64 expires_at = 6;
+   */
+  expiresAt: bigint;
+
+  /**
+   * @generated from field: bool include_flows = 7;
+   */
+  includeFlows: boolean;
+};
+
+/**
+ * Describes the message n0x.control.v1.LiveMetricsWake.
+ * Use `create(LiveMetricsWakeSchema)` to create a new message.
+ */
+export declare const LiveMetricsWakeSchema: GenMessage<LiveMetricsWake>;
+
+/**
  * @generated from enum n0x.control.v1.NodeQueryErrorCode
  */
 export enum NodeQueryErrorCode {

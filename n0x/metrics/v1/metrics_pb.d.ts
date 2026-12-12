@@ -5,7 +5,7 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import type { MetricsDocument } from "../../control/v1/control_pb.js";
+import type { FlowRecord, MetricsDocument } from "../../control/v1/control_pb.js";
 
 /**
  * Describes the file n0x/metrics/v1/metrics.proto.
@@ -173,6 +173,14 @@ export declare type GetSeriesResponse = Message<"n0x.metrics.v1.GetSeriesRespons
    * @generated from field: repeated string missing_node_ids = 6;
    */
   missingNodeIds: string[];
+
+  /**
+   * Timestamp from which tail data is stale when availability is PARTIAL
+   * (e.g., offline node with closed R2 history available) (ADR 0047 D4).
+   *
+   * @generated from field: optional google.protobuf.Timestamp stale_since = 7;
+   */
+  staleSince?: Timestamp | undefined;
 };
 
 /**
@@ -362,6 +370,410 @@ export declare type MetricsBlock = Message<"n0x.metrics.v1.MetricsBlock"> & {
  * Use `create(MetricsBlockSchema)` to create a new message.
  */
 export declare const MetricsBlockSchema: GenMessage<MetricsBlock>;
+
+/**
+ * @generated from message n0x.metrics.v1.IssueLiveLeaseRequest
+ */
+export declare type IssueLiveLeaseRequest = Message<"n0x.metrics.v1.IssueLiveLeaseRequest"> & {
+  /**
+   * @generated from field: optional string account_id = 1;
+   */
+  accountId?: string | undefined;
+
+  /**
+   * @generated from field: optional string tenant_id = 2;
+   */
+  tenantId?: string | undefined;
+
+  /**
+   * @generated from field: string node_id = 3;
+   */
+  nodeId: string;
+
+  /**
+   * @generated from field: optional string workload_id = 4;
+   */
+  workloadId?: string | undefined;
+
+  /**
+   * @generated from field: bool include_flows = 5;
+   */
+  includeFlows: boolean;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.IssueLiveLeaseRequest.
+ * Use `create(IssueLiveLeaseRequestSchema)` to create a new message.
+ */
+export declare const IssueLiveLeaseRequestSchema: GenMessage<IssueLiveLeaseRequest>;
+
+/**
+ * @generated from message n0x.metrics.v1.IssueLiveLeaseResponse
+ */
+export declare type IssueLiveLeaseResponse = Message<"n0x.metrics.v1.IssueLiveLeaseResponse"> & {
+  /**
+   * Short-lived Ed25519 lease token bound to scope, target, and replica.
+   *
+   * @generated from field: string lease = 1;
+   */
+  lease: string;
+
+  /**
+   * @generated from field: string kid = 2;
+   */
+  kid: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 3;
+   */
+  expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string stream_path = 4;
+   */
+  streamPath: string;
+
+  /**
+   * @generated from field: string replica_host = 5;
+   */
+  replicaHost: string;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.IssueLiveLeaseResponse.
+ * Use `create(IssueLiveLeaseResponseSchema)` to create a new message.
+ */
+export declare const IssueLiveLeaseResponseSchema: GenMessage<IssueLiveLeaseResponse>;
+
+/**
+ * @generated from message n0x.metrics.v1.WatchLiveMetricsRequest
+ */
+export declare type WatchLiveMetricsRequest = Message<"n0x.metrics.v1.WatchLiveMetricsRequest"> & {
+  /**
+   * @generated from field: string lease = 1;
+   */
+  lease: string;
+
+  /**
+   * @generated from field: optional string account_id = 2;
+   */
+  accountId?: string | undefined;
+
+  /**
+   * @generated from field: optional string tenant_id = 3;
+   */
+  tenantId?: string | undefined;
+
+  /**
+   * @generated from field: string node_id = 4;
+   */
+  nodeId: string;
+
+  /**
+   * @generated from field: optional string workload_id = 5;
+   */
+  workloadId?: string | undefined;
+
+  /**
+   * @generated from field: bool include_flows = 6;
+   */
+  includeFlows: boolean;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.WatchLiveMetricsRequest.
+ * Use `create(WatchLiveMetricsRequestSchema)` to create a new message.
+ */
+export declare const WatchLiveMetricsRequestSchema: GenMessage<WatchLiveMetricsRequest>;
+
+/**
+ * @generated from message n0x.metrics.v1.WatchLiveMetricsFrame
+ */
+export declare type WatchLiveMetricsFrame = Message<"n0x.metrics.v1.WatchLiveMetricsFrame"> & {
+  /**
+   * @generated from oneof n0x.metrics.v1.WatchLiveMetricsFrame.payload
+   */
+  payload: {
+    /**
+     * @generated from field: n0x.metrics.v1.LiveFrameZero frame_zero = 1;
+     */
+    value: LiveFrameZero;
+    case: "frameZero";
+  } | {
+    /**
+     * @generated from field: n0x.metrics.v1.LiveSample sample = 2;
+     */
+    value: LiveSample;
+    case: "sample";
+  } | {
+    /**
+     * @generated from field: n0x.metrics.v1.LiveHeartbeat heartbeat = 3;
+     */
+    value: LiveHeartbeat;
+    case: "heartbeat";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message n0x.metrics.v1.WatchLiveMetricsFrame.
+ * Use `create(WatchLiveMetricsFrameSchema)` to create a new message.
+ */
+export declare const WatchLiveMetricsFrameSchema: GenMessage<WatchLiveMetricsFrame>;
+
+/**
+ * @generated from message n0x.metrics.v1.LiveFrameZero
+ */
+export declare type LiveFrameZero = Message<"n0x.metrics.v1.LiveFrameZero"> & {
+  /**
+   * @generated from field: int64 open_hour_start_unix = 1;
+   */
+  openHourStartUnix: bigint;
+
+  /**
+   * @generated from field: repeated int64 unconfirmed_closed_hours_unix = 2;
+   */
+  unconfirmedClosedHoursUnix: bigint[];
+
+  /**
+   * @generated from field: repeated n0x.metrics.v1.SubjectMetricsDocuments subject_documents = 3;
+   */
+  subjectDocuments: SubjectMetricsDocuments[];
+
+  /**
+   * @generated from field: optional google.protobuf.Timestamp stale_since = 4;
+   */
+  staleSince?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.LiveFrameZero.
+ * Use `create(LiveFrameZeroSchema)` to create a new message.
+ */
+export declare const LiveFrameZeroSchema: GenMessage<LiveFrameZero>;
+
+/**
+ * @generated from message n0x.metrics.v1.LiveSample
+ */
+export declare type LiveSample = Message<"n0x.metrics.v1.LiveSample"> & {
+  /**
+   * @generated from field: google.protobuf.Timestamp observed_at = 1;
+   */
+  observedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: n0x.control.v1.MetricsDocument node_document = 2;
+   */
+  nodeDocument?: MetricsDocument | undefined;
+
+  /**
+   * @generated from field: n0x.control.v1.MetricsDocument workload_document = 3;
+   */
+  workloadDocument?: MetricsDocument | undefined;
+
+  /**
+   * @generated from field: repeated n0x.control.v1.FlowRecord active_flows = 4;
+   */
+  activeFlows: FlowRecord[];
+
+  /**
+   * @generated from field: uint64 dropped_frames = 5;
+   */
+  droppedFrames: bigint;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.LiveSample.
+ * Use `create(LiveSampleSchema)` to create a new message.
+ */
+export declare const LiveSampleSchema: GenMessage<LiveSample>;
+
+/**
+ * @generated from message n0x.metrics.v1.LiveHeartbeat
+ */
+export declare type LiveHeartbeat = Message<"n0x.metrics.v1.LiveHeartbeat"> & {
+  /**
+   * @generated from field: google.protobuf.Timestamp server_time = 1;
+   */
+  serverTime?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp lease_expires_at = 2;
+   */
+  leaseExpiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: bool renewal_required = 3;
+   */
+  renewalRequired: boolean;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.LiveHeartbeat.
+ * Use `create(LiveHeartbeatSchema)` to create a new message.
+ */
+export declare const LiveHeartbeatSchema: GenMessage<LiveHeartbeat>;
+
+/**
+ * @generated from message n0x.metrics.v1.RequestExportRequest
+ */
+export declare type RequestExportRequest = Message<"n0x.metrics.v1.RequestExportRequest"> & {
+  /**
+   * @generated from field: optional string account_id = 1;
+   */
+  accountId?: string | undefined;
+
+  /**
+   * @generated from field: optional string tenant_id = 2;
+   */
+  tenantId?: string | undefined;
+
+  /**
+   * @generated from oneof n0x.metrics.v1.RequestExportRequest.subject
+   */
+  subject: {
+    /**
+     * @generated from field: string node_id = 3;
+     */
+    value: string;
+    case: "nodeId";
+  } | {
+    /**
+     * @generated from field: string workload_id = 4;
+     */
+    value: string;
+    case: "workloadId";
+  } | {
+    /**
+     * @generated from field: bool tenant = 5;
+     */
+    value: boolean;
+    case: "tenant";
+  } | { case: undefined; value?: undefined };
+
+  /**
+   * @generated from field: repeated n0x.metrics.v1.Metric metrics = 6;
+   */
+  metrics: Metric[];
+
+  /**
+   * @generated from field: n0x.metrics.v1.Range range = 7;
+   */
+  range: Range;
+
+  /**
+   * @generated from field: n0x.metrics.v1.ExportFormat format = 8;
+   */
+  format: ExportFormat;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.RequestExportRequest.
+ * Use `create(RequestExportRequestSchema)` to create a new message.
+ */
+export declare const RequestExportRequestSchema: GenMessage<RequestExportRequest>;
+
+/**
+ * @generated from message n0x.metrics.v1.RequestExportResponse
+ */
+export declare type RequestExportResponse = Message<"n0x.metrics.v1.RequestExportResponse"> & {
+  /**
+   * @generated from field: string export_id = 1;
+   */
+  exportId: string;
+
+  /**
+   * @generated from field: n0x.metrics.v1.ExportStatus status = 2;
+   */
+  status: ExportStatus;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 3;
+   */
+  expiresAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.RequestExportResponse.
+ * Use `create(RequestExportResponseSchema)` to create a new message.
+ */
+export declare const RequestExportResponseSchema: GenMessage<RequestExportResponse>;
+
+/**
+ * @generated from message n0x.metrics.v1.GetExportRequest
+ */
+export declare type GetExportRequest = Message<"n0x.metrics.v1.GetExportRequest"> & {
+  /**
+   * @generated from field: optional string account_id = 1;
+   */
+  accountId?: string | undefined;
+
+  /**
+   * @generated from field: optional string tenant_id = 2;
+   */
+  tenantId?: string | undefined;
+
+  /**
+   * @generated from field: string export_id = 3;
+   */
+  exportId: string;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.GetExportRequest.
+ * Use `create(GetExportRequestSchema)` to create a new message.
+ */
+export declare const GetExportRequestSchema: GenMessage<GetExportRequest>;
+
+/**
+ * @generated from message n0x.metrics.v1.GetExportResponse
+ */
+export declare type GetExportResponse = Message<"n0x.metrics.v1.GetExportResponse"> & {
+  /**
+   * @generated from field: string export_id = 1;
+   */
+  exportId: string;
+
+  /**
+   * @generated from field: n0x.metrics.v1.ExportStatus status = 2;
+   */
+  status: ExportStatus;
+
+  /**
+   * @generated from field: n0x.metrics.v1.ExportFormat format = 3;
+   */
+  format: ExportFormat;
+
+  /**
+   * @generated from field: string download_url = 4;
+   */
+  downloadUrl: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 5;
+   */
+  expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string content_sha256 = 6;
+   */
+  contentSha256: string;
+
+  /**
+   * @generated from field: uint64 size_bytes = 7;
+   */
+  sizeBytes: bigint;
+
+  /**
+   * @generated from field: string error_message = 8;
+   */
+  errorMessage: string;
+};
+
+/**
+ * Describes the message n0x.metrics.v1.GetExportResponse.
+ * Use `create(GetExportResponseSchema)` to create a new message.
+ */
+export declare const GetExportResponseSchema: GenMessage<GetExportResponse>;
 
 /**
  * Cada rango fija el numero de buckets y su duracion, tambien para previous.
@@ -795,6 +1207,76 @@ export enum WindowTier {
 export declare const WindowTierSchema: GenEnum<WindowTier>;
 
 /**
+ * @generated from enum n0x.metrics.v1.ExportFormat
+ */
+export enum ExportFormat {
+  /**
+   * @generated from enum value: EXPORT_FORMAT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: EXPORT_FORMAT_CSV = 1;
+   */
+  CSV = 1,
+
+  /**
+   * @generated from enum value: EXPORT_FORMAT_JSON = 2;
+   */
+  JSON = 2,
+
+  /**
+   * @generated from enum value: EXPORT_FORMAT_OPENMETRICS = 3;
+   */
+  OPENMETRICS = 3,
+
+  /**
+   * @generated from enum value: EXPORT_FORMAT_OTLP = 4;
+   */
+  OTLP = 4,
+}
+
+/**
+ * Describes the enum n0x.metrics.v1.ExportFormat.
+ */
+export declare const ExportFormatSchema: GenEnum<ExportFormat>;
+
+/**
+ * @generated from enum n0x.metrics.v1.ExportStatus
+ */
+export enum ExportStatus {
+  /**
+   * @generated from enum value: EXPORT_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: EXPORT_STATUS_PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * @generated from enum value: EXPORT_STATUS_READY = 2;
+   */
+  READY = 2,
+
+  /**
+   * @generated from enum value: EXPORT_STATUS_FAILED = 3;
+   */
+  FAILED = 3,
+
+  /**
+   * @generated from enum value: EXPORT_STATUS_EXPIRED = 4;
+   */
+  EXPIRED = 4,
+}
+
+/**
+ * Describes the enum n0x.metrics.v1.ExportStatus.
+ */
+export declare const ExportStatusSchema: GenEnum<ExportStatus>;
+
+/**
  * Historico servido por resources. Los agregados por minuto y por hora viven
  * en cada nodo y resources los pide al nodo bajo demanda (ADR 0028); no hay
  * copia central. Sin IPs, puertos ni filas por flujo (ADR 0026, punto 1).
@@ -824,6 +1306,49 @@ export declare const MetricsService: GenService<{
     methodKind: "unary";
     input: typeof IssueReadGrantRequestSchema;
     output: typeof IssueReadGrantResponseSchema;
+  },
+  /**
+   * Mints a short-lived lease for same-origin live metrics streaming via
+   * n0x-livemetrics (ADR 0047 D4).
+   *
+   * @generated from rpc n0x.metrics.v1.MetricsService.IssueLiveLease
+   */
+  issueLiveLease: {
+    methodKind: "unary";
+    input: typeof IssueLiveLeaseRequestSchema;
+    output: typeof IssueLiveLeaseResponseSchema;
+  },
+  /**
+   * Streams Frame 0 (open and unconfirmed closed hours), coalesced 1s live
+   * samples, and heartbeats from n0x-livemetrics (ADR 0047 D4).
+   * buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+   *
+   * @generated from rpc n0x.metrics.v1.MetricsService.WatchLiveMetrics
+   */
+  watchLiveMetrics: {
+    methodKind: "server_streaming";
+    input: typeof WatchLiveMetricsRequestSchema;
+    output: typeof WatchLiveMetricsFrameSchema;
+  },
+  /**
+   * Requests an asynchronous Tier D metrics export written to R2 (ADR 0047 D4).
+   *
+   * @generated from rpc n0x.metrics.v1.MetricsService.RequestExport
+   */
+  requestExport: {
+    methodKind: "unary";
+    input: typeof RequestExportRequestSchema;
+    output: typeof RequestExportResponseSchema;
+  },
+  /**
+   * Checks status and presigned download metadata for a Tier D export (ADR 0047 D4).
+   *
+   * @generated from rpc n0x.metrics.v1.MetricsService.GetExport
+   */
+  getExport: {
+    methodKind: "unary";
+    input: typeof GetExportRequestSchema;
+    output: typeof GetExportResponseSchema;
   },
 }>;
 
