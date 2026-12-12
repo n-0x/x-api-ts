@@ -630,6 +630,14 @@ export declare type BeginActivationRequest = Message<"n0x.control.v1.BeginActiva
    * @generated from field: string client_nonce = 5;
    */
   clientNonce: string;
+
+  /**
+   * Optional agent capability tokens advertised during activation
+   * (for example, "zk-config-v1" for zero-knowledge projected configs).
+   *
+   * @generated from field: repeated string capabilities = 6;
+   */
+  capabilities: string[];
 };
 
 /**
@@ -756,6 +764,22 @@ export declare type GetSnapshotRequest = Message<"n0x.control.v1.GetSnapshotRequ
    * @generated from field: string incarnation_id = 2;
    */
   incarnationId: string;
+
+  /**
+   * When true, returns an owner-signed NodeConfigEnvelope projected for
+   * incarnation_id instead of the legacy scope-wide ConfigEnvelope.
+   *
+   * @generated from field: bool projected = 3;
+   */
+  projected: boolean;
+
+  /**
+   * Optional hex-encoded SHA-256 of the node's currently applied
+   * NodeConfigDocument; if unchanged, the server sets not_modified = true.
+   *
+   * @generated from field: string known_node_config_hash = 4;
+   */
+  knownNodeConfigHash: string;
 };
 
 /**
@@ -772,6 +796,14 @@ export declare type GetSnapshotResponse = Message<"n0x.control.v1.GetSnapshotRes
    * @generated from field: bytes jws = 1;
    */
   jws: Uint8Array;
+
+  /**
+   * True when projected was requested and known_node_config_hash matches the
+   * node's current projected view; jws is omitted in that case.
+   *
+   * @generated from field: bool not_modified = 2;
+   */
+  notModified: boolean;
 };
 
 /**
@@ -828,6 +860,15 @@ export declare type RenewLeaseRequest = Message<"n0x.control.v1.RenewLeaseReques
    * @generated from field: string client_nonce = 9;
    */
   clientNonce: string;
+
+  /**
+   * Hex-encoded SHA-256 digest of the node's currently applied
+   * NodeConfigDocument; enables steady-state lease renewal without re-fetching
+   * snapshots across unrelated tenant revisions.
+   *
+   * @generated from field: string node_config_hash = 10;
+   */
+  nodeConfigHash: string;
 };
 
 /**

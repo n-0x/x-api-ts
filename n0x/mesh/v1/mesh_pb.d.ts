@@ -6,7 +6,7 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import type { Message } from "@bufbuild/protobuf";
 import type { Scope } from "../../signed/v1/signed_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import type { ActivateNodeRequest, AdmitRequest, AdmitWorkloadOfferRequest, AnswerNodeQueryRequest, BeginActivationRequest, RecoverSessionRequest, RegisterWorkloadFromHostRequest, RenewLeaseRequest, RenewWorkloadOfferRequest, ReportFlowsRequest, ReportStateRequest } from "../../control/v1/control_pb.js";
+import type { ActivateNodeRequest, AdmitRequest, AdmitWorkloadOfferRequest, AnswerNodeQueryRequest, BeginActivationRequest, GetSnapshotRequest, RecoverSessionRequest, RegisterWorkloadFromHostRequest, RenewLeaseRequest, RenewWorkloadOfferRequest, ReportFlowsRequest, ReportStateRequest } from "../../control/v1/control_pb.js";
 
 /**
  * Describes the file n0x/mesh/v1/mesh.proto.
@@ -411,6 +411,31 @@ export declare type MqttQuery = Message<"n0x.mesh.v1.MqttQuery"> & {
 export declare const MqttQuerySchema: GenMessage<MqttQuery>;
 
 /**
+ * Owner-signed per-node configuration envelope (n0x.signed.v1.NodeConfigEnvelope)
+ * forwarded to the controller holding the node's MQTT session for non-retained
+ * broker injection on the node's per-incarnation config topic.
+ *
+ * @generated from message n0x.mesh.v1.MqttNodeConfig
+ */
+export declare type MqttNodeConfig = Message<"n0x.mesh.v1.MqttNodeConfig"> & {
+  /**
+   * @generated from field: string topic = 1;
+   */
+  topic: string;
+
+  /**
+   * @generated from field: bytes payload = 2;
+   */
+  payload: Uint8Array;
+};
+
+/**
+ * Describes the message n0x.mesh.v1.MqttNodeConfig.
+ * Use `create(MqttNodeConfigSchema)` to create a new message.
+ */
+export declare const MqttNodeConfigSchema: GenMessage<MqttNodeConfig>;
+
+/**
  * @generated from message n0x.mesh.v1.ForwardRequest
  */
 export declare type ForwardRequest = Message<"n0x.mesh.v1.ForwardRequest"> & {
@@ -550,6 +575,25 @@ export declare type ForwardRequest = Message<"n0x.mesh.v1.ForwardRequest"> & {
      */
     value: RenewLeaseRequest;
     case: "listAssignedWorkloads";
+  } | {
+    /**
+     * Forward from scope owner to the controller holding the node's MQTT
+     * session for per-node NodeConfigEnvelope delivery.
+     *
+     * @generated from field: n0x.mesh.v1.MqttNodeConfig mqtt_node_config = 26;
+     */
+    value: MqttNodeConfig;
+    case: "mqttNodeConfig";
+  } | {
+    /**
+     * Forward from a non-owner controller to the scope owner for projected
+     * per-node GetSnapshot requests; returns n0x.control.v1.GetSnapshotResponse
+     * bytes in ForwardResponse.response.
+     *
+     * @generated from field: n0x.control.v1.GetSnapshotRequest get_snapshot = 27;
+     */
+    value: GetSnapshotRequest;
+    case: "getSnapshot";
   } | { case: undefined; value?: undefined };
 };
 

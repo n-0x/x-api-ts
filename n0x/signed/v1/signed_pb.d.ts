@@ -182,6 +182,13 @@ export declare type ConfigDocument = Message<"n0x.signed.v1.ConfigDocument"> & {
    * @generated from field: repeated n0x.signed.v1.Rule rules = 6;
    */
   rules: Rule[];
+
+  /**
+   * Sorted canonical tenant overlay CIDRs (IPv4 and IPv6).
+   *
+   * @generated from field: repeated string overlay_prefixes = 7;
+   */
+  overlayPrefixes: string[];
 };
 
 /**
@@ -189,6 +196,65 @@ export declare type ConfigDocument = Message<"n0x.signed.v1.ConfigDocument"> & {
  * Use `create(ConfigDocumentSchema)` to create a new message.
  */
 export declare const ConfigDocumentSchema: GenMessage<ConfigDocument>;
+
+/**
+ * Projected per-node configuration document for zero-knowledge endpoint
+ * distribution. Deliberately omits tenant config_revision so unchanged nodes
+ * keep an identical SHA-256 node_config_hash across unrelated tenant revisions.
+ *
+ * @generated from message n0x.signed.v1.NodeConfigDocument
+ */
+export declare type NodeConfigDocument = Message<"n0x.signed.v1.NodeConfigDocument"> & {
+  /**
+   * @generated from field: int32 schema_version = 1;
+   */
+  schemaVersion: number;
+
+  /**
+   * @generated from field: n0x.signed.v1.Scope scope = 2;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 3;
+   */
+  incarnationId: string;
+
+  /**
+   * Sorted canonical tenant overlay CIDRs (IPv4 and IPv6).
+   *
+   * @generated from field: repeated string overlay_prefixes = 4;
+   */
+  overlayPrefixes: string[];
+
+  /**
+   * Local member plus active peers permitted by at least one ALLOW rule.
+   * Member.tags is always stripped in projected views.
+   *
+   * @generated from field: repeated n0x.signed.v1.Member members = 5;
+   */
+  members: Member[];
+
+  /**
+   * Routes owned by the local member or permitted peers in members.
+   *
+   * @generated from field: repeated n0x.signed.v1.Route routes = 6;
+   */
+  routes: Route[];
+
+  /**
+   * Expanded concrete ALLOW rules where this node is source or destination.
+   *
+   * @generated from field: repeated n0x.signed.v1.Rule rules = 7;
+   */
+  rules: Rule[];
+};
+
+/**
+ * Describes the message n0x.signed.v1.NodeConfigDocument.
+ * Use `create(NodeConfigDocumentSchema)` to create a new message.
+ */
+export declare const NodeConfigDocumentSchema: GenMessage<NodeConfigDocument>;
 
 /**
  * @generated from message n0x.signed.v1.AuthorityGrant
@@ -342,6 +408,77 @@ export declare type ConfigEnvelope = Message<"n0x.signed.v1.ConfigEnvelope"> & {
  * Use `create(ConfigEnvelopeSchema)` to create a new message.
  */
 export declare const ConfigEnvelopeSchema: GenMessage<ConfigEnvelope>;
+
+/**
+ * Owner-signed per-node configuration envelope (JWS kind n2x-node-config-v1).
+ * Binds a projected NodeConfigDocument to a target incarnation and embeds the
+ * canonical AuthorityGrant anchoring tenant config_revision and config_hash.
+ *
+ * @generated from message n0x.signed.v1.NodeConfigEnvelope
+ */
+export declare type NodeConfigEnvelope = Message<"n0x.signed.v1.NodeConfigEnvelope"> & {
+  /**
+   * @generated from field: int32 schema_version = 1;
+   */
+  schemaVersion: number;
+
+  /**
+   * @generated from field: n0x.signed.v1.Scope scope = 2;
+   */
+  scope?: Scope | undefined;
+
+  /**
+   * @generated from field: string incarnation_id = 3;
+   */
+  incarnationId: string;
+
+  /**
+   * @generated from field: string config_revision = 4;
+   */
+  configRevision: string;
+
+  /**
+   * Hex-encoded SHA-256 digest of the raw document bytes.
+   *
+   * @generated from field: string node_config_hash = 5;
+   */
+  nodeConfigHash: string;
+
+  /**
+   * Deterministic protobuf bytes of NodeConfigDocument.
+   *
+   * @generated from field: bytes document = 6;
+   */
+  document: Uint8Array;
+
+  /**
+   * Embedded canonical AuthorityGrant JWS.
+   *
+   * @generated from field: string grant = 7;
+   */
+  grant: string;
+
+  /**
+   * @generated from field: int64 issued_at = 8;
+   */
+  issuedAt: bigint;
+
+  /**
+   * @generated from field: int64 not_before = 9;
+   */
+  notBefore: bigint;
+
+  /**
+   * @generated from field: int64 expires_at = 10;
+   */
+  expiresAt: bigint;
+};
+
+/**
+ * Describes the message n0x.signed.v1.NodeConfigEnvelope.
+ * Use `create(NodeConfigEnvelopeSchema)` to create a new message.
+ */
+export declare const NodeConfigEnvelopeSchema: GenMessage<NodeConfigEnvelope>;
 
 /**
  * @generated from message n0x.signed.v1.ActivationChallenge
@@ -583,6 +720,14 @@ export declare type NodeLease = Message<"n0x.signed.v1.NodeLease"> & {
    * @generated from field: int64 expires_at = 17;
    */
   expiresAt: bigint;
+
+  /**
+   * Hex-encoded SHA-256 digest of the projected NodeConfigDocument bound to
+   * this lease; empty for legacy scope-wide leases.
+   *
+   * @generated from field: string node_config_hash = 18;
+   */
+  nodeConfigHash: string;
 };
 
 /**
@@ -841,6 +986,14 @@ export declare type NodeReport = Message<"n0x.signed.v1.NodeReport"> & {
    * @generated from field: string error = 18;
    */
   error: string;
+
+  /**
+   * Hex-encoded SHA-256 digest of the projected NodeConfigDocument applied by
+   * the node; empty for legacy scope-wide reports.
+   *
+   * @generated from field: string node_config_hash = 19;
+   */
+  nodeConfigHash: string;
 };
 
 /**

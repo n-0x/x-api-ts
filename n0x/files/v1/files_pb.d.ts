@@ -2467,6 +2467,13 @@ export declare type AgentHighWater = Message<"n0x.files.v1.AgentHighWater"> & {
    * @generated from field: string grant_seq = 4;
    */
   grantSeq: string;
+
+  /**
+   * Hex-encoded SHA-256 digest of the last accepted projected NodeConfigDocument.
+   *
+   * @generated from field: string node_config_hash = 5;
+   */
+  nodeConfigHash: string;
 };
 
 /**
@@ -2515,6 +2522,14 @@ export declare type AgentCache = Message<"n0x.files.v1.AgentCache"> & {
    * @generated from field: bytes document = 7;
    */
   document: Uint8Array;
+
+  /**
+   * True when document stores a projected NodeConfigDocument rather than a
+   * legacy scope-wide ConfigDocument.
+   *
+   * @generated from field: bool projected = 8;
+   */
+  projected: boolean;
 };
 
 /**
