@@ -6,6 +6,7 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import type { Message } from "@bufbuild/protobuf";
 import type { Binding, Scope } from "../../auth/v1/auth_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { CanvasArtifact, ConversationOrigin, ProposedChange } from "../../assistant/v1/assistant_pb.js";
 
 /**
  * Describes the file n0x/internal/v1/internal.proto.
@@ -1578,6 +1579,228 @@ export declare type SyncAutonomyGrantResponse = Message<"n0x.internal.v1.SyncAut
 export declare const SyncAutonomyGrantResponseSchema: GenMessage<SyncAutonomyGrantResponse>;
 
 /**
+ * @generated from message n0x.internal.v1.InitiativeConversationOutboxEntry
+ */
+export declare type InitiativeConversationOutboxEntry = Message<"n0x.internal.v1.InitiativeConversationOutboxEntry"> & {
+  /**
+   * @generated from field: string outbox_id = 1;
+   */
+  outboxId: string;
+
+  /**
+   * @generated from field: uint64 sequence = 2;
+   */
+  sequence: bigint;
+
+  /**
+   * @generated from field: string account_id = 3;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 4;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string initiative_id = 5;
+   */
+  initiativeId: string;
+
+  /**
+   * @generated from field: string reserved_conversation_id = 6;
+   */
+  reservedConversationId: string;
+
+  /**
+   * @generated from field: n0x.internal.v1.InitiativeOutboxOperation operation = 7;
+   */
+  operation: InitiativeOutboxOperation;
+
+  /**
+   * @generated from field: n0x.assistant.v1.ConversationOrigin origin = 8;
+   */
+  origin?: ConversationOrigin | undefined;
+
+  /**
+   * @generated from field: string title = 9;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string summary_text = 10;
+   */
+  summaryText: string;
+
+  /**
+   * @generated from field: repeated n0x.assistant.v1.CanvasArtifact evidence_artifacts = 11;
+   */
+  evidenceArtifacts: CanvasArtifact[];
+
+  /**
+   * @generated from field: repeated n0x.assistant.v1.ProposedChange proposed_changes = 12;
+   */
+  proposedChanges: ProposedChange[];
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 13;
+   */
+  createdAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.internal.v1.InitiativeConversationOutboxEntry.
+ * Use `create(InitiativeConversationOutboxEntrySchema)` to create a new message.
+ */
+export declare const InitiativeConversationOutboxEntrySchema: GenMessage<InitiativeConversationOutboxEntry>;
+
+/**
+ * @generated from message n0x.internal.v1.PullInitiativeConversationOutboxRequest
+ */
+export declare type PullInitiativeConversationOutboxRequest = Message<"n0x.internal.v1.PullInitiativeConversationOutboxRequest"> & {
+  /**
+   * @generated from field: uint32 limit = 1;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message n0x.internal.v1.PullInitiativeConversationOutboxRequest.
+ * Use `create(PullInitiativeConversationOutboxRequestSchema)` to create a new message.
+ */
+export declare const PullInitiativeConversationOutboxRequestSchema: GenMessage<PullInitiativeConversationOutboxRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.PullInitiativeConversationOutboxResponse
+ */
+export declare type PullInitiativeConversationOutboxResponse = Message<"n0x.internal.v1.PullInitiativeConversationOutboxResponse"> & {
+  /**
+   * @generated from field: repeated n0x.internal.v1.InitiativeConversationOutboxEntry entries = 1;
+   */
+  entries: InitiativeConversationOutboxEntry[];
+};
+
+/**
+ * Describes the message n0x.internal.v1.PullInitiativeConversationOutboxResponse.
+ * Use `create(PullInitiativeConversationOutboxResponseSchema)` to create a new message.
+ */
+export declare const PullInitiativeConversationOutboxResponseSchema: GenMessage<PullInitiativeConversationOutboxResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.AckInitiativeConversationOutboxRequest
+ */
+export declare type AckInitiativeConversationOutboxRequest = Message<"n0x.internal.v1.AckInitiativeConversationOutboxRequest"> & {
+  /**
+   * @generated from field: string outbox_id = 1;
+   */
+  outboxId: string;
+
+  /**
+   * @generated from field: string account_id = 2;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 3;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string initiative_id = 4;
+   */
+  initiativeId: string;
+
+  /**
+   * @generated from field: string conversation_id = 5;
+   */
+  conversationId: string;
+
+  /**
+   * @generated from field: string error_code = 6;
+   */
+  errorCode: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.AckInitiativeConversationOutboxRequest.
+ * Use `create(AckInitiativeConversationOutboxRequestSchema)` to create a new message.
+ */
+export declare const AckInitiativeConversationOutboxRequestSchema: GenMessage<AckInitiativeConversationOutboxRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.AckInitiativeConversationOutboxResponse
+ */
+export declare type AckInitiativeConversationOutboxResponse = Message<"n0x.internal.v1.AckInitiativeConversationOutboxResponse"> & {
+  /**
+   * @generated from field: bool bound = 1;
+   */
+  bound: boolean;
+
+  /**
+   * @generated from field: string conversation_id = 2;
+   */
+  conversationId: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.AckInitiativeConversationOutboxResponse.
+ * Use `create(AckInitiativeConversationOutboxResponseSchema)` to create a new message.
+ */
+export declare const AckInitiativeConversationOutboxResponseSchema: GenMessage<AckInitiativeConversationOutboxResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.CheckUserPermissionsRequest
+ */
+export declare type CheckUserPermissionsRequest = Message<"n0x.internal.v1.CheckUserPermissionsRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string user_id = 3;
+   */
+  userId: string;
+
+  /**
+   * @generated from field: repeated string permissions = 4;
+   */
+  permissions: string[];
+};
+
+/**
+ * Describes the message n0x.internal.v1.CheckUserPermissionsRequest.
+ * Use `create(CheckUserPermissionsRequestSchema)` to create a new message.
+ */
+export declare const CheckUserPermissionsRequestSchema: GenMessage<CheckUserPermissionsRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.CheckUserPermissionsResponse
+ */
+export declare type CheckUserPermissionsResponse = Message<"n0x.internal.v1.CheckUserPermissionsResponse"> & {
+  /**
+   * @generated from field: bool allowed = 1;
+   */
+  allowed: boolean;
+
+  /**
+   * @generated from field: map<string, bool> results = 2;
+   */
+  results: { [key: string]: boolean };
+};
+
+/**
+ * Describes the message n0x.internal.v1.CheckUserPermissionsResponse.
+ * Use `create(CheckUserPermissionsResponseSchema)` to create a new message.
+ */
+export declare const CheckUserPermissionsResponseSchema: GenMessage<CheckUserPermissionsResponse>;
+
+/**
  * Selecciona la prueba persistida que el emisor debe verificar por si mismo.
  *
  * @generated from enum n0x.internal.v1.ServiceAccountBootstrapSource
@@ -1603,6 +1826,31 @@ export enum ServiceAccountBootstrapSource {
  * Describes the enum n0x.internal.v1.ServiceAccountBootstrapSource.
  */
 export declare const ServiceAccountBootstrapSourceSchema: GenEnum<ServiceAccountBootstrapSource>;
+
+/**
+ * @generated from enum n0x.internal.v1.InitiativeOutboxOperation
+ */
+export enum InitiativeOutboxOperation {
+  /**
+   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_SEED = 1;
+   */
+  SEED = 1,
+
+  /**
+   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_APPEND = 2;
+   */
+  APPEND = 2,
+}
+
+/**
+ * Describes the enum n0x.internal.v1.InitiativeOutboxOperation.
+ */
+export declare const InitiativeOutboxOperationSchema: GenEnum<InitiativeOutboxOperation>;
 
 /**
  * @generated from service n0x.internal.v1.AuthorityService
@@ -1663,6 +1911,30 @@ export declare const AuthorityService: GenService<{
     methodKind: "unary";
     input: typeof SyncAutonomyGrantRequestSchema;
     output: typeof SyncAutonomyGrantResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox
+   */
+  pullInitiativeConversationOutbox: {
+    methodKind: "unary";
+    input: typeof PullInitiativeConversationOutboxRequestSchema;
+    output: typeof PullInitiativeConversationOutboxResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox
+   */
+  ackInitiativeConversationOutbox: {
+    methodKind: "unary";
+    input: typeof AckInitiativeConversationOutboxRequestSchema;
+    output: typeof AckInitiativeConversationOutboxResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AuthorityService.CheckUserPermissions
+   */
+  checkUserPermissions: {
+    methodKind: "unary";
+    input: typeof CheckUserPermissionsRequestSchema;
+    output: typeof CheckUserPermissionsResponseSchema;
   },
 }>;
 
@@ -1780,6 +2052,7 @@ export declare const ProvisionService: GenService<{
  * El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
  *
  * @generated from service n0x.internal.v1.AssignmentsRuntimeService
+ * @deprecated
  */
 export declare const AssignmentsRuntimeService: GenService<{
   /**

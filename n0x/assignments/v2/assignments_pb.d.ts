@@ -6,7 +6,7 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import type { Message } from "@bufbuild/protobuf";
 import type { ScopeSelector } from "../../playbook/v1/playbook_pb.js";
 import type { Duration, FieldMask, Timestamp } from "@bufbuild/protobuf/wkt";
-import type { AssignmentAction, AssignmentChangeLimit, AssignmentEffect, AssignmentResourceReference, AssignmentRunResult, AssignmentRunState } from "../v1/assignments_pb.js";
+import type { AssignmentAction, AssignmentChangeLimit, AssignmentEffect, AssignmentInstance, AssignmentResourceReference, AssignmentRunResult, AssignmentRunState, CustomAssignmentEvaluator, CustomAssignmentRead } from "../v1/assignments_pb.js";
 import type { PageRequest, PageResponse } from "../../common/v2/common_pb.js";
 import type { CanvasArtifact } from "../../assistant/v1/assistant_pb.js";
 
@@ -143,6 +143,7 @@ export declare const AlertTriggerSpecSchema: GenMessage<AlertTriggerSpec>;
  * Inbound webhook trigger specification (ADR 0034).
  *
  * @generated from message n0x.assignments.v2.WebhookTriggerSpec
+ * @deprecated
  */
 export declare type WebhookTriggerSpec = Message<"n0x.assignments.v2.WebhookTriggerSpec"> & {
   /**
@@ -188,6 +189,7 @@ export declare type WebhookTriggerSpec = Message<"n0x.assignments.v2.WebhookTrig
 /**
  * Describes the message n0x.assignments.v2.WebhookTriggerSpec.
  * Use `create(WebhookTriggerSpecSchema)` to create a new message.
+ * @deprecated
  */
 export declare const WebhookTriggerSpecSchema: GenMessage<WebhookTriggerSpec>;
 
@@ -247,7 +249,8 @@ export declare type AssignmentTrigger = Message<"n0x.assignments.v2.AssignmentTr
     case: "alert";
   } | {
     /**
-     * @generated from field: n0x.assignments.v2.WebhookTriggerSpec webhook = 10;
+     * @generated from field: n0x.assignments.v2.WebhookTriggerSpec webhook = 10 [deprecated = true];
+     * @deprecated
      */
     value: WebhookTriggerSpec;
     case: "webhook";
@@ -471,6 +474,21 @@ export declare type AssignmentRunSummary = Message<"n0x.assignments.v2.Assignmen
    * @generated from field: string task_id = 20;
    */
   taskId: string;
+
+  /**
+   * @generated from field: n0x.assignments.v2.InvestigationOutcome investigation_outcome = 21;
+   */
+  investigationOutcome: InvestigationOutcome;
+
+  /**
+   * @generated from field: repeated string missing_observation_sources = 22;
+   */
+  missingObservationSources: string[];
+
+  /**
+   * @generated from field: string outcome_detail_code = 23;
+   */
+  outcomeDetailCode: string;
 };
 
 /**
@@ -529,6 +547,11 @@ export declare type AssignmentRunStepLog = Message<"n0x.assignments.v2.Assignmen
    * @generated from field: string error = 9;
    */
   error: string;
+
+  /**
+   * @generated from field: n0x.assignments.v2.InvestigationOutcome investigation_outcome = 10;
+   */
+  investigationOutcome: InvestigationOutcome;
 };
 
 /**
@@ -734,6 +757,187 @@ export declare type CreateAssignmentTriggerResponse = Message<"n0x.assignments.v
  * Use `create(CreateAssignmentTriggerResponseSchema)` to create a new message.
  */
 export declare const CreateAssignmentTriggerResponseSchema: GenMessage<CreateAssignmentTriggerResponse>;
+
+/**
+ * @generated from message n0x.assignments.v2.ListAssignmentTriggersRequest
+ */
+export declare type ListAssignmentTriggersRequest = Message<"n0x.assignments.v2.ListAssignmentTriggersRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string instance_id = 3;
+   */
+  instanceId: string;
+
+  /**
+   * @generated from field: string charter_id = 4;
+   */
+  charterId: string;
+
+  /**
+   * @generated from field: n0x.assignments.v2.TriggerType type = 5;
+   */
+  type: TriggerType;
+
+  /**
+   * @generated from field: bool enabled_only = 6;
+   */
+  enabledOnly: boolean;
+
+  /**
+   * @generated from field: n0x.common.v2.PageRequest page = 7;
+   */
+  page?: PageRequest | undefined;
+
+  /**
+   * @generated from field: google.protobuf.FieldMask read_mask = 8;
+   */
+  readMask?: FieldMask | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.ListAssignmentTriggersRequest.
+ * Use `create(ListAssignmentTriggersRequestSchema)` to create a new message.
+ */
+export declare const ListAssignmentTriggersRequestSchema: GenMessage<ListAssignmentTriggersRequest>;
+
+/**
+ * @generated from message n0x.assignments.v2.ListAssignmentTriggersResponse
+ */
+export declare type ListAssignmentTriggersResponse = Message<"n0x.assignments.v2.ListAssignmentTriggersResponse"> & {
+  /**
+   * @generated from field: repeated n0x.assignments.v2.AssignmentTrigger triggers = 1;
+   */
+  triggers: AssignmentTrigger[];
+
+  /**
+   * @generated from field: n0x.common.v2.PageResponse page = 2;
+   */
+  page?: PageResponse | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.ListAssignmentTriggersResponse.
+ * Use `create(ListAssignmentTriggersResponseSchema)` to create a new message.
+ */
+export declare const ListAssignmentTriggersResponseSchema: GenMessage<ListAssignmentTriggersResponse>;
+
+/**
+ * @generated from message n0x.assignments.v2.UpdateAssignmentTriggerRequest
+ */
+export declare type UpdateAssignmentTriggerRequest = Message<"n0x.assignments.v2.UpdateAssignmentTriggerRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.assignments.v2.AssignmentTrigger trigger = 3;
+   */
+  trigger?: AssignmentTrigger | undefined;
+
+  /**
+   * @generated from field: google.protobuf.FieldMask update_mask = 4;
+   */
+  updateMask?: FieldMask | undefined;
+
+  /**
+   * Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+   *
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.UpdateAssignmentTriggerRequest.
+ * Use `create(UpdateAssignmentTriggerRequestSchema)` to create a new message.
+ */
+export declare const UpdateAssignmentTriggerRequestSchema: GenMessage<UpdateAssignmentTriggerRequest>;
+
+/**
+ * @generated from message n0x.assignments.v2.UpdateAssignmentTriggerResponse
+ */
+export declare type UpdateAssignmentTriggerResponse = Message<"n0x.assignments.v2.UpdateAssignmentTriggerResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v2.AssignmentTrigger trigger = 1;
+   */
+  trigger?: AssignmentTrigger | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.UpdateAssignmentTriggerResponse.
+ * Use `create(UpdateAssignmentTriggerResponseSchema)` to create a new message.
+ */
+export declare const UpdateAssignmentTriggerResponseSchema: GenMessage<UpdateAssignmentTriggerResponse>;
+
+/**
+ * @generated from message n0x.assignments.v2.DeleteAssignmentTriggerRequest
+ */
+export declare type DeleteAssignmentTriggerRequest = Message<"n0x.assignments.v2.DeleteAssignmentTriggerRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string trigger_id = 3;
+   */
+  triggerId: string;
+
+  /**
+   * Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+   *
+   * @generated from field: string request_id = 4;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 5;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.DeleteAssignmentTriggerRequest.
+ * Use `create(DeleteAssignmentTriggerRequestSchema)` to create a new message.
+ */
+export declare const DeleteAssignmentTriggerRequestSchema: GenMessage<DeleteAssignmentTriggerRequest>;
+
+/**
+ * @generated from message n0x.assignments.v2.DeleteAssignmentTriggerResponse
+ */
+export declare type DeleteAssignmentTriggerResponse = Message<"n0x.assignments.v2.DeleteAssignmentTriggerResponse"> & {
+};
+
+/**
+ * Describes the message n0x.assignments.v2.DeleteAssignmentTriggerResponse.
+ * Use `create(DeleteAssignmentTriggerResponseSchema)` to create a new message.
+ */
+export declare const DeleteAssignmentTriggerResponseSchema: GenMessage<DeleteAssignmentTriggerResponse>;
 
 /**
  * @generated from message n0x.assignments.v2.ImpactSummary
@@ -1035,6 +1239,16 @@ export declare type AssignmentInitiative = Message<"n0x.assignments.v2.Assignmen
    * @generated from field: google.protobuf.Timestamp last_activity_at = 27;
    */
   lastActivityAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string delegation_proposal_id = 28;
+   */
+  delegationProposalId: string;
+
+  /**
+   * @generated from field: string observer_identity_id = 29;
+   */
+  observerIdentityId: string;
 };
 
 /**
@@ -1042,6 +1256,248 @@ export declare type AssignmentInitiative = Message<"n0x.assignments.v2.Assignmen
  * Use `create(AssignmentInitiativeSchema)` to create a new message.
  */
 export declare const AssignmentInitiativeSchema: GenMessage<AssignmentInitiative>;
+
+/**
+ * @generated from message n0x.assignments.v2.DelegationReadSpec
+ */
+export declare type DelegationReadSpec = Message<"n0x.assignments.v2.DelegationReadSpec"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentRead read = 1;
+   */
+  read?: CustomAssignmentRead | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Duration relative_window = 2;
+   */
+  relativeWindow?: Duration | undefined;
+
+  /**
+   * @generated from field: string display_label = 3;
+   */
+  displayLabel: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.DelegationReadSpec.
+ * Use `create(DelegationReadSpecSchema)` to create a new message.
+ */
+export declare const DelegationReadSpecSchema: GenMessage<DelegationReadSpec>;
+
+/**
+ * @generated from message n0x.assignments.v2.DelegationProposal
+ */
+export declare type DelegationProposal = Message<"n0x.assignments.v2.DelegationProposal"> & {
+  /**
+   * @generated from field: string proposal_id = 1;
+   */
+  proposalId: string;
+
+  /**
+   * @generated from field: string account_id = 2;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 3;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: uint64 version = 4;
+   */
+  version: bigint;
+
+  /**
+   * @generated from field: n0x.assignments.v2.DelegationProposalStatus status = 5;
+   */
+  status: DelegationProposalStatus;
+
+  /**
+   * @generated from field: string created_by_identity_id = 6;
+   */
+  createdByIdentityId: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 7;
+   */
+  createdAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 8;
+   */
+  expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string confirmed_instance_id = 9;
+   */
+  confirmedInstanceId: string;
+
+  /**
+   * @generated from field: string target_instance_id = 10;
+   */
+  targetInstanceId: string;
+
+  /**
+   * @generated from field: optional uint64 expected_instance_revision = 11;
+   */
+  expectedInstanceRevision?: bigint | undefined;
+
+  /**
+   * @generated from field: string title = 12;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string objective = 13;
+   */
+  objective: string;
+
+  /**
+   * @generated from field: repeated n0x.assignments.v2.DelegationReadSpec reads = 14;
+   */
+  reads: DelegationReadSpec[];
+
+  /**
+   * @generated from field: repeated n0x.assignments.v1.AssignmentResourceReference target_resources = 15;
+   */
+  targetResources: AssignmentResourceReference[];
+
+  /**
+   * @generated from field: n0x.assignments.v1.CustomAssignmentEvaluator evaluator = 16;
+   */
+  evaluator?: CustomAssignmentEvaluator | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v2.TriggerType trigger_type = 17;
+   */
+  triggerType: TriggerType;
+
+  /**
+   * @generated from oneof n0x.assignments.v2.DelegationProposal.trigger_spec
+   */
+  triggerSpec: {
+    /**
+     * @generated from field: n0x.assignments.v2.ScheduleTriggerSpec schedule = 18;
+     */
+    value: ScheduleTriggerSpec;
+    case: "schedule";
+  } | {
+    /**
+     * @generated from field: n0x.assignments.v2.AlertTriggerSpec alert = 19;
+     */
+    value: AlertTriggerSpec;
+    case: "alert";
+  } | {
+    /**
+     * @generated from field: n0x.assignments.v2.SignalTriggerSpec signal = 20;
+     */
+    value: SignalTriggerSpec;
+    case: "signal";
+  } | {
+    /**
+     * @generated from field: n0x.assignments.v2.BriefingScheduleSpec briefing = 21;
+     */
+    value: BriefingScheduleSpec;
+    case: "briefing";
+  } | { case: undefined; value?: undefined };
+
+  /**
+   * @generated from field: repeated string proposed_operations = 22;
+   */
+  proposedOperations: string[];
+
+  /**
+   * @generated from field: repeated string derived_permissions = 23;
+   */
+  derivedPermissions: string[];
+
+  /**
+   * @generated from field: n0x.assignments.v2.AutonomyLevel max_autonomy_level = 24;
+   */
+  maxAutonomyLevel: AutonomyLevel;
+
+  /**
+   * @generated from field: n0x.assignments.v1.AssignmentChangeLimit change_limit = 25;
+   */
+  changeLimit?: AssignmentChangeLimit | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v2.OutreachRoutingPolicy notification_policy = 26;
+   */
+  notificationPolicy?: OutreachRoutingPolicy | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v2.MemoryVisibility visibility = 27;
+   */
+  visibility: MemoryVisibility;
+
+  /**
+   * @generated from field: string plain_language_summary = 28;
+   */
+  plainLanguageSummary: string;
+
+  /**
+   * @generated from field: repeated string plain_language_authority = 29;
+   */
+  plainLanguageAuthority: string[];
+
+  /**
+   * @generated from field: string clarification_prompt = 30;
+   */
+  clarificationPrompt: string;
+
+  /**
+   * @generated from field: string unsupported_reason = 31;
+   */
+  unsupportedReason: string;
+
+  /**
+   * @generated from field: string origin_conversation_id = 32;
+   */
+  originConversationId: string;
+
+  /**
+   * @generated from field: string origin_turn_id = 33;
+   */
+  originTurnId: string;
+
+  /**
+   * @generated from field: string origin_initiative_id = 34;
+   */
+  originInitiativeId: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.DelegationProposal.
+ * Use `create(DelegationProposalSchema)` to create a new message.
+ */
+export declare const DelegationProposalSchema: GenMessage<DelegationProposal>;
+
+/**
+ * @generated from message n0x.assignments.v2.SuggestionRejection
+ */
+export declare type SuggestionRejection = Message<"n0x.assignments.v2.SuggestionRejection"> & {
+  /**
+   * @generated from field: string responsibility_fingerprint = 1;
+   */
+  responsibilityFingerprint: string;
+
+  /**
+   * @generated from field: string condition_fingerprint = 2;
+   */
+  conditionFingerprint: string;
+
+  /**
+   * @generated from field: string pattern_summary = 3;
+   */
+  patternSummary: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.SuggestionRejection.
+ * Use `create(SuggestionRejectionSchema)` to create a new message.
+ */
+export declare const SuggestionRejectionSchema: GenMessage<SuggestionRejection>;
 
 /**
  * @generated from message n0x.assignments.v2.MemoryScope
@@ -1167,6 +1623,31 @@ export declare type AssignmentMemoryEntry = Message<"n0x.assignments.v2.Assignme
    * @generated from field: google.protobuf.Timestamp created_at = 18;
    */
   createdAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v2.MemoryVisibility visibility = 19;
+   */
+  visibility: MemoryVisibility;
+
+  /**
+   * @generated from field: n0x.assignments.v2.SuggestionRejection suggestion_rejection = 20;
+   */
+  suggestionRejection?: SuggestionRejection | undefined;
+
+  /**
+   * @generated from field: string origin_run_id = 21;
+   */
+  originRunId: string;
+
+  /**
+   * @generated from field: string origin_verification_id = 22;
+   */
+  originVerificationId: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp due_at = 23;
+   */
+  dueAt?: Timestamp | undefined;
 };
 
 /**
@@ -1889,6 +2370,122 @@ export declare type UpdateAutonomyProfileResponse = Message<"n0x.assignments.v2.
 export declare const UpdateAutonomyProfileResponseSchema: GenMessage<UpdateAutonomyProfileResponse>;
 
 /**
+ * @generated from message n0x.assignments.v2.GetDelegationProposalRequest
+ */
+export declare type GetDelegationProposalRequest = Message<"n0x.assignments.v2.GetDelegationProposalRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string proposal_id = 3;
+   */
+  proposalId: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.GetDelegationProposalRequest.
+ * Use `create(GetDelegationProposalRequestSchema)` to create a new message.
+ */
+export declare const GetDelegationProposalRequestSchema: GenMessage<GetDelegationProposalRequest>;
+
+/**
+ * @generated from message n0x.assignments.v2.GetDelegationProposalResponse
+ */
+export declare type GetDelegationProposalResponse = Message<"n0x.assignments.v2.GetDelegationProposalResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v2.DelegationProposal proposal = 1;
+   */
+  proposal?: DelegationProposal | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.GetDelegationProposalResponse.
+ * Use `create(GetDelegationProposalResponseSchema)` to create a new message.
+ */
+export declare const GetDelegationProposalResponseSchema: GenMessage<GetDelegationProposalResponse>;
+
+/**
+ * @generated from message n0x.assignments.v2.ConfirmDelegationRequest
+ */
+export declare type ConfirmDelegationRequest = Message<"n0x.assignments.v2.ConfirmDelegationRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string proposal_id = 3;
+   */
+  proposalId: string;
+
+  /**
+   * @generated from field: uint64 expected_version = 4;
+   */
+  expectedVersion: bigint;
+
+  /**
+   * Mandatory 32-hex idempotency key (^[0-9a-f]{32}$).
+   *
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message n0x.assignments.v2.ConfirmDelegationRequest.
+ * Use `create(ConfirmDelegationRequestSchema)` to create a new message.
+ */
+export declare const ConfirmDelegationRequestSchema: GenMessage<ConfirmDelegationRequest>;
+
+/**
+ * @generated from message n0x.assignments.v2.ConfirmDelegationResponse
+ */
+export declare type ConfirmDelegationResponse = Message<"n0x.assignments.v2.ConfirmDelegationResponse"> & {
+  /**
+   * @generated from field: n0x.assignments.v2.DelegationProposal proposal = 1;
+   */
+  proposal?: DelegationProposal | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v1.AssignmentInstance instance = 2;
+   */
+  instance?: AssignmentInstance | undefined;
+
+  /**
+   * @generated from field: uint64 revision_number = 3;
+   */
+  revisionNumber: bigint;
+
+  /**
+   * @generated from field: repeated n0x.assignments.v2.AssignmentTrigger triggers = 4;
+   */
+  triggers: AssignmentTrigger[];
+};
+
+/**
+ * Describes the message n0x.assignments.v2.ConfirmDelegationResponse.
+ * Use `create(ConfirmDelegationResponseSchema)` to create a new message.
+ */
+export declare const ConfirmDelegationResponseSchema: GenMessage<ConfirmDelegationResponse>;
+
+/**
  * @generated from message n0x.assignments.v2.ListMemoryEntriesRequest
  */
 export declare type ListMemoryEntriesRequest = Message<"n0x.assignments.v2.ListMemoryEntriesRequest"> & {
@@ -1931,6 +2528,16 @@ export declare type ListMemoryEntriesRequest = Message<"n0x.assignments.v2.ListM
    * @generated from field: google.protobuf.FieldMask read_mask = 8;
    */
   readMask?: FieldMask | undefined;
+
+  /**
+   * @generated from field: n0x.assignments.v2.MemoryVisibility visibility = 9;
+   */
+  visibility: MemoryVisibility;
+
+  /**
+   * @generated from field: string origin_conversation_id = 10;
+   */
+  originConversationId: string;
 };
 
 /**
@@ -2361,7 +2968,8 @@ export enum TriggerType {
   ALERT = 2,
 
   /**
-   * @generated from enum value: TRIGGER_TYPE_WEBHOOK = 3;
+   * @generated from enum value: TRIGGER_TYPE_WEBHOOK = 3 [deprecated = true];
+   * @deprecated
    */
   WEBHOOK = 3,
 
@@ -2430,6 +3038,46 @@ export enum SignalEventKind {
  * Describes the enum n0x.assignments.v2.SignalEventKind.
  */
 export declare const SignalEventKindSchema: GenEnum<SignalEventKind>;
+
+/**
+ * @generated from enum n0x.assignments.v2.InvestigationOutcome
+ */
+export enum InvestigationOutcome {
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_SILENT = 1;
+   */
+  SILENT = 1,
+
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_INCOMPLETE_COVERAGE = 2;
+   */
+  INCOMPLETE_COVERAGE = 2,
+
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_FAILED = 3;
+   */
+  FAILED = 3,
+
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_SUPPRESSED = 4;
+   */
+  SUPPRESSED = 4,
+
+  /**
+   * @generated from enum value: INVESTIGATION_OUTCOME_ACTIONABLE = 5;
+   */
+  ACTIONABLE = 5,
+}
+
+/**
+ * Describes the enum n0x.assignments.v2.InvestigationOutcome.
+ */
+export declare const InvestigationOutcomeSchema: GenEnum<InvestigationOutcome>;
 
 /**
  * @generated from enum n0x.assignments.v2.InitiativeKind
@@ -2602,6 +3250,76 @@ export enum AutonomyLevel {
 export declare const AutonomyLevelSchema: GenEnum<AutonomyLevel>;
 
 /**
+ * @generated from enum n0x.assignments.v2.MemoryVisibility
+ */
+export enum MemoryVisibility {
+  /**
+   * @generated from enum value: MEMORY_VISIBILITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: MEMORY_VISIBILITY_PRIVATE_CONVERSATION = 1;
+   */
+  PRIVATE_CONVERSATION = 1,
+
+  /**
+   * @generated from enum value: MEMORY_VISIBILITY_SHARED_TENANT = 2;
+   */
+  SHARED_TENANT = 2,
+}
+
+/**
+ * Describes the enum n0x.assignments.v2.MemoryVisibility.
+ */
+export declare const MemoryVisibilitySchema: GenEnum<MemoryVisibility>;
+
+/**
+ * @generated from enum n0x.assignments.v2.DelegationProposalStatus
+ */
+export enum DelegationProposalStatus {
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_PENDING_CONFIRMATION = 1;
+   */
+  PENDING_CONFIRMATION = 1,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_NEEDS_CLARIFICATION = 2;
+   */
+  NEEDS_CLARIFICATION = 2,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_UNSUPPORTED = 3;
+   */
+  UNSUPPORTED = 3,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_CONFIRMED = 4;
+   */
+  CONFIRMED = 4,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_EXPIRED = 5;
+   */
+  EXPIRED = 5,
+
+  /**
+   * @generated from enum value: DELEGATION_PROPOSAL_STATUS_DISCARDED = 6;
+   */
+  DISCARDED = 6,
+}
+
+/**
+ * Describes the enum n0x.assignments.v2.DelegationProposalStatus.
+ */
+export declare const DelegationProposalStatusSchema: GenEnum<DelegationProposalStatus>;
+
+/**
  * @generated from enum n0x.assignments.v2.MemoryEntryKind
  */
 export enum MemoryEntryKind {
@@ -2634,6 +3352,26 @@ export enum MemoryEntryKind {
    * @generated from enum value: MEMORY_ENTRY_KIND_BASELINE_FINGERPRINT = 5;
    */
   BASELINE_FINGERPRINT = 5,
+
+  /**
+   * @generated from enum value: MEMORY_ENTRY_KIND_REJECTED_SUGGESTION = 6;
+   */
+  REJECTED_SUGGESTION = 6,
+
+  /**
+   * @generated from enum value: MEMORY_ENTRY_KIND_DECISION_OUTCOME = 7;
+   */
+  DECISION_OUTCOME = 7,
+
+  /**
+   * @generated from enum value: MEMORY_ENTRY_KIND_VERIFICATION_RESULT = 8;
+   */
+  VERIFICATION_RESULT = 8,
+
+  /**
+   * @generated from enum value: MEMORY_ENTRY_KIND_FOLLOW_UP = 9;
+   */
+  FOLLOW_UP = 9,
 }
 
 /**
@@ -2708,6 +3446,30 @@ export declare const AssignmentsRunService: GenService<{
     methodKind: "unary";
     input: typeof CreateAssignmentTriggerRequestSchema;
     output: typeof CreateAssignmentTriggerResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v2.AssignmentsRunService.ListAssignmentTriggers
+   */
+  listAssignmentTriggers: {
+    methodKind: "unary";
+    input: typeof ListAssignmentTriggersRequestSchema;
+    output: typeof ListAssignmentTriggersResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v2.AssignmentsRunService.UpdateAssignmentTrigger
+   */
+  updateAssignmentTrigger: {
+    methodKind: "unary";
+    input: typeof UpdateAssignmentTriggerRequestSchema;
+    output: typeof UpdateAssignmentTriggerResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v2.AssignmentsRunService.DeleteAssignmentTrigger
+   */
+  deleteAssignmentTrigger: {
+    methodKind: "unary";
+    input: typeof DeleteAssignmentTriggerRequestSchema;
+    output: typeof DeleteAssignmentTriggerResponseSchema;
   },
 }>;
 
@@ -2786,6 +3548,22 @@ export declare const AssignmentsInitiativeService: GenService<{
     methodKind: "unary";
     input: typeof UpdateAutonomyProfileRequestSchema;
     output: typeof UpdateAutonomyProfileResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v2.AssignmentsInitiativeService.GetDelegationProposal
+   */
+  getDelegationProposal: {
+    methodKind: "unary";
+    input: typeof GetDelegationProposalRequestSchema;
+    output: typeof GetDelegationProposalResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.assignments.v2.AssignmentsInitiativeService.ConfirmDelegation
+   */
+  confirmDelegation: {
+    methodKind: "unary";
+    input: typeof ConfirmDelegationRequestSchema;
+    output: typeof ConfirmDelegationResponseSchema;
   },
 }>;
 

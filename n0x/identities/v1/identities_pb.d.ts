@@ -1988,6 +1988,8 @@ export declare const IdentitiesService: GenService<{
   },
   /**
    * Human callers only, including reversal of a future assignment change.
+   * PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
+   * assignment.
    *
    * @generated from rpc n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine
    */

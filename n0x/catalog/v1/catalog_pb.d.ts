@@ -90,6 +90,9 @@ export enum OperationKind {
 
   /**
    * Solo una persona, desde la consola. No aparece en search; call la rechaza.
+   * Tampoco la ejecuta AUTOMATE ni ningun token delegado, de asignacion o de
+   * clave de API. Un RPC documentado como solo para personas es PERSON_ONLY
+   * (PERSON_ONLY_OPERATIONS en scripts/check-catalog.mjs).
    *
    * @generated from enum value: OPERATION_KIND_PERSON_ONLY = 4;
    */

@@ -101,6 +101,11 @@ export declare type Conversation = Message$1<"n0x.assistant.v1.Conversation"> & 
    * @generated from field: n0x.assistant.v1.ConversationOrigin origin = 16;
    */
   origin?: ConversationOrigin | undefined;
+
+  /**
+   * @generated from field: n0x.assistant.v1.ConversationVisibility visibility = 17;
+   */
+  visibility: ConversationVisibility;
 };
 
 /**
@@ -200,6 +205,11 @@ export declare type Message = Message$1<"n0x.assistant.v1.Message"> & {
    * @generated from field: n0x.assistant.v1.TurnMetrics metrics = 9;
    */
   metrics?: TurnMetrics | undefined;
+
+  /**
+   * @generated from field: string delegation_proposal_id = 10;
+   */
+  delegationProposalId: string;
 };
 
 /**
@@ -1245,6 +1255,31 @@ export declare type WatchConversationResponse = Message$1<"n0x.assistant.v1.Watc
 export declare const WatchConversationResponseSchema: GenMessage<WatchConversationResponse>;
 
 /**
+ * @generated from enum n0x.assistant.v1.ConversationVisibility
+ */
+export enum ConversationVisibility {
+  /**
+   * @generated from enum value: CONVERSATION_VISIBILITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CONVERSATION_VISIBILITY_PRIVATE = 1;
+   */
+  PRIVATE = 1,
+
+  /**
+   * @generated from enum value: CONVERSATION_VISIBILITY_SHARED_TENANT = 2;
+   */
+  SHARED_TENANT = 2,
+}
+
+/**
+ * Describes the enum n0x.assistant.v1.ConversationVisibility.
+ */
+export declare const ConversationVisibilitySchema: GenEnum<ConversationVisibility>;
+
+/**
  * @generated from enum n0x.assistant.v1.ConversationOriginKind
  */
 export enum ConversationOriginKind {
@@ -1422,6 +1457,13 @@ export enum CanvasArtifactKind {
 
   /**
    * {"operation":"full method name of a READ operation","request":{...},"columns":["dotted.field.path",...]}
+   * operation es un metodo de un servicio expuesto con
+   * (n0x.catalog.v1.operation) kind READ; otro tipo, un metodo sin la opcion
+   * o fuera del catalogo se rechaza. request nunca lleva account_id,
+   * tenant_id, network_id ni partition_id, a ninguna profundidad, ni un
+   * n0x.authority.v1.Scope: el manager rechaza el spec que los traiga y el
+   * navegador los toma de la conversacion, nunca del spec. Otros campos
+   * llamados scope (filtros de flujo) no son alcance de tenant.
    *
    * @generated from enum value: CANVAS_ARTIFACT_KIND_QUERY_VIEW = 11;
    */
@@ -1548,6 +1590,10 @@ export enum AutonomyMode {
   CONFIRM = 1,
 
   /**
+   * Ejecuta sin tarjeta solo operaciones GOVERNED y EFFECT del catalogo.
+   * PERSON_ONLY y EXCLUDED se rechazan igual que en CONFIRM: el token
+   * delegado de la conversacion nunca las invoca.
+   *
    * @generated from enum value: AUTONOMY_MODE_AUTOMATE = 2;
    */
   AUTOMATE = 2,

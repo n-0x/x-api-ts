@@ -1031,6 +1031,7 @@ export declare const DecideFindingResponseSchema: GenMessage<DecideFindingRespon
 
 /**
  * @generated from service n0x.playbook.v1.PlaybookService
+ * @deprecated
  */
 export declare const PlaybookService: GenService<{
   /**

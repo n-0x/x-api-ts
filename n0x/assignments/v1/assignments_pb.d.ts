@@ -510,6 +510,11 @@ export declare type AssignmentInstance = Message<"n0x.assignments.v1.AssignmentI
    * @generated from field: uint64 custom_definition_version = 15;
    */
   customDefinitionVersion: bigint;
+
+  /**
+   * @generated from field: n0x.assignments.v1.MonitoringHealth monitoring_health = 16;
+   */
+  monitoringHealth?: MonitoringHealth | undefined;
 };
 
 /**
@@ -517,6 +522,42 @@ export declare type AssignmentInstance = Message<"n0x.assignments.v1.AssignmentI
  * Use `create(AssignmentInstanceSchema)` to create a new message.
  */
 export declare const AssignmentInstanceSchema: GenMessage<AssignmentInstance>;
+
+/**
+ * @generated from message n0x.assignments.v1.MonitoringHealth
+ */
+export declare type MonitoringHealth = Message<"n0x.assignments.v1.MonitoringHealth"> & {
+  /**
+   * @generated from field: n0x.assignments.v1.MonitoringAvailability availability = 1;
+   */
+  availability: MonitoringAvailability;
+
+  /**
+   * @generated from field: string reason_code = 2;
+   */
+  reasonCode: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_attempt_at = 3;
+   */
+  lastAttemptAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_complete_observation_at = 4;
+   */
+  lastCompleteObservationAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp next_scheduled_check_at = 5;
+   */
+  nextScheduledCheckAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.assignments.v1.MonitoringHealth.
+ * Use `create(MonitoringHealthSchema)` to create a new message.
+ */
+export declare const MonitoringHealthSchema: GenMessage<MonitoringHealth>;
 
 /**
  * @generated from message n0x.assignments.v1.AssignmentRunTrigger
@@ -2811,7 +2852,8 @@ export enum AssignmentTriggerType {
   /**
    * Reserved for a later release; rejected by the first implementation.
    *
-   * @generated from enum value: ASSIGNMENT_TRIGGER_TYPE_WEBHOOK = 3;
+   * @generated from enum value: ASSIGNMENT_TRIGGER_TYPE_WEBHOOK = 3 [deprecated = true];
+   * @deprecated
    */
   WEBHOOK = 3,
 
@@ -2993,6 +3035,41 @@ export enum CustomAssignmentEvaluatorMode {
 export declare const CustomAssignmentEvaluatorModeSchema: GenEnum<CustomAssignmentEvaluatorMode>;
 
 /**
+ * @generated from enum n0x.assignments.v1.MonitoringAvailability
+ */
+export enum MonitoringAvailability {
+  /**
+   * @generated from enum value: MONITORING_AVAILABILITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: MONITORING_AVAILABILITY_HEALTHY = 1;
+   */
+  HEALTHY = 1,
+
+  /**
+   * @generated from enum value: MONITORING_AVAILABILITY_DEGRADED_COVERAGE = 2;
+   */
+  DEGRADED_COVERAGE = 2,
+
+  /**
+   * @generated from enum value: MONITORING_AVAILABILITY_UNAVAILABLE = 3;
+   */
+  UNAVAILABLE = 3,
+
+  /**
+   * @generated from enum value: MONITORING_AVAILABILITY_PAUSED = 4;
+   */
+  PAUSED = 4,
+}
+
+/**
+ * Describes the enum n0x.assignments.v1.MonitoringAvailability.
+ */
+export declare const MonitoringAvailabilitySchema: GenEnum<MonitoringAvailability>;
+
+/**
  * @generated from service n0x.assignments.v1.AssignmentsService
  */
 export declare const AssignmentsService: GenService<{
@@ -3056,6 +3133,7 @@ export declare const AssignmentsService: GenService<{
   },
   /**
    * Tenant admins only; the server records the authenticated human as trigger.
+   * PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
    *
    * @generated from rpc n0x.assignments.v1.AssignmentsService.TriggerAssignmentRun
    */
@@ -3091,6 +3169,9 @@ export declare const AssignmentsService: GenService<{
     output: typeof GetAssignmentMetricsResponseSchema;
   },
   /**
+   * Human callers only: a person reverses what an assignment changed.
+   * PERSON_ONLY: never a delegated token or an AUTOMATE conversation.
+   *
    * @generated from rpc n0x.assignments.v1.AssignmentsService.RevertAssignmentChange
    */
   revertAssignmentChange: {
@@ -3100,6 +3181,9 @@ export declare const AssignmentsService: GenService<{
   },
   /**
    * Supports allowlisted GOVERNED policy mutations (CreatePolicy, UpdatePolicy, RemovePolicy).
+   * Human callers only: accepting is the human approval of an assignment
+   * recommendation. PERSON_ONLY: never a delegated token or an AUTOMATE
+   * conversation.
    *
    * @generated from rpc n0x.assignments.v1.AssignmentsService.AcceptRecommendation
    */
