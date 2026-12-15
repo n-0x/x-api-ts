@@ -22,29 +22,33 @@ export declare type EventActor = Message<"n0x.events.v1.EventActor"> & {
   type: EventActorType;
 
   /**
-   * Required for person, node, service account and assignment; absent for platform.
-   * An assignment uses its instance's service-account identity, not runtime SVID.
+   * Required for person, node, service account and agent; absent for platform.
    *
    * @generated from field: string identity_id = 2;
    */
   identityId: string;
 
   /**
-   * Required with ASSIGNMENT, alongside its service-account identity_id.
+   * Opaque agent correlation handle; private thread_id/turn_id are forbidden (M4).
    *
-   * @generated from field: string instance_id = 3;
+   * @generated from field: string action_id = 6;
    */
-  instanceId: string;
+  actionId: string;
 
   /**
-   * @generated from field: string conversation_id = 4;
+   * @generated from field: string directive_id = 7;
    */
-  conversationId: string;
+  directiveId: string;
 
   /**
-   * @generated from field: string turn_id = 5;
+   * @generated from field: string receipt_id = 8;
    */
-  turnId: string;
+  receiptId: string;
+
+  /**
+   * @generated from field: string accountable_identity_id = 9;
+   */
+  accountableIdentityId: string;
 };
 
 /**
@@ -55,8 +59,8 @@ export declare const EventActorSchema: GenMessage<EventActor>;
 
 /**
  * A typed resource link scoped to the event's tenant. Exactly one reference must
- * match type: revisions use revision_number; runs/steps use assignment_run;
- * all other objects use object_id (workload_id, session_id, identity_id, etc.).
+ * match type: revisions use revision_number; all other objects use object_id
+ * (workload_id, session_id, identity_id, directive_id, receipt_id, etc.).
  *
  * @generated from message n0x.events.v1.EventObject
  */
@@ -81,12 +85,6 @@ export declare type EventObject = Message<"n0x.events.v1.EventObject"> & {
      */
     value: bigint;
     case: "revisionNumber";
-  } | {
-    /**
-     * @generated from field: n0x.events.v1.EventAssignmentRunReference assignment_run = 4;
-     */
-    value: EventAssignmentRunReference;
-    case: "assignmentRun";
   } | { case: undefined; value?: undefined };
 };
 
@@ -95,29 +93,6 @@ export declare type EventObject = Message<"n0x.events.v1.EventObject"> & {
  * Use `create(EventObjectSchema)` to create a new message.
  */
 export declare const EventObjectSchema: GenMessage<EventObject>;
-
-/**
- * @generated from message n0x.events.v1.EventAssignmentRunReference
- */
-export declare type EventAssignmentRunReference = Message<"n0x.events.v1.EventAssignmentRunReference"> & {
-  /**
-   * @generated from field: string run_id = 1;
-   */
-  runId: string;
-
-  /**
-   * Required for ASSIGNMENT_STEP; absent for an entire ASSIGNMENT_RUN.
-   *
-   * @generated from field: string step_id = 2;
-   */
-  stepId: string;
-};
-
-/**
- * Describes the message n0x.events.v1.EventAssignmentRunReference.
- * Use `create(EventAssignmentRunReferenceSchema)` to create a new message.
- */
-export declare const EventAssignmentRunReferenceSchema: GenMessage<EventAssignmentRunReference>;
 
 /**
  * @generated from message n0x.events.v1.Event
@@ -198,7 +173,6 @@ export declare const EventSchema: GenMessage<Event>;
  * Fields combine with AND; values in types combine with OR. Empty types and
  * absent author/object mean all. An author matches each populated field; an
  * object matches its type and optional reference, including related_objects.
- * An ASSIGNMENT_RUN filter with run_id also includes that run's step events.
  *
  * @generated from message n0x.events.v1.EventFilter
  */
@@ -520,11 +494,6 @@ export enum EventType {
   WORKLOAD = 5,
 
   /**
-   * @generated from enum value: EVENT_TYPE_ASSIGNMENT = 6;
-   */
-  ASSIGNMENT = 6,
-
-  /**
    * @generated from enum value: EVENT_TYPE_ALERT = 7;
    */
   ALERT = 7,
@@ -542,6 +511,11 @@ export enum EventType {
    * @generated from enum value: EVENT_TYPE_NODE = 9;
    */
   NODE = 9,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_AGENT = 10;
+   */
+  AGENT = 10,
 }
 
 /**
@@ -574,14 +548,14 @@ export enum EventActorType {
   SERVICE_ACCOUNT = 3,
 
   /**
-   * @generated from enum value: EVENT_ACTOR_TYPE_ASSIGNMENT = 4;
-   */
-  ASSIGNMENT = 4,
-
-  /**
    * @generated from enum value: EVENT_ACTOR_TYPE_PLATFORM = 5;
    */
   PLATFORM = 5,
+
+  /**
+   * @generated from enum value: EVENT_ACTOR_TYPE_AGENT = 6;
+   */
+  AGENT = 6,
 }
 
 /**
@@ -614,21 +588,6 @@ export enum EventObjectType {
   WORKLOAD = 3,
 
   /**
-   * @generated from enum value: EVENT_OBJECT_TYPE_ASSIGNMENT_INSTANCE = 4;
-   */
-  ASSIGNMENT_INSTANCE = 4,
-
-  /**
-   * @generated from enum value: EVENT_OBJECT_TYPE_ASSIGNMENT_RUN = 5;
-   */
-  ASSIGNMENT_RUN = 5,
-
-  /**
-   * @generated from enum value: EVENT_OBJECT_TYPE_ASSIGNMENT_STEP = 6;
-   */
-  ASSIGNMENT_STEP = 6,
-
-  /**
    * @generated from enum value: EVENT_OBJECT_TYPE_SESSION = 7;
    */
   SESSION = 7,
@@ -652,6 +611,31 @@ export enum EventObjectType {
    * @generated from enum value: EVENT_OBJECT_TYPE_ACCESS_CHECK = 11;
    */
   ACCESS_CHECK = 11,
+
+  /**
+   * @generated from enum value: EVENT_OBJECT_TYPE_AGENT_DIRECTIVE = 12;
+   */
+  AGENT_DIRECTIVE = 12,
+
+  /**
+   * @generated from enum value: EVENT_OBJECT_TYPE_AGENT_ACTIVITY = 13;
+   */
+  AGENT_ACTIVITY = 13,
+
+  /**
+   * @generated from enum value: EVENT_OBJECT_TYPE_AGENT_PROPOSAL = 14;
+   */
+  AGENT_PROPOSAL = 14,
+
+  /**
+   * @generated from enum value: EVENT_OBJECT_TYPE_AGENT_RECEIPT = 15;
+   */
+  AGENT_RECEIPT = 15,
+
+  /**
+   * @generated from enum value: EVENT_OBJECT_TYPE_AGENT_ACTION_PROFILE = 16;
+   */
+  AGENT_ACTION_PROFILE = 16,
 }
 
 /**

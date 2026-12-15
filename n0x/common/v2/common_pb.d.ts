@@ -77,3 +77,162 @@ export declare type IdempotencyKey = Message<"n0x.common.v2.IdempotencyKey"> & {
  */
 export declare const IdempotencyKeySchema: GenMessage<IdempotencyKey>;
 
+/**
+ * ScopeSelector is resolved against real resources when an alert rule or agent
+ * directive evaluates. Exactly one selector must be present; an empty selection
+ * never means the whole tenant. Relocated verbatim from retired playbook.v1 to
+ * preserve wire and ProtoJSON compatibility for persisted alert_rules.scope.
+ *
+ * @generated from message n0x.common.v2.ScopeSelector
+ */
+export declare type ScopeSelector = Message<"n0x.common.v2.ScopeSelector"> & {
+  /**
+   * @generated from oneof n0x.common.v2.ScopeSelector.selector
+   */
+  selector: {
+    /**
+     * @generated from field: n0x.common.v2.ScopeSelector.Tenant tenant = 1;
+     */
+    value: ScopeSelector_Tenant;
+    case: "tenant";
+  } | {
+    /**
+     * @generated from field: n0x.common.v2.ScopeSelector.Tags tags = 2;
+     */
+    value: ScopeSelector_Tags;
+    case: "tags";
+  } | {
+    /**
+     * @generated from field: n0x.common.v2.ScopeSelector.Nodes nodes = 3;
+     */
+    value: ScopeSelector_Nodes;
+    case: "nodes";
+  } | {
+    /**
+     * @generated from field: n0x.common.v2.ScopeSelector.Rules rules = 4;
+     */
+    value: ScopeSelector_Rules;
+    case: "rules";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.
+ * Use `create(ScopeSelectorSchema)` to create a new message.
+ */
+export declare const ScopeSelectorSchema: GenMessage<ScopeSelector>;
+
+/**
+ * @generated from message n0x.common.v2.ScopeSelector.Tenant
+ */
+export declare type ScopeSelector_Tenant = Message<"n0x.common.v2.ScopeSelector.Tenant"> & {
+};
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Tenant.
+ * Use `create(ScopeSelector_TenantSchema)` to create a new message.
+ */
+export declare const ScopeSelector_TenantSchema: GenMessage<ScopeSelector_Tenant>;
+
+/**
+ * @generated from message n0x.common.v2.ScopeSelector.Tags
+ */
+export declare type ScopeSelector_Tags = Message<"n0x.common.v2.ScopeSelector.Tags"> & {
+  /**
+   * @generated from field: repeated string tags = 1;
+   */
+  tags: string[];
+
+  /**
+   * any or all.
+   *
+   * @generated from field: string match = 2;
+   */
+  match: string;
+
+  /**
+   * source, destination, or both.
+   *
+   * @generated from field: string direction = 3;
+   */
+  direction: string;
+};
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Tags.
+ * Use `create(ScopeSelector_TagsSchema)` to create a new message.
+ */
+export declare const ScopeSelector_TagsSchema: GenMessage<ScopeSelector_Tags>;
+
+/**
+ * @generated from message n0x.common.v2.ScopeSelector.Nodes
+ */
+export declare type ScopeSelector_Nodes = Message<"n0x.common.v2.ScopeSelector.Nodes"> & {
+  /**
+   * @generated from field: repeated string incarnation_ids = 1;
+   */
+  incarnationIds: string[];
+};
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Nodes.
+ * Use `create(ScopeSelector_NodesSchema)` to create a new message.
+ */
+export declare const ScopeSelector_NodesSchema: GenMessage<ScopeSelector_Nodes>;
+
+/**
+ * @generated from message n0x.common.v2.ScopeSelector.Rules
+ */
+export declare type ScopeSelector_Rules = Message<"n0x.common.v2.ScopeSelector.Rules"> & {
+  /**
+   * @generated from field: repeated n0x.common.v2.RuleTuple tuples = 1;
+   */
+  tuples: RuleTuple[];
+};
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Rules.
+ * Use `create(ScopeSelector_RulesSchema)` to create a new message.
+ */
+export declare const ScopeSelector_RulesSchema: GenMessage<ScopeSelector_Rules>;
+
+/**
+ * RuleTuple identifies a rule without introducing a synthetic rule ID.
+ *
+ * @generated from message n0x.common.v2.RuleTuple
+ */
+export declare type RuleTuple = Message<"n0x.common.v2.RuleTuple"> & {
+  /**
+   * @generated from field: string source = 1;
+   */
+  source: string;
+
+  /**
+   * @generated from field: string destination = 2;
+   */
+  destination: string;
+
+  /**
+   * @generated from field: string protocol = 3;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: uint32 port = 4;
+   */
+  port: number;
+
+  /**
+   * Inclusive end of a TCP/UDP port range; zero means a single port.
+   *
+   * @generated from field: uint32 port_end = 5;
+   */
+  portEnd: number;
+};
+
+/**
+ * Describes the message n0x.common.v2.RuleTuple.
+ * Use `create(RuleTupleSchema)` to create a new message.
+ */
+export declare const RuleTupleSchema: GenMessage<RuleTuple>;
+

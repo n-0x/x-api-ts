@@ -8,7 +8,7 @@ import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
  * Describes the file n0x/common/v2/common.proto.
  */
 export const file_n0x_common_v2_common = /*@__PURE__*/
-  fileDesc("ChpuMHgvY29tbW9uL3YyL2NvbW1vbi5wcm90bxINbjB4LmNvbW1vbi52MiI0CgtQYWdlUmVxdWVzdBIRCglwYWdlX3NpemUYASABKA0SEgoKcGFnZV90b2tlbhgCIAEoCSI/CgxQYWdlUmVzcG9uc2USFwoPbmV4dF9wYWdlX3Rva2VuGAEgASgJEhYKDnRvdGFsX2VzdGltYXRlGAIgASgEIiQKDklkZW1wb3RlbmN5S2V5EhIKCnJlcXVlc3RfaWQYASABKAlCLVorZ2l0aHViLmNvbS9uLTB4L3gtYXBpLWdvL2NvbW1vbi92Mjtjb21tb252MmIGcHJvdG8z");
+  fileDesc("ChpuMHgvY29tbW9uL3YyL2NvbW1vbi5wcm90bxINbjB4LmNvbW1vbi52MiI0CgtQYWdlUmVxdWVzdBIRCglwYWdlX3NpemUYASABKA0SEgoKcGFnZV90b2tlbhgCIAEoCSI/CgxQYWdlUmVzcG9uc2USFwoPbmV4dF9wYWdlX3Rva2VuGAEgASgJEhYKDnRvdGFsX2VzdGltYXRlGAIgASgEIiQKDklkZW1wb3RlbmN5S2V5EhIKCnJlcXVlc3RfaWQYASABKAkihgMKDVNjb3BlU2VsZWN0b3ISNQoGdGVuYW50GAEgASgLMiMubjB4LmNvbW1vbi52Mi5TY29wZVNlbGVjdG9yLlRlbmFudEgAEjEKBHRhZ3MYAiABKAsyIS5uMHguY29tbW9uLnYyLlNjb3BlU2VsZWN0b3IuVGFnc0gAEjMKBW5vZGVzGAMgASgLMiIubjB4LmNvbW1vbi52Mi5TY29wZVNlbGVjdG9yLk5vZGVzSAASMwoFcnVsZXMYBCABKAsyIi5uMHguY29tbW9uLnYyLlNjb3BlU2VsZWN0b3IuUnVsZXNIABoICgZUZW5hbnQaNgoEVGFncxIMCgR0YWdzGAEgAygJEg0KBW1hdGNoGAIgASgJEhEKCWRpcmVjdGlvbhgDIAEoCRogCgVOb2RlcxIXCg9pbmNhcm5hdGlvbl9pZHMYASADKAkaMQoFUnVsZXMSKAoGdHVwbGVzGAEgAygLMhgubjB4LmNvbW1vbi52Mi5SdWxlVHVwbGVCCgoIc2VsZWN0b3IiYgoJUnVsZVR1cGxlEg4KBnNvdXJjZRgBIAEoCRITCgtkZXN0aW5hdGlvbhgCIAEoCRIQCghwcm90b2NvbBgDIAEoCRIMCgRwb3J0GAQgASgNEhAKCHBvcnRfZW5kGAUgASgNQi1aK2dpdGh1Yi5jb20vbi0weC94LWFwaS1nby9jb21tb24vdjI7Y29tbW9udjJiBnByb3RvMw");
 
 /**
  * Describes the message n0x.common.v2.PageRequest.
@@ -30,4 +30,46 @@ export const PageResponseSchema = /*@__PURE__*/
  */
 export const IdempotencyKeySchema = /*@__PURE__*/
   messageDesc(file_n0x_common_v2_common, 2);
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.
+ * Use `create(ScopeSelectorSchema)` to create a new message.
+ */
+export const ScopeSelectorSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 3);
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Tenant.
+ * Use `create(ScopeSelector_TenantSchema)` to create a new message.
+ */
+export const ScopeSelector_TenantSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 3, 0);
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Tags.
+ * Use `create(ScopeSelector_TagsSchema)` to create a new message.
+ */
+export const ScopeSelector_TagsSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 3, 1);
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Nodes.
+ * Use `create(ScopeSelector_NodesSchema)` to create a new message.
+ */
+export const ScopeSelector_NodesSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 3, 2);
+
+/**
+ * Describes the message n0x.common.v2.ScopeSelector.Rules.
+ * Use `create(ScopeSelector_RulesSchema)` to create a new message.
+ */
+export const ScopeSelector_RulesSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 3, 3);
+
+/**
+ * Describes the message n0x.common.v2.RuleTuple.
+ * Use `create(RuleTupleSchema)` to create a new message.
+ */
+export const RuleTupleSchema = /*@__PURE__*/
+  messageDesc(file_n0x_common_v2_common, 4);
 

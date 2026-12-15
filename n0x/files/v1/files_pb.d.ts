@@ -534,19 +534,6 @@ export declare type ResourcesProcessConfig = Message<"n0x.files.v1.ResourcesProc
   proxyTablePublisher?: ProxyTablePublisher | undefined;
 
   /**
-   * Rutas de la clave privada de firma y de la confianza publica del token
-   * corto de instancia. No son la confianza de asignacion de cuenta/regional.
-   *
-   * @generated from field: optional string assignment_instance_signing_key_file = 37;
-   */
-  assignmentInstanceSigningKeyFile?: string | undefined;
-
-  /**
-   * @generated from field: optional string assignment_instance_trust_file = 38;
-   */
-  assignmentInstanceTrustFile?: string | undefined;
-
-  /**
    * Resources publica la misma tabla a cada destino y sigue siendo su unico
    * autor; destinos tipicos son el proxy y cz-admission. Cada destino confirma
    * su propia aplicacion: el fallo de uno no se oculta ni impide intentar los
@@ -556,6 +543,32 @@ export declare type ResourcesProcessConfig = Message<"n0x.files.v1.ResourcesProc
    * @generated from field: repeated n0x.files.v1.ProxyTablePublisher proxy_table_publishers = 39;
    */
   proxyTablePublishers: ProxyTablePublisher[];
+
+  /**
+   * SPIFFE ID fijado del worker aislado (--role=agent-worker) para AgentBridgeService.
+   *
+   * @generated from field: optional string agent_worker_spiffe_id = 40;
+   */
+  agentWorkerSpiffeId?: string | undefined;
+
+  /**
+   * Clave privada EdDSA separada para firmar RollbackToken y ExecutionReceipt.
+   *
+   * @generated from field: optional string agent_rollback_signing_key_file = 41;
+   */
+  agentRollbackSigningKeyFile?: string | undefined;
+
+  /**
+   * Par de firma/confianza para tokens de despertar (n0xa_...) y aserciones de inferencia.
+   *
+   * @generated from field: optional string agent_wakeup_signing_key_file = 42;
+   */
+  agentWakeupSigningKeyFile?: string | undefined;
+
+  /**
+   * @generated from field: optional string agent_wakeup_trust_file = 43;
+   */
+  agentWakeupTrustFile?: string | undefined;
 };
 
 /**
@@ -694,16 +707,6 @@ export declare type ManagerProcessConfig = Message<"n0x.files.v1.ManagerProcessC
   federatedTrustDomains: string[];
 
   /**
-   * @generated from field: n0x.files.v1.ManagerProcessConfig.AssistantConfig assistant = 26;
-   */
-  assistant?: ManagerProcessConfig_AssistantConfig | undefined;
-
-  /**
-   * @generated from field: n0x.files.v1.ManagerProcessConfig.PlaybooksConfig playbooks = 27;
-   */
-  playbooks?: ManagerProcessConfig_PlaybooksConfig | undefined;
-
-  /**
    * Clave privada ES256 solo por ruta de fichero, nunca PEM en linea.
    *
    * @generated from field: optional string proxy_return_signing_key_file = 28;
@@ -721,6 +724,11 @@ export declare type ManagerProcessConfig = Message<"n0x.files.v1.ManagerProcessC
    * @generated from field: optional string proxy_public_domain = 30;
    */
   proxyPublicDomain?: string | undefined;
+
+  /**
+   * @generated from field: n0x.files.v1.ManagerProcessConfig.AgentConfig agent = 31;
+   */
+  agent?: ManagerProcessConfig_AgentConfig | undefined;
 };
 
 /**
@@ -730,9 +738,9 @@ export declare type ManagerProcessConfig = Message<"n0x.files.v1.ManagerProcessC
 export declare const ManagerProcessConfigSchema: GenMessage<ManagerProcessConfig>;
 
 /**
- * @generated from message n0x.files.v1.ManagerProcessConfig.AssistantConfig
+ * @generated from message n0x.files.v1.ManagerProcessConfig.AgentConfig
  */
-export declare type ManagerProcessConfig_AssistantConfig = Message<"n0x.files.v1.ManagerProcessConfig.AssistantConfig"> & {
+export declare type ManagerProcessConfig_AgentConfig = Message<"n0x.files.v1.ManagerProcessConfig.AgentConfig"> & {
   /**
    * @generated from field: bool enabled = 1;
    */
@@ -755,8 +763,7 @@ export declare type ManagerProcessConfig_AssistantConfig = Message<"n0x.files.v1
 
   /**
    * Activa el bucle de herramientas search y call (lecturas con token
-   * delegado de conversacion). Ausente o false: una llamada al modelo por
-   * turno, sin herramientas.
+   * delegado de solo lectura; mutaciones via AgentBridgeService.EvaluateAndApply).
    *
    * @generated from field: bool tools_enabled = 5;
    */
@@ -789,46 +796,10 @@ export declare type ManagerProcessConfig_AssistantConfig = Message<"n0x.files.v1
 };
 
 /**
- * Describes the message n0x.files.v1.ManagerProcessConfig.AssistantConfig.
- * Use `create(ManagerProcessConfig_AssistantConfigSchema)` to create a new message.
+ * Describes the message n0x.files.v1.ManagerProcessConfig.AgentConfig.
+ * Use `create(ManagerProcessConfig_AgentConfigSchema)` to create a new message.
  */
-export declare const ManagerProcessConfig_AssistantConfigSchema: GenMessage<ManagerProcessConfig_AssistantConfig>;
-
-/**
- * @generated from message n0x.files.v1.ManagerProcessConfig.PlaybooksConfig
- */
-export declare type ManagerProcessConfig_PlaybooksConfig = Message<"n0x.files.v1.ManagerProcessConfig.PlaybooksConfig"> & {
-  /**
-   * @generated from field: bool enabled = 1;
-   */
-  enabled: boolean;
-
-  /**
-   * @generated from field: string authority_origin = 2;
-   */
-  authorityOrigin: string;
-
-  /**
-   * @generated from field: repeated string gateway_endpoints = 3;
-   */
-  gatewayEndpoints: string[];
-
-  /**
-   * @generated from field: string gateway_spiffe_id = 4;
-   */
-  gatewaySpiffeId: string;
-
-  /**
-   * @generated from field: string model = 5;
-   */
-  model: string;
-};
-
-/**
- * Describes the message n0x.files.v1.ManagerProcessConfig.PlaybooksConfig.
- * Use `create(ManagerProcessConfig_PlaybooksConfigSchema)` to create a new message.
- */
-export declare const ManagerProcessConfig_PlaybooksConfigSchema: GenMessage<ManagerProcessConfig_PlaybooksConfig>;
+export declare const ManagerProcessConfig_AgentConfigSchema: GenMessage<ManagerProcessConfig_AgentConfig>;
 
 /**
  * @generated from message n0x.files.v1.ProvisionGatewayProcessConfig
@@ -1007,6 +978,13 @@ export declare type InferenceProcessConfig = Message<"n0x.files.v1.InferenceProc
    * @generated from field: repeated string allowed_models = 18;
    */
   allowedModels: string[];
+
+  /**
+   * Public trust file verifying signed wake-bound inference_assertion_token from /system/agent-worker.
+   *
+   * @generated from field: optional string agent_wakeup_trust_file = 19;
+   */
+  agentWakeupTrustFile?: string | undefined;
 };
 
 /**
@@ -2652,11 +2630,12 @@ export declare type TenantCertificate = Message<"n0x.files.v1.TenantCertificate"
 export declare const TenantCertificateSchema: GenMessage<TenantCertificate>;
 
 /**
- * Runtime de assignments sin acceso directo a Mongo.
+ * Isolated background worker config for `global-manager serve --role=agent-worker`.
+ * Structurally omits mongo_uri_file, listen, and signing key paths (M5).
  *
- * @generated from message n0x.files.v1.AssignmentsProcessConfig
+ * @generated from message n0x.files.v1.AgentWorkerProcessConfig
  */
-export declare type AssignmentsProcessConfig = Message<"n0x.files.v1.AssignmentsProcessConfig"> & {
+export declare type AgentWorkerProcessConfig = Message<"n0x.files.v1.AgentWorkerProcessConfig"> & {
   /**
    * @generated from field: optional string authority_url = 1;
    */
@@ -2668,81 +2647,96 @@ export declare type AssignmentsProcessConfig = Message<"n0x.files.v1.Assignments
   authoritySpiffeId?: string | undefined;
 
   /**
-   * @generated from field: optional string svid_cert_file = 3;
-   */
-  svidCertFile?: string | undefined;
-
-  /**
-   * @generated from field: optional string svid_key_file = 4;
-   */
-  svidKeyFile?: string | undefined;
-
-  /**
-   * @generated from field: optional string bundle_file = 5;
-   */
-  bundleFile?: string | undefined;
-
-  /**
-   * @generated from field: optional string inference_url = 6;
+   * @generated from field: optional string inference_url = 3;
    */
   inferenceUrl?: string | undefined;
 
   /**
-   * @generated from field: optional string inference_spiffe_id = 7;
+   * @generated from field: optional string inference_spiffe_id = 4;
    */
   inferenceSpiffeId?: string | undefined;
 
   /**
-   * @generated from field: optional string model = 8;
-   */
-  model?: string | undefined;
-
-  /**
-   * Intervalo de sondeo en segundos; ausente conserva el valor del runtime.
-   *
-   * @generated from field: optional uint32 poll_seconds = 9;
-   */
-  pollSeconds?: number | undefined;
-
-  /**
-   * @generated from field: string socket = 10;
+   * @generated from field: string socket = 5;
    */
   socket: string;
 
   /**
-   * @generated from field: string spiffe_id = 11;
+   * @generated from field: string spiffe_id = 6;
    */
   spiffeId: string;
 
   /**
-   * @generated from field: string trust_domain = 12;
+   * @generated from field: string trust_domain = 7;
    */
   trustDomain: string;
 
   /**
-   * @generated from field: repeated string federated_trust_domains = 13;
+   * @generated from field: repeated string federated_trust_domains = 8;
    */
   federatedTrustDomains: string[];
 
   /**
-   * @generated from field: double renew_seconds = 14;
+   * @generated from field: string clock_health_path = 9;
+   */
+  clockHealthPath: string;
+
+  /**
+   * @generated from field: string model = 10;
+   */
+  model: string;
+
+  /**
+   * @generated from field: string router_model = 11;
+   */
+  routerModel: string;
+
+  /**
+   * @generated from field: string fast_model = 12;
+   */
+  fastModel: string;
+
+  /**
+   * @generated from field: string smart_model = 13;
+   */
+  smartModel: string;
+
+  /**
+   * @generated from field: string reasoning_effort = 14;
+   */
+  reasoningEffort: string;
+
+  /**
+   * @generated from field: double router_min_confidence = 15;
+   */
+  routerMinConfidence: number;
+
+  /**
+   * Poll interval in seconds; absent uses the runtime default.
+   *
+   * @generated from field: optional uint32 poll_seconds = 16;
+   */
+  pollSeconds?: number | undefined;
+
+  /**
+   * @generated from field: double renew_seconds = 17;
    */
   renewSeconds: number;
 
   /**
-   * @generated from field: uint32 concurrency = 15;
+   * @generated from field: uint32 concurrency = 18;
    */
   concurrency: number;
 
   /**
-   * @generated from field: double inference_timeout_seconds = 16;
+   * @generated from field: double inference_timeout_seconds = 19;
    */
   inferenceTimeoutSeconds: number;
 };
 
 /**
- * Describes the message n0x.files.v1.AssignmentsProcessConfig.
- * Use `create(AssignmentsProcessConfigSchema)` to create a new message.
+ * Describes the message n0x.files.v1.AgentWorkerProcessConfig.
+ * Use `create(AgentWorkerProcessConfigSchema)` to create a new message.
  */
-export declare const AssignmentsProcessConfigSchema: GenMessage<AssignmentsProcessConfig>;
+export declare const AgentWorkerProcessConfigSchema: GenMessage<AgentWorkerProcessConfig>;
 

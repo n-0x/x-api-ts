@@ -313,6 +313,12 @@ export declare type DelegatedAccess = Message<"n0x.auth.v1.DelegatedAccess"> & {
 export declare const DelegatedAccessSchema: GenMessage<DelegatedAccess>;
 
 /**
+ * Delegated agent actor metadata. Delegated tokens from interactive chat
+ * (kind "agent_chat") are strictly restricted to OPERATION_KIND_READ RPCs on
+ * exposed services; all mutations pass through AgentBridgeService.EvaluateAndApply
+ * or direct human calls. Private thread_id and turn_id are strictly forbidden
+ * on delegated tokens (M3, M4).
+ *
  * @generated from message n0x.auth.v1.DelegatedActor
  */
 export declare type DelegatedActor = Message<"n0x.auth.v1.DelegatedActor"> & {
@@ -322,37 +328,21 @@ export declare type DelegatedActor = Message<"n0x.auth.v1.DelegatedActor"> & {
   kind: string;
 
   /**
-   * @generated from field: string routine_id = 2;
-   */
-  routineId: string;
-
-  /**
-   * @generated from field: string run_id = 3;
-   */
-  runId: string;
-
-  /**
-   * Actor de conversacion del asistente (kind "assistant", el mismo que usan
-   * las rutinas): la conversacion y el turno que pidieron el token. Van
-   * juntos y excluyen routine_id y run_id; un actor lleva una pareja o la
-   * otra, nunca las dos ni ninguna. Con conversation_id, resources solo
-   * admite metodos con (n0x.catalog.v1.operation).kind = OPERATION_KIND_READ
-   * en servicios expuestos; cualquier otro, incluido uno sin la opcion,
-   * devuelve PermissionDenied aunque el techo de permisos lo cubra.
+   * Opaque correlation handle; never a private thread_id or turn_id.
    *
-   * @generated from field: string conversation_id = 4;
+   * @generated from field: string action_id = 7;
    */
-  conversationId: string;
+  actionId: string;
 
   /**
-   * @generated from field: string turn_id = 5;
+   * @generated from field: string directive_id = 8;
    */
-  turnId: string;
+  directiveId: string;
 
   /**
-   * @generated from field: string autonomy_grant_id = 6;
+   * @generated from field: string wakeup_id = 9;
    */
-  autonomyGrantId: string;
+  wakeupId: string;
 };
 
 /**

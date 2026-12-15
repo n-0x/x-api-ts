@@ -9,7 +9,7 @@ import { file_google_protobuf_descriptor } from "@bufbuild/protobuf/wkt";
  * Describes the file n0x/catalog/v1/catalog.proto.
  */
 export const file_n0x_catalog_v1_catalog = /*@__PURE__*/
-  fileDesc("ChxuMHgvY2F0YWxvZy92MS9jYXRhbG9nLnByb3RvEg5uMHguY2F0YWxvZy52MSJdCglPcGVyYXRpb24SKwoEa2luZBgBIAEoDjIdLm4weC5jYXRhbG9nLnYxLk9wZXJhdGlvbktpbmQSEgoKcGVybWlzc2lvbhgCIAEoCRIPCgdzdW1tYXJ5GAMgASgJKr0BCg1PcGVyYXRpb25LaW5kEh4KGk9QRVJBVElPTl9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTT1BFUkFUSU9OX0tJTkRfUkVBRBABEhsKF09QRVJBVElPTl9LSU5EX0dPVkVSTkVEEAISGQoVT1BFUkFUSU9OX0tJTkRfRUZGRUNUEAMSHgoaT1BFUkFUSU9OX0tJTkRfUEVSU09OX09OTFkQBBIbChdPUEVSQVRJT05fS0lORF9FWENMVURFRBAFOlkKCW9wZXJhdGlvbhIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGJaMAyABKAsyGS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25SCW9wZXJhdGlvbkIvWi1naXRodWIuY29tL24tMHgveC1hcGktZ28vY2F0YWxvZy92MTtjYXRhbG9ndjFiBnByb3RvMw", [file_google_protobuf_descriptor]);
+  fileDesc("ChxuMHgvY2F0YWxvZy92MS9jYXRhbG9nLnByb3RvEg5uMHguY2F0YWxvZy52MSKMAQoJT3BlcmF0aW9uEisKBGtpbmQYASABKA4yHS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25LaW5kEhIKCnBlcm1pc3Npb24YAiABKAkSDwoHc3VtbWFyeRgDIAEoCRItCgphdXRvX2NsYXNzGAQgASgOMhkubjB4LmNhdGFsb2cudjEuQXV0b0NsYXNzKr0BCg1PcGVyYXRpb25LaW5kEh4KGk9QRVJBVElPTl9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTT1BFUkFUSU9OX0tJTkRfUkVBRBABEhsKF09QRVJBVElPTl9LSU5EX0dPVkVSTkVEEAISGQoVT1BFUkFUSU9OX0tJTkRfRUZGRUNUEAMSHgoaT1BFUkFUSU9OX0tJTkRfUEVSU09OX09OTFkQBBIbChdPUEVSQVRJT05fS0lORF9FWENMVURFRBAFKqgBCglBdXRvQ2xhc3MSGgoWQVVUT19DTEFTU19VTlNQRUNJRklFRBAAEioKJkFVVE9fQ0xBU1NfU0lNVUxBVEFCTEVfUE9MSUNZX01VVEFUSU9OEAESKQolQVVUT19DTEFTU19SRVZFUlNJQkxFX0NPTkZJR19NVVRBVElPThACEigKJEFVVE9fQ0xBU1NfTk9OX1NJTVVMQVRBQkxFX0hJR0hfUklTSxADOlkKCW9wZXJhdGlvbhIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGJaMAyABKAsyGS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25SCW9wZXJhdGlvbkIvWi1naXRodWIuY29tL24tMHgveC1hcGktZ28vY2F0YWxvZy92MTtjYXRhbG9ndjFiBnByb3RvMw", [file_google_protobuf_descriptor]);
 
 /**
  * Describes the message n0x.catalog.v1.Operation.
@@ -25,13 +25,29 @@ export const OperationKindSchema = /*@__PURE__*/
   enumDesc(file_n0x_catalog_v1_catalog, 0);
 
 /**
- * Que puede hacer el asistente con una operacion (diseno del asistente, 4.2).
- * Lo fija el contrato; ni el asistente ni el modelo lo deciden.
+ * Que puede hacer el agente con una operacion.
+ * Lo fija el contrato; ni el agente ni el modelo lo deciden.
  *
  * @generated from enum n0x.catalog.v1.OperationKind
  */
 export const OperationKind = /*@__PURE__*/
   tsEnum(OperationKindSchema);
+
+/**
+ * Describes the enum n0x.catalog.v1.AutoClass.
+ */
+export const AutoClassSchema = /*@__PURE__*/
+  enumDesc(file_n0x_catalog_v1_catalog, 1);
+
+/**
+ * Matriz fail-closed de capacidad de simulacion para operaciones GOVERNED y EFFECT (M2).
+ * CI exige un valor distinto de UNSPECIFIED en cada metodo GOVERNED o EFFECT.
+ * Los consumidores deben tratar UNSPECIFIED como NON_SIMULATABLE_HIGH_RISK.
+ *
+ * @generated from enum n0x.catalog.v1.AutoClass
+ */
+export const AutoClass = /*@__PURE__*/
+  tsEnum(AutoClassSchema);
 
 /**
  * Rango 50000-99999: uso interno de una organizacion (descriptor.proto).

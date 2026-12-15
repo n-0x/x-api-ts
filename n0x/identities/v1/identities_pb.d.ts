@@ -1977,7 +1977,7 @@ export declare const IdentitiesService: GenService<{
     output: typeof SetIdentityProtectionResponseSchema;
   },
   /**
-   * Requires identities.quarantine; automatic assignment actions are future work.
+   * Requires identities.quarantine; never auto-applied under AUTO_SAFE.
    *
    * @generated from rpc n0x.identities.v1.IdentitiesService.QuarantineIdentity
    */
@@ -1987,9 +1987,7 @@ export declare const IdentitiesService: GenService<{
     output: typeof QuarantineIdentityResponseSchema;
   },
   /**
-   * Human callers only, including reversal of a future assignment change.
-   * PERSON_ONLY: never a delegated token, an AUTOMATE conversation or an
-   * assignment.
+   * Human callers only. PERSON_ONLY: never a delegated token or agent wake-up.
    *
    * @generated from rpc n0x.identities.v1.IdentitiesService.ReleaseIdentityQuarantine
    */

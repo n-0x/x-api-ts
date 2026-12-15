@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { ScopeSelector } from "../../playbook/v1/playbook_pb.js";
+import type { ScopeSelector } from "../../common/v2/common_pb.js";
 
 /**
  * Describes the file n0x/alerts/v1/alerts.proto.
@@ -38,7 +38,7 @@ export declare type Rule = Message<"n0x.alerts.v1.Rule"> & {
   type: string;
 
   /**
-   * @generated from field: n0x.playbook.v1.ScopeSelector scope = 5;
+   * @generated from field: n0x.common.v2.ScopeSelector scope = 5;
    */
   scope?: ScopeSelector | undefined;
 

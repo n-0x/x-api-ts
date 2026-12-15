@@ -437,43 +437,62 @@ export declare type RevisionAuthor = Message<"n0x.policy.v1.RevisionAuthor"> & {
 export declare const RevisionAuthorSchema: GenMessage<RevisionAuthor>;
 
 /**
+ * Structured attribution for agent-originated revisions. Private thread IDs,
+ * turn IDs, and untrusted chat narratives are strictly forbidden here (M4);
+ * use opaque action_id + AgentChatService.ResolveActionOrigin for owner lookup.
+ *
  * @generated from message n0x.policy.v1.RevisionOrigin
  */
 export declare type RevisionOrigin = Message<"n0x.policy.v1.RevisionOrigin"> & {
   /**
-   * @generated from field: string instance_id = 1;
+   * @generated from field: string action_id = 8;
    */
-  instanceId: string;
+  actionId: string;
 
   /**
-   * @generated from field: string run_id = 2;
+   * @generated from field: string receipt_id = 9;
    */
-  runId: string;
+  receiptId: string;
 
   /**
-   * @generated from field: string step_id = 3;
+   * @generated from field: string proposal_id = 10;
    */
-  stepId: string;
+  proposalId: string;
 
   /**
-   * @generated from field: string recommendation_id = 4;
+   * @generated from field: string directive_id = 11;
    */
-  recommendationId: string;
+  directiveId: string;
 
   /**
-   * @generated from field: string conversation_id = 5;
+   * @generated from field: uint64 directive_version = 12;
    */
-  conversationId: string;
+  directiveVersion: bigint;
 
   /**
-   * @generated from field: string turn_id = 6;
+   * @generated from field: string activity_id = 13;
    */
-  turnId: string;
+  activityId: string;
 
   /**
-   * @generated from field: string autonomy_grant_id = 7;
+   * @generated from field: string action_profile_id = 14;
    */
-  autonomyGrantId: string;
+  actionProfileId: string;
+
+  /**
+   * @generated from field: uint64 action_profile_version = 15;
+   */
+  actionProfileVersion: bigint;
+
+  /**
+   * @generated from field: string accountable_identity_id = 16;
+   */
+  accountableIdentityId: string;
+
+  /**
+   * @generated from field: n0x.policy.v1.RevisionOriginKind origin_kind = 17;
+   */
+  originKind: RevisionOriginKind;
 };
 
 /**
@@ -2414,6 +2433,13 @@ export declare type SimulatePolicyResponse = Message<"n0x.policy.v1.SimulatePoli
    * @generated from field: repeated n0x.policy.v1.LayerRecommendation layer_recommendations = 5;
    */
   layerRecommendations: LayerRecommendation[];
+
+  /**
+   * Widening blast-radius report computed over candidate_overlay (M1).
+   *
+   * @generated from field: n0x.policy.v1.BlastRadiusReport blast_radius = 6;
+   */
+  blastRadius?: BlastRadiusReport | undefined;
 };
 
 /**
@@ -3157,6 +3183,41 @@ export enum RevisionAuthorKind {
 export declare const RevisionAuthorKindSchema: GenEnum<RevisionAuthorKind>;
 
 /**
+ * @generated from enum n0x.policy.v1.RevisionOriginKind
+ */
+export enum RevisionOriginKind {
+  /**
+   * @generated from enum value: REVISION_ORIGIN_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: REVISION_ORIGIN_KIND_PRIVATE_CHAT = 1;
+   */
+  PRIVATE_CHAT = 1,
+
+  /**
+   * @generated from enum value: REVISION_ORIGIN_KIND_SHARED_THREAD = 2;
+   */
+  SHARED_THREAD = 2,
+
+  /**
+   * @generated from enum value: REVISION_ORIGIN_KIND_DIRECTIVE = 3;
+   */
+  DIRECTIVE = 3,
+
+  /**
+   * @generated from enum value: REVISION_ORIGIN_KIND_INBOX = 4;
+   */
+  INBOX = 4,
+}
+
+/**
+ * Describes the enum n0x.policy.v1.RevisionOriginKind.
+ */
+export declare const RevisionOriginKindSchema: GenEnum<RevisionOriginKind>;
+
+/**
  * @generated from enum n0x.policy.v1.RevisionObjectType
  */
 export enum RevisionObjectType {
@@ -3196,9 +3257,9 @@ export enum RevisionObjectType {
   TENANT_SETTINGS = 6,
 
   /**
-   * @generated from enum value: REVISION_OBJECT_TYPE_ASSIGNMENTS = 7;
+   * @generated from enum value: REVISION_OBJECT_TYPE_AGENT_DIRECTIVE = 8;
    */
-  ASSIGNMENTS = 7,
+  AGENT_DIRECTIVE = 8,
 }
 
 /**
@@ -3775,6 +3836,9 @@ export declare const NetworkPolicyService: GenService<{
     output: typeof DiscardDraftResponseSchema;
   },
   /**
+   * Auto-apply under AUTO_SAFE is permitted ONLY when Compare(current, target)
+   * contains strictly REVISION_OBJECT_TYPE_POLICY changes at runtime (M2).
+   *
    * @generated from rpc n0x.policy.v1.NetworkPolicyService.Revert
    */
   revert: {

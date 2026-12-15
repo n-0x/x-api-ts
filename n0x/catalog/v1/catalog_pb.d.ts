@@ -42,6 +42,14 @@ export declare type Operation = Message<"n0x.catalog.v1.Operation"> & {
    * @generated from field: string summary = 3;
    */
   summary: string;
+
+  /**
+   * Clasificacion fail-closed de capacidad de simulacion. Obligatorio (!= UNSPECIFIED)
+   * en operaciones GOVERNED y EFFECT; omitido en READ, PERSON_ONLY y EXCLUDED.
+   *
+   * @generated from field: n0x.catalog.v1.AutoClass auto_class = 4;
+   */
+  autoClass: AutoClass;
 };
 
 /**
@@ -51,8 +59,8 @@ export declare type Operation = Message<"n0x.catalog.v1.Operation"> & {
 export declare const OperationSchema: GenMessage<Operation>;
 
 /**
- * Que puede hacer el asistente con una operacion (diseno del asistente, 4.2).
- * Lo fija el contrato; ni el asistente ni el modelo lo deciden.
+ * Que puede hacer el agente con una operacion.
+ * Lo fija el contrato; ni el agente ni el modelo lo deciden.
  *
  * @generated from enum n0x.catalog.v1.OperationKind
  */
@@ -66,32 +74,33 @@ export enum OperationKind {
   UNSPECIFIED = 0,
 
   /**
-   * No cambia estado. call la ejecuta con el token delegado del usuario.
+   * No cambia estado. Se ejecuta con el token delegado de solo lectura del usuario
+   * o con el token de despertar de solo lectura del agente.
    *
    * @generated from enum value: OPERATION_KIND_READ = 1;
    */
   READ = 1,
 
   /**
-   * Cambia estado y su peticion acepta draft_revision_number. call la anota
-   * en la propuesta de la conversacion; nunca la ejecuta.
+   * Cambia estado y su peticion acepta draft_revision_number. Pasa siempre por
+   * la puerta Sentinel en control-resources (simula y aplica o crea propuesta en Inbox).
    *
    * @generated from enum value: OPERATION_KIND_GOVERNED = 2;
    */
   GOVERNED = 2,
 
   /**
-   * Cambia estado sin borrador. call la anota como tarjeta pendiente de
-   * confirmar; nunca la ejecuta.
+   * Cambia estado sin borrador. Nunca se auto-aplica en Auto (safe); siempre
+   * requiere confirmacion humana en Inbox.
    *
    * @generated from enum value: OPERATION_KIND_EFFECT = 3;
    */
   EFFECT = 3,
 
   /**
-   * Solo una persona, desde la consola. No aparece en search; call la rechaza.
-   * Tampoco la ejecuta AUTOMATE ni ningun token delegado, de asignacion o de
-   * clave de API. Un RPC documentado como solo para personas es PERSON_ONLY
+   * Solo una persona, desde la consola. No aparece en search; el agente la rechaza.
+   * Tampoco la ejecuta ningun token delegado, de despertar o de clave de API.
+   * Un RPC documentado como solo para personas es PERSON_ONLY
    * (PERSON_ONLY_OPERATIONS en scripts/check-catalog.mjs).
    *
    * @generated from enum value: OPERATION_KIND_PERSON_ONLY = 4;
@@ -99,7 +108,7 @@ export enum OperationKind {
   PERSON_ONLY = 4,
 
   /**
-   * Fuera del asistente. No aparece en search; call la rechaza.
+   * Fuera del agente. No aparece en search; el agente la rechaza.
    *
    * @generated from enum value: OPERATION_KIND_EXCLUDED = 5;
    */
@@ -110,6 +119,49 @@ export enum OperationKind {
  * Describes the enum n0x.catalog.v1.OperationKind.
  */
 export declare const OperationKindSchema: GenEnum<OperationKind>;
+
+/**
+ * Matriz fail-closed de capacidad de simulacion para operaciones GOVERNED y EFFECT (M2).
+ * CI exige un valor distinto de UNSPECIFIED en cada metodo GOVERNED o EFFECT.
+ * Los consumidores deben tratar UNSPECIFIED como NON_SIMULATABLE_HIGH_RISK.
+ *
+ * @generated from enum n0x.catalog.v1.AutoClass
+ */
+export enum AutoClass {
+  /**
+   * @generated from enum value: AUTO_CLASS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Operacion de politica de red simulable con SimulatePolicy (overlay + blast radius).
+   * Unica clase elegible para ejecucion automatica en ACTION_MODE_AUTO_SAFE.
+   *
+   * @generated from enum value: AUTO_CLASS_SIMULATABLE_POLICY_MUTATION = 1;
+   */
+  SIMULATABLE_POLICY_MUTATION = 1,
+
+  /**
+   * Mutacion reversible de configuracion, etiquetas, grupos, borradores, alertas,
+   * paneles o estado de agente sin simulador de trafico; siempre cae a Inbox.
+   *
+   * @generated from enum value: AUTO_CLASS_REVERSIBLE_CONFIG_MUTATION = 2;
+   */
+  REVERSIBLE_CONFIG_MUTATION = 2,
+
+  /**
+   * Mutacion de alto riesgo o destructiva sin simulacion determinista; siempre
+   * exige aprobacion humana con motivo obligatorio en Inbox y nunca auto-aplica.
+   *
+   * @generated from enum value: AUTO_CLASS_NON_SIMULATABLE_HIGH_RISK = 3;
+   */
+  NON_SIMULATABLE_HIGH_RISK = 3,
+}
+
+/**
+ * Describes the enum n0x.catalog.v1.AutoClass.
+ */
+export declare const AutoClassSchema: GenEnum<AutoClass>;
 
 /**
  * Rango 50000-99999: uso interno de una organizacion (descriptor.proto).

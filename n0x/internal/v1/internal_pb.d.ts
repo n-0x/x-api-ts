@@ -6,7 +6,9 @@ import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobu
 import type { Message } from "@bufbuild/protobuf";
 import type { Binding, Scope } from "../../auth/v1/auth_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import type { CanvasArtifact, ConversationOrigin, ProposedChange } from "../../assistant/v1/assistant_pb.js";
+import type { IdempotencyKey } from "../../common/v2/common_pb.js";
+import type { SynthesisProbe } from "../../policy/v1/policy_pb.js";
+import type { ActionProfile, ActionProposal, ActivityEntry, Directive, ExecutionReceipt, FallbackReason, MemoryEntry, Message as Message$1, RollbackToken, SentinelDecision, SharedThreadKind, SimulationSummary, TriggerKind } from "../../agent/v1/agent_pb.js";
 
 /**
  * Describes the file n0x/internal/v1/internal.proto.
@@ -1373,382 +1375,6 @@ export declare type IssueServiceAccountSVIDResponse = Message<"n0x.internal.v1.I
 export declare const IssueServiceAccountSVIDResponseSchema: GenMessage<IssueServiceAccountSVIDResponse>;
 
 /**
- * @generated from message n0x.internal.v1.ClaimAssignmentRunRequest
- */
-export declare type ClaimAssignmentRunRequest = Message<"n0x.internal.v1.ClaimAssignmentRunRequest"> & {
-};
-
-/**
- * Describes the message n0x.internal.v1.ClaimAssignmentRunRequest.
- * Use `create(ClaimAssignmentRunRequestSchema)` to create a new message.
- */
-export declare const ClaimAssignmentRunRequestSchema: GenMessage<ClaimAssignmentRunRequest>;
-
-/**
- * @generated from message n0x.internal.v1.ClaimAssignmentRunResponse
- */
-export declare type ClaimAssignmentRunResponse = Message<"n0x.internal.v1.ClaimAssignmentRunResponse"> & {
-  /**
-   * @generated from field: optional string run_id = 1;
-   */
-  runId?: string | undefined;
-
-  /**
-   * @generated from field: optional string account_id = 2;
-   */
-  accountId?: string | undefined;
-
-  /**
-   * @generated from field: optional string tenant_id = 3;
-   */
-  tenantId?: string | undefined;
-
-  /**
-   * @generated from field: optional string network_id = 4;
-   */
-  networkId?: string | undefined;
-
-  /**
-   * @generated from field: optional string partition_id = 5;
-   */
-  partitionId?: string | undefined;
-
-  /**
-   * @generated from field: optional string instance_id = 6;
-   */
-  instanceId?: string | undefined;
-
-  /**
-   * @generated from field: optional string catalog_id = 7;
-   */
-  catalogId?: string | undefined;
-
-  /**
-   * @generated from field: optional string catalog_version = 8;
-   */
-  catalogVersion?: string | undefined;
-
-  /**
-   * @generated from field: optional string identity_id = 9;
-   */
-  identityId?: string | undefined;
-
-  /**
-   * Credencial corta de instancia ligada al SVID; nunca registrar el token.
-   *
-   * @generated from field: optional string token = 10;
-   */
-  token?: string | undefined;
-
-  /**
-   * Caducidad de esa credencial corta; renovar antes de que venza.
-   *
-   * @generated from field: google.protobuf.Timestamp expires_at = 11;
-   */
-  expiresAt?: Timestamp | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.ClaimAssignmentRunResponse.
- * Use `create(ClaimAssignmentRunResponseSchema)` to create a new message.
- */
-export declare const ClaimAssignmentRunResponseSchema: GenMessage<ClaimAssignmentRunResponse>;
-
-/**
- * @generated from message n0x.internal.v1.RenewAssignmentInstanceTokenRequest
- */
-export declare type RenewAssignmentInstanceTokenRequest = Message<"n0x.internal.v1.RenewAssignmentInstanceTokenRequest"> & {
-  /**
-   * @generated from field: optional string run_id = 1;
-   */
-  runId?: string | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.RenewAssignmentInstanceTokenRequest.
- * Use `create(RenewAssignmentInstanceTokenRequestSchema)` to create a new message.
- */
-export declare const RenewAssignmentInstanceTokenRequestSchema: GenMessage<RenewAssignmentInstanceTokenRequest>;
-
-/**
- * @generated from message n0x.internal.v1.RenewAssignmentInstanceTokenResponse
- */
-export declare type RenewAssignmentInstanceTokenResponse = Message<"n0x.internal.v1.RenewAssignmentInstanceTokenResponse"> & {
-  /**
-   * Credencial corta de instancia ligada al SVID; nunca registrar el token.
-   * Si esta ausente, el runtime sigue usando el token vigente; si esta presente,
-   * el runtime lo sustituye por este.
-   *
-   * @generated from field: optional string token = 1;
-   */
-  token?: string | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp expires_at = 2;
-   */
-  expiresAt?: Timestamp | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.RenewAssignmentInstanceTokenResponse.
- * Use `create(RenewAssignmentInstanceTokenResponseSchema)` to create a new message.
- */
-export declare const RenewAssignmentInstanceTokenResponseSchema: GenMessage<RenewAssignmentInstanceTokenResponse>;
-
-/**
- * @generated from message n0x.internal.v1.AutonomyGrantRecord
- */
-export declare type AutonomyGrantRecord = Message<"n0x.internal.v1.AutonomyGrantRecord"> & {
-  /**
-   * @generated from field: string grant_id = 1;
-   */
-  grantId: string;
-
-  /**
-   * @generated from field: string account_id = 2;
-   */
-  accountId: string;
-
-  /**
-   * @generated from field: string tenant_id = 3;
-   */
-  tenantId: string;
-
-  /**
-   * @generated from field: string user_id = 4;
-   */
-  userId: string;
-
-  /**
-   * @generated from field: string conversation_id = 5;
-   */
-  conversationId: string;
-
-  /**
-   * @generated from field: bool active = 6;
-   */
-  active: boolean;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp expires_at = 7;
-   */
-  expiresAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp revoked_at = 8;
-   */
-  revokedAt?: Timestamp | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.AutonomyGrantRecord.
- * Use `create(AutonomyGrantRecordSchema)` to create a new message.
- */
-export declare const AutonomyGrantRecordSchema: GenMessage<AutonomyGrantRecord>;
-
-/**
- * @generated from message n0x.internal.v1.SyncAutonomyGrantRequest
- */
-export declare type SyncAutonomyGrantRequest = Message<"n0x.internal.v1.SyncAutonomyGrantRequest"> & {
-  /**
-   * @generated from field: n0x.internal.v1.AutonomyGrantRecord grant = 1;
-   */
-  grant?: AutonomyGrantRecord | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.SyncAutonomyGrantRequest.
- * Use `create(SyncAutonomyGrantRequestSchema)` to create a new message.
- */
-export declare const SyncAutonomyGrantRequestSchema: GenMessage<SyncAutonomyGrantRequest>;
-
-/**
- * @generated from message n0x.internal.v1.SyncAutonomyGrantResponse
- */
-export declare type SyncAutonomyGrantResponse = Message<"n0x.internal.v1.SyncAutonomyGrantResponse"> & {
-  /**
-   * @generated from field: n0x.internal.v1.AutonomyGrantRecord grant = 1;
-   */
-  grant?: AutonomyGrantRecord | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.SyncAutonomyGrantResponse.
- * Use `create(SyncAutonomyGrantResponseSchema)` to create a new message.
- */
-export declare const SyncAutonomyGrantResponseSchema: GenMessage<SyncAutonomyGrantResponse>;
-
-/**
- * @generated from message n0x.internal.v1.InitiativeConversationOutboxEntry
- */
-export declare type InitiativeConversationOutboxEntry = Message<"n0x.internal.v1.InitiativeConversationOutboxEntry"> & {
-  /**
-   * @generated from field: string outbox_id = 1;
-   */
-  outboxId: string;
-
-  /**
-   * @generated from field: uint64 sequence = 2;
-   */
-  sequence: bigint;
-
-  /**
-   * @generated from field: string account_id = 3;
-   */
-  accountId: string;
-
-  /**
-   * @generated from field: string tenant_id = 4;
-   */
-  tenantId: string;
-
-  /**
-   * @generated from field: string initiative_id = 5;
-   */
-  initiativeId: string;
-
-  /**
-   * @generated from field: string reserved_conversation_id = 6;
-   */
-  reservedConversationId: string;
-
-  /**
-   * @generated from field: n0x.internal.v1.InitiativeOutboxOperation operation = 7;
-   */
-  operation: InitiativeOutboxOperation;
-
-  /**
-   * @generated from field: n0x.assistant.v1.ConversationOrigin origin = 8;
-   */
-  origin?: ConversationOrigin | undefined;
-
-  /**
-   * @generated from field: string title = 9;
-   */
-  title: string;
-
-  /**
-   * @generated from field: string summary_text = 10;
-   */
-  summaryText: string;
-
-  /**
-   * @generated from field: repeated n0x.assistant.v1.CanvasArtifact evidence_artifacts = 11;
-   */
-  evidenceArtifacts: CanvasArtifact[];
-
-  /**
-   * @generated from field: repeated n0x.assistant.v1.ProposedChange proposed_changes = 12;
-   */
-  proposedChanges: ProposedChange[];
-
-  /**
-   * @generated from field: google.protobuf.Timestamp created_at = 13;
-   */
-  createdAt?: Timestamp | undefined;
-};
-
-/**
- * Describes the message n0x.internal.v1.InitiativeConversationOutboxEntry.
- * Use `create(InitiativeConversationOutboxEntrySchema)` to create a new message.
- */
-export declare const InitiativeConversationOutboxEntrySchema: GenMessage<InitiativeConversationOutboxEntry>;
-
-/**
- * @generated from message n0x.internal.v1.PullInitiativeConversationOutboxRequest
- */
-export declare type PullInitiativeConversationOutboxRequest = Message<"n0x.internal.v1.PullInitiativeConversationOutboxRequest"> & {
-  /**
-   * @generated from field: uint32 limit = 1;
-   */
-  limit: number;
-};
-
-/**
- * Describes the message n0x.internal.v1.PullInitiativeConversationOutboxRequest.
- * Use `create(PullInitiativeConversationOutboxRequestSchema)` to create a new message.
- */
-export declare const PullInitiativeConversationOutboxRequestSchema: GenMessage<PullInitiativeConversationOutboxRequest>;
-
-/**
- * @generated from message n0x.internal.v1.PullInitiativeConversationOutboxResponse
- */
-export declare type PullInitiativeConversationOutboxResponse = Message<"n0x.internal.v1.PullInitiativeConversationOutboxResponse"> & {
-  /**
-   * @generated from field: repeated n0x.internal.v1.InitiativeConversationOutboxEntry entries = 1;
-   */
-  entries: InitiativeConversationOutboxEntry[];
-};
-
-/**
- * Describes the message n0x.internal.v1.PullInitiativeConversationOutboxResponse.
- * Use `create(PullInitiativeConversationOutboxResponseSchema)` to create a new message.
- */
-export declare const PullInitiativeConversationOutboxResponseSchema: GenMessage<PullInitiativeConversationOutboxResponse>;
-
-/**
- * @generated from message n0x.internal.v1.AckInitiativeConversationOutboxRequest
- */
-export declare type AckInitiativeConversationOutboxRequest = Message<"n0x.internal.v1.AckInitiativeConversationOutboxRequest"> & {
-  /**
-   * @generated from field: string outbox_id = 1;
-   */
-  outboxId: string;
-
-  /**
-   * @generated from field: string account_id = 2;
-   */
-  accountId: string;
-
-  /**
-   * @generated from field: string tenant_id = 3;
-   */
-  tenantId: string;
-
-  /**
-   * @generated from field: string initiative_id = 4;
-   */
-  initiativeId: string;
-
-  /**
-   * @generated from field: string conversation_id = 5;
-   */
-  conversationId: string;
-
-  /**
-   * @generated from field: string error_code = 6;
-   */
-  errorCode: string;
-};
-
-/**
- * Describes the message n0x.internal.v1.AckInitiativeConversationOutboxRequest.
- * Use `create(AckInitiativeConversationOutboxRequestSchema)` to create a new message.
- */
-export declare const AckInitiativeConversationOutboxRequestSchema: GenMessage<AckInitiativeConversationOutboxRequest>;
-
-/**
- * @generated from message n0x.internal.v1.AckInitiativeConversationOutboxResponse
- */
-export declare type AckInitiativeConversationOutboxResponse = Message<"n0x.internal.v1.AckInitiativeConversationOutboxResponse"> & {
-  /**
-   * @generated from field: bool bound = 1;
-   */
-  bound: boolean;
-
-  /**
-   * @generated from field: string conversation_id = 2;
-   */
-  conversationId: string;
-};
-
-/**
- * Describes the message n0x.internal.v1.AckInitiativeConversationOutboxResponse.
- * Use `create(AckInitiativeConversationOutboxResponseSchema)` to create a new message.
- */
-export declare const AckInitiativeConversationOutboxResponseSchema: GenMessage<AckInitiativeConversationOutboxResponse>;
-
-/**
  * @generated from message n0x.internal.v1.CheckUserPermissionsRequest
  */
 export declare type CheckUserPermissionsRequest = Message<"n0x.internal.v1.CheckUserPermissionsRequest"> & {
@@ -1801,6 +1427,528 @@ export declare type CheckUserPermissionsResponse = Message<"n0x.internal.v1.Chec
 export declare const CheckUserPermissionsResponseSchema: GenMessage<CheckUserPermissionsResponse>;
 
 /**
+ * @generated from message n0x.internal.v1.ExecuteScopedReadRequest
+ */
+export declare type ExecuteScopedReadRequest = Message<"n0x.internal.v1.ExecuteScopedReadRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.internal.v1.EvaluationCallerKind caller_kind = 3;
+   */
+  callerKind: EvaluationCallerKind;
+
+  /**
+   * USER_CHAT: short-lived delegated read token; AGENT_WAKE: wakeup_token (n0xa_...).
+   *
+   * @generated from field: string caller_credential = 4;
+   */
+  callerCredential: string;
+
+  /**
+   * Full opcatalog method name; server strictly requires OPERATION_KIND_READ.
+   *
+   * @generated from field: string operation = 5;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: string request_json = 6;
+   */
+  requestJson: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.ExecuteScopedReadRequest.
+ * Use `create(ExecuteScopedReadRequestSchema)` to create a new message.
+ */
+export declare const ExecuteScopedReadRequestSchema: GenMessage<ExecuteScopedReadRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.ExecuteScopedReadResponse
+ */
+export declare type ExecuteScopedReadResponse = Message<"n0x.internal.v1.ExecuteScopedReadResponse"> & {
+  /**
+   * @generated from field: string response_json = 1;
+   */
+  responseJson: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.ExecuteScopedReadResponse.
+ * Use `create(ExecuteScopedReadResponseSchema)` to create a new message.
+ */
+export declare const ExecuteScopedReadResponseSchema: GenMessage<ExecuteScopedReadResponse>;
+
+/**
+ * Unified Sentinel Gate submission from interactive chat or proactive wake.
+ * Deliberately omits thread_id, turn_id, and untrusted narrative summary so
+ * shared receipts and proposals stay structurally leak-free (M3, M4).
+ *
+ * @generated from message n0x.internal.v1.EvaluateAndApplyRequest
+ */
+export declare type EvaluateAndApplyRequest = Message<"n0x.internal.v1.EvaluateAndApplyRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.common.v2.IdempotencyKey idempotency = 3;
+   */
+  idempotency?: IdempotencyKey | undefined;
+
+  /**
+   * @generated from field: n0x.internal.v1.EvaluationCallerKind caller_kind = 4;
+   */
+  callerKind: EvaluationCallerKind;
+
+  /**
+   * USER_CHAT: short-lived delegated read token; AGENT_WAKE: wakeup_token (n0xa_...).
+   *
+   * @generated from field: string caller_credential = 5;
+   */
+  callerCredential: string;
+
+  /**
+   * @generated from field: string action_profile_id = 6;
+   */
+  actionProfileId: string;
+
+  /**
+   * Required for USER_CHAT; opaque grant minted by browser via SetChatActionProfile (M3).
+   *
+   * @generated from field: string chat_grant_id = 7;
+   */
+  chatGrantId: string;
+
+  /**
+   * Required for AGENT_WAKE; empty for USER_CHAT.
+   *
+   * @generated from field: string directive_id = 8;
+   */
+  directiveId: string;
+
+  /**
+   * @generated from field: string wakeup_id = 9;
+   */
+  wakeupId: string;
+
+  /**
+   * @generated from field: uint64 lease_generation = 10;
+   */
+  leaseGeneration: bigint;
+
+  /**
+   * Opaque correlation handle for owner-side lookup via ResolveActionOrigin (M4).
+   *
+   * @generated from field: string opaque_action_id = 11;
+   */
+  opaqueActionId: string;
+
+  /**
+   * Optional; populated only when originating from a tenant SharedThread.
+   *
+   * @generated from field: string shared_thread_id = 12;
+   */
+  sharedThreadId: string;
+
+  /**
+   * Full opcatalog method name.
+   *
+   * @generated from field: string operation = 13;
+   */
+  operation: string;
+
+  /**
+   * Raw candidate ProtoJSON (re-parsed server-side with DiscardUnknown=false).
+   *
+   * @generated from field: string request_json = 14;
+   */
+  requestJson: string;
+
+  /**
+   * Optional explicit EXPECT_ALLOW / EXPECT_DENY intent; Sentinel always builds
+   * the authoritative simulation probe set server-side (M1).
+   *
+   * @generated from field: repeated n0x.policy.v1.SynthesisProbe explicit_intent = 15;
+   */
+  explicitIntent: SynthesisProbe[];
+};
+
+/**
+ * Describes the message n0x.internal.v1.EvaluateAndApplyRequest.
+ * Use `create(EvaluateAndApplyRequestSchema)` to create a new message.
+ */
+export declare const EvaluateAndApplyRequestSchema: GenMessage<EvaluateAndApplyRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.EvaluateAndApplyResponse
+ */
+export declare type EvaluateAndApplyResponse = Message<"n0x.internal.v1.EvaluateAndApplyResponse"> & {
+  /**
+   * @generated from field: n0x.internal.v1.EvaluateOutcome outcome = 1;
+   */
+  outcome: EvaluateOutcome;
+
+  /**
+   * @generated from field: n0x.agent.v1.FallbackReason fallback_reason = 2;
+   */
+  fallbackReason: FallbackReason;
+
+  /**
+   * @generated from field: n0x.agent.v1.SentinelDecision sentinel_decision = 3;
+   */
+  sentinelDecision?: SentinelDecision | undefined;
+
+  /**
+   * @generated from field: n0x.agent.v1.SimulationSummary simulation = 4;
+   */
+  simulation?: SimulationSummary | undefined;
+
+  /**
+   * @generated from field: n0x.agent.v1.ActionProposal proposal = 5;
+   */
+  proposal?: ActionProposal | undefined;
+
+  /**
+   * @generated from field: n0x.agent.v1.ExecutionReceipt receipt = 6;
+   */
+  receipt?: ExecutionReceipt | undefined;
+
+  /**
+   * @generated from field: n0x.agent.v1.RollbackToken rollback_token = 7;
+   */
+  rollbackToken?: RollbackToken | undefined;
+};
+
+/**
+ * Describes the message n0x.internal.v1.EvaluateAndApplyResponse.
+ * Use `create(EvaluateAndApplyResponseSchema)` to create a new message.
+ */
+export declare const EvaluateAndApplyResponseSchema: GenMessage<EvaluateAndApplyResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.ClaimAgentWakeupRequest
+ */
+export declare type ClaimAgentWakeupRequest = Message<"n0x.internal.v1.ClaimAgentWakeupRequest"> & {
+  /**
+   * @generated from field: string worker_id = 1;
+   */
+  workerId: string;
+
+  /**
+   * @generated from field: uint32 wait_seconds = 2;
+   */
+  waitSeconds: number;
+};
+
+/**
+ * Describes the message n0x.internal.v1.ClaimAgentWakeupRequest.
+ * Use `create(ClaimAgentWakeupRequestSchema)` to create a new message.
+ */
+export declare const ClaimAgentWakeupRequestSchema: GenMessage<ClaimAgentWakeupRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.ClaimAgentWakeupResponse
+ */
+export declare type ClaimAgentWakeupResponse = Message<"n0x.internal.v1.ClaimAgentWakeupResponse"> & {
+  /**
+   * Absent when no due wake-up is available.
+   *
+   * @generated from field: optional string wakeup_id = 1;
+   */
+  wakeupId?: string | undefined;
+
+  /**
+   * @generated from field: uint64 lease_generation = 2;
+   */
+  leaseGeneration: bigint;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp lease_expires_at = 3;
+   */
+  leaseExpiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string account_id = 4;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 5;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: n0x.agent.v1.Directive directive = 6;
+   */
+  directive?: Directive | undefined;
+
+  /**
+   * @generated from field: n0x.agent.v1.ActionProfile action_profile = 7;
+   */
+  actionProfile?: ActionProfile | undefined;
+
+  /**
+   * Strictly MEMORY_VISIBILITY_SHARED_TENANT entries; never personal memory.
+   *
+   * @generated from field: repeated n0x.agent.v1.MemoryEntry team_memory = 8;
+   */
+  teamMemory: MemoryEntry[];
+
+  /**
+   * @generated from field: n0x.agent.v1.TriggerKind trigger_kind = 9;
+   */
+  triggerKind: TriggerKind;
+
+  /**
+   * @generated from field: repeated string trigger_event_ids = 10;
+   */
+  triggerEventIds: string[];
+
+  /**
+   * Short-lived wake-bound read capability (n0xa_...); never log.
+   *
+   * @generated from field: optional string wakeup_token = 11;
+   */
+  wakeupToken?: string | undefined;
+
+  /**
+   * Short-lived signed inference assertion bound to /system/agent-worker + wake + model/budget.
+   *
+   * @generated from field: optional string inference_assertion_token = 12;
+   */
+  inferenceAssertionToken?: string | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp token_expires_at = 13;
+   */
+  tokenExpiresAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.internal.v1.ClaimAgentWakeupResponse.
+ * Use `create(ClaimAgentWakeupResponseSchema)` to create a new message.
+ */
+export declare const ClaimAgentWakeupResponseSchema: GenMessage<ClaimAgentWakeupResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.RenewAgentWakeupRequest
+ */
+export declare type RenewAgentWakeupRequest = Message<"n0x.internal.v1.RenewAgentWakeupRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string wakeup_id = 3;
+   */
+  wakeupId: string;
+
+  /**
+   * @generated from field: uint64 lease_generation = 4;
+   */
+  leaseGeneration: bigint;
+};
+
+/**
+ * Describes the message n0x.internal.v1.RenewAgentWakeupRequest.
+ * Use `create(RenewAgentWakeupRequestSchema)` to create a new message.
+ */
+export declare const RenewAgentWakeupRequestSchema: GenMessage<RenewAgentWakeupRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.RenewAgentWakeupResponse
+ */
+export declare type RenewAgentWakeupResponse = Message<"n0x.internal.v1.RenewAgentWakeupResponse"> & {
+  /**
+   * @generated from field: google.protobuf.Timestamp lease_expires_at = 1;
+   */
+  leaseExpiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: bool cancel_requested = 2;
+   */
+  cancelRequested: boolean;
+
+  /**
+   * @generated from field: string cancel_reason = 3;
+   */
+  cancelReason: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.RenewAgentWakeupResponse.
+ * Use `create(RenewAgentWakeupResponseSchema)` to create a new message.
+ */
+export declare const RenewAgentWakeupResponseSchema: GenMessage<RenewAgentWakeupResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.CompleteAgentWakeupRequest
+ */
+export declare type CompleteAgentWakeupRequest = Message<"n0x.internal.v1.CompleteAgentWakeupRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string wakeup_id = 3;
+   */
+  wakeupId: string;
+
+  /**
+   * @generated from field: uint64 lease_generation = 4;
+   */
+  leaseGeneration: bigint;
+
+  /**
+   * @generated from field: string wakeup_token = 5;
+   */
+  wakeupToken: string;
+
+  /**
+   * @generated from field: n0x.agent.v1.ActivityEntry activity = 6;
+   */
+  activity?: ActivityEntry | undefined;
+
+  /**
+   * Optional new shared team memory entries (must be MEMORY_VISIBILITY_SHARED_TENANT).
+   *
+   * @generated from field: repeated n0x.agent.v1.MemoryEntry learned_team_memory = 7;
+   */
+  learnedTeamMemory: MemoryEntry[];
+
+  /**
+   * @generated from field: string shared_thread_id = 8;
+   */
+  sharedThreadId: string;
+
+  /**
+   * @generated from field: n0x.agent.v1.SharedThreadKind shared_thread_kind = 9;
+   */
+  sharedThreadKind: SharedThreadKind;
+
+  /**
+   * @generated from field: string shared_thread_title = 10;
+   */
+  sharedThreadTitle: string;
+
+  /**
+   * @generated from field: n0x.agent.v1.Message shared_thread_message = 11;
+   */
+  sharedThreadMessage?: Message$1 | undefined;
+
+  /**
+   * @generated from field: string advance_cursor = 12;
+   */
+  advanceCursor: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.CompleteAgentWakeupRequest.
+ * Use `create(CompleteAgentWakeupRequestSchema)` to create a new message.
+ */
+export declare const CompleteAgentWakeupRequestSchema: GenMessage<CompleteAgentWakeupRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.CompleteAgentWakeupResponse
+ */
+export declare type CompleteAgentWakeupResponse = Message<"n0x.internal.v1.CompleteAgentWakeupResponse"> & {
+  /**
+   * @generated from field: string activity_id = 1;
+   */
+  activityId: string;
+
+  /**
+   * @generated from field: string shared_thread_id = 2;
+   */
+  sharedThreadId: string;
+};
+
+/**
+ * Describes the message n0x.internal.v1.CompleteAgentWakeupResponse.
+ * Use `create(CompleteAgentWakeupResponseSchema)` to create a new message.
+ */
+export declare const CompleteAgentWakeupResponseSchema: GenMessage<CompleteAgentWakeupResponse>;
+
+/**
+ * @generated from message n0x.internal.v1.PublishHeartbeatRequest
+ */
+export declare type PublishHeartbeatRequest = Message<"n0x.internal.v1.PublishHeartbeatRequest"> & {
+  /**
+   * @generated from field: string worker_id = 1;
+   */
+  workerId: string;
+
+  /**
+   * @generated from field: string build_version = 2;
+   */
+  buildVersion: string;
+
+  /**
+   * @generated from field: uint32 in_flight_count = 3;
+   */
+  inFlightCount: number;
+
+  /**
+   * @generated from field: uint32 concurrency = 4;
+   */
+  concurrency: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp observed_at = 5;
+   */
+  observedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.internal.v1.PublishHeartbeatRequest.
+ * Use `create(PublishHeartbeatRequestSchema)` to create a new message.
+ */
+export declare const PublishHeartbeatRequestSchema: GenMessage<PublishHeartbeatRequest>;
+
+/**
+ * @generated from message n0x.internal.v1.PublishHeartbeatResponse
+ */
+export declare type PublishHeartbeatResponse = Message<"n0x.internal.v1.PublishHeartbeatResponse"> & {
+  /**
+   * @generated from field: google.protobuf.Timestamp next_heartbeat_before = 1;
+   */
+  nextHeartbeatBefore?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message n0x.internal.v1.PublishHeartbeatResponse.
+ * Use `create(PublishHeartbeatResponseSchema)` to create a new message.
+ */
+export declare const PublishHeartbeatResponseSchema: GenMessage<PublishHeartbeatResponse>;
+
+/**
  * Selecciona la prueba persistida que el emisor debe verificar por si mismo.
  *
  * @generated from enum n0x.internal.v1.ServiceAccountBootstrapSource
@@ -1828,29 +1976,69 @@ export enum ServiceAccountBootstrapSource {
 export declare const ServiceAccountBootstrapSourceSchema: GenEnum<ServiceAccountBootstrapSource>;
 
 /**
- * @generated from enum n0x.internal.v1.InitiativeOutboxOperation
+ * @generated from enum n0x.internal.v1.EvaluationCallerKind
  */
-export enum InitiativeOutboxOperation {
+export enum EvaluationCallerKind {
   /**
-   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_UNSPECIFIED = 0;
+   * @generated from enum value: EVALUATION_CALLER_KIND_UNSPECIFIED = 0;
    */
   UNSPECIFIED = 0,
 
   /**
-   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_SEED = 1;
+   * Interactive chat turn from global-manager (/system/manager); carries delegated token.
+   *
+   * @generated from enum value: EVALUATION_CALLER_KIND_USER_CHAT = 1;
    */
-  SEED = 1,
+  USER_CHAT = 1,
 
   /**
-   * @generated from enum value: INITIATIVE_OUTBOX_OPERATION_APPEND = 2;
+   * Proactive wake from global-manager --role=agent-worker (/system/agent-worker); carries wakeup_token.
+   *
+   * @generated from enum value: EVALUATION_CALLER_KIND_AGENT_WAKE = 2;
    */
-  APPEND = 2,
+  AGENT_WAKE = 2,
 }
 
 /**
- * Describes the enum n0x.internal.v1.InitiativeOutboxOperation.
+ * Describes the enum n0x.internal.v1.EvaluationCallerKind.
  */
-export declare const InitiativeOutboxOperationSchema: GenEnum<InitiativeOutboxOperation>;
+export declare const EvaluationCallerKindSchema: GenEnum<EvaluationCallerKind>;
+
+/**
+ * @generated from enum n0x.internal.v1.EvaluateOutcome
+ */
+export enum EvaluateOutcome {
+  /**
+   * @generated from enum value: EVALUATE_OUTCOME_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Auto-applied under ACTION_MODE_AUTO_SAFE; receipt + rollback_token populated.
+   *
+   * @generated from enum value: EVALUATE_OUTCOME_APPLIED = 1;
+   */
+  APPLIED = 1,
+
+  /**
+   * Deterministically downgraded to Inbox ActionProposal (status=PENDING).
+   *
+   * @generated from enum value: EVALUATE_OUTCOME_FALLBACK_STAGED_INBOX = 2;
+   */
+  FALLBACK_STAGED_INBOX = 2,
+
+  /**
+   * Refused outright without staging a proposal.
+   *
+   * @generated from enum value: EVALUATE_OUTCOME_DENIED = 3;
+   */
+  DENIED = 3,
+}
+
+/**
+ * Describes the enum n0x.internal.v1.EvaluateOutcome.
+ */
+export declare const EvaluateOutcomeSchema: GenEnum<EvaluateOutcome>;
 
 /**
  * @generated from service n0x.internal.v1.AuthorityService
@@ -1903,30 +2091,6 @@ export declare const AuthorityService: GenService<{
     methodKind: "unary";
     input: typeof UpdateCommercialRequestSchema;
     output: typeof UpdateCommercialResponseSchema;
-  },
-  /**
-   * @generated from rpc n0x.internal.v1.AuthorityService.SyncAutonomyGrant
-   */
-  syncAutonomyGrant: {
-    methodKind: "unary";
-    input: typeof SyncAutonomyGrantRequestSchema;
-    output: typeof SyncAutonomyGrantResponseSchema;
-  },
-  /**
-   * @generated from rpc n0x.internal.v1.AuthorityService.PullInitiativeConversationOutbox
-   */
-  pullInitiativeConversationOutbox: {
-    methodKind: "unary";
-    input: typeof PullInitiativeConversationOutboxRequestSchema;
-    output: typeof PullInitiativeConversationOutboxResponseSchema;
-  },
-  /**
-   * @generated from rpc n0x.internal.v1.AuthorityService.AckInitiativeConversationOutbox
-   */
-  ackInitiativeConversationOutbox: {
-    methodKind: "unary";
-    input: typeof AckInitiativeConversationOutboxRequestSchema;
-    output: typeof AckInitiativeConversationOutboxResponseSchema;
   },
   /**
    * @generated from rpc n0x.internal.v1.AuthorityService.CheckUserPermissions
@@ -2048,33 +2212,62 @@ export declare const ProvisionService: GenService<{
 }>;
 
 /**
- * Endpoint privado de resources, solo para el peer mTLS /system/assignments.
- * El runtime descubre trabajo y recibe credenciales cortas sin acceder a Mongo.
+ * Private mTLS bridge hosted on control-resources with strict per-method SPIFFE
+ * peer allowlisting (M5):
+ * - ExecuteScopedRead, EvaluateAndApply: /system/manager and /system/agent-worker
+ * - ClaimAgentWakeup, RenewAgentWakeup, CompleteAgentWakeup, PublishHeartbeat:
+ *   /system/agent-worker ONLY.
  *
- * @generated from service n0x.internal.v1.AssignmentsRuntimeService
- * @deprecated
+ * @generated from service n0x.internal.v1.AgentBridgeService
  */
-export declare const AssignmentsRuntimeService: GenService<{
+export declare const AgentBridgeService: GenService<{
   /**
-   * Una respuesta vacia significa que no hay trabajo pendiente.
-   *
-   * @generated from rpc n0x.internal.v1.AssignmentsRuntimeService.ClaimAssignmentRun
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.ExecuteScopedRead
    */
-  claimAssignmentRun: {
+  executeScopedRead: {
     methodKind: "unary";
-    input: typeof ClaimAssignmentRunRequestSchema;
-    output: typeof ClaimAssignmentRunResponseSchema;
+    input: typeof ExecuteScopedReadRequestSchema;
+    output: typeof ExecuteScopedReadResponseSchema;
   },
   /**
-   * Exige el peer mTLS /system/assignments y el Bearer vigente de la ejecucion
-   * reclamada mediante ClaimAssignmentRun. Extiende la validez del token y el lease.
-   *
-   * @generated from rpc n0x.internal.v1.AssignmentsRuntimeService.RenewAssignmentInstanceToken
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.EvaluateAndApply
    */
-  renewAssignmentInstanceToken: {
+  evaluateAndApply: {
     methodKind: "unary";
-    input: typeof RenewAssignmentInstanceTokenRequestSchema;
-    output: typeof RenewAssignmentInstanceTokenResponseSchema;
+    input: typeof EvaluateAndApplyRequestSchema;
+    output: typeof EvaluateAndApplyResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.ClaimAgentWakeup
+   */
+  claimAgentWakeup: {
+    methodKind: "unary";
+    input: typeof ClaimAgentWakeupRequestSchema;
+    output: typeof ClaimAgentWakeupResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.RenewAgentWakeup
+   */
+  renewAgentWakeup: {
+    methodKind: "unary";
+    input: typeof RenewAgentWakeupRequestSchema;
+    output: typeof RenewAgentWakeupResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.CompleteAgentWakeup
+   */
+  completeAgentWakeup: {
+    methodKind: "unary";
+    input: typeof CompleteAgentWakeupRequestSchema;
+    output: typeof CompleteAgentWakeupResponseSchema;
+  },
+  /**
+   * @generated from rpc n0x.internal.v1.AgentBridgeService.PublishHeartbeat
+   */
+  publishHeartbeat: {
+    methodKind: "unary";
+    input: typeof PublishHeartbeatRequestSchema;
+    output: typeof PublishHeartbeatResponseSchema;
   },
 }>;
 
