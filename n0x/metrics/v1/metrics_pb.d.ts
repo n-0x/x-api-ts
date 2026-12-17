@@ -828,13 +828,19 @@ export enum Range {
 export declare const RangeSchema: GenEnum<Range>;
 
 /**
- * Sujetos: node_id y tenant aceptan NODE_*, FLOWS_* y CONNECT_LATENCY_*
- * (incluidos FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_* y
- * NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combina por bucket los nodos activos
- * del tenant. workload_id acepta WORKLOAD_* y tambien FLOWS_ALLOWED,
- * FLOWS_DENIED, FLOWS_DENY_RATE y CONNECT_LATENCY_*, con el mismo significado
- * pero medidos en el nodo de la carga sobre su puerto. Otra combinacion
- * devuelve InvalidArgument.
+ * Subjects: node_id and tenant accept NODE_*, FLOWS_*, and CONNECT_LATENCY_*
+ * (including FLOWS_TCP_*, FLOWS_UDP_*, FLOWS_ICMP_*, and
+ * NODE_N2X_{TCP,UDP,ICMP}_BYTES); tenant combines active tenant nodes per bucket.
+ * workload_id accepts WORKLOAD_* plus FLOWS_ALLOWED, FLOWS_DENIED, FLOWS_DENY_RATE,
+ * and CONNECT_LATENCY_* measured on the workload node/port. Other pairs return
+ * InvalidArgument.
+ *
+ * Semantics:
+ * - Gauge metrics report bucket-averaged or point-in-time percentages, ratios,
+ *   load averages, or latency percentiles (averaged across buckets, never summed).
+ * - Counter-delta metrics report per-bucket increments (bytes or event counts);
+ *   sum buckets for period totals, or divide UNIT_BYTES bucket values by
+ *   GetSeriesResponse.bucket_seconds for bytes/second throughput.
  *
  * @generated from enum n0x.metrics.v1.Metric
  */
@@ -845,7 +851,7 @@ export enum Metric {
   METRIC_UNSPECIFIED = 0,
 
   /**
-   * Unidad: UNIT_PERCENT.
+   * Gauge | Unit: UNIT_PERCENT (0-100 average host CPU utilization over bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_CPU_PERCENT = 1;
@@ -853,7 +859,7 @@ export enum Metric {
   NODE_CPU_PERCENT = 1,
 
   /**
-   * Unidad: UNIT_PERCENT.
+   * Gauge | Unit: UNIT_PERCENT (0-100 average host memory utilization over bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_MEMORY_PERCENT = 2;
@@ -861,7 +867,7 @@ export enum Metric {
   NODE_MEMORY_PERCENT = 2,
 
   /**
-   * Unidad: UNIT_PERCENT.
+   * Gauge | Unit: UNIT_PERCENT (0-100 host disk utilization over bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_DISK_PERCENT = 3;
@@ -869,7 +875,7 @@ export enum Metric {
   NODE_DISK_PERCENT = 3,
 
   /**
-   * Unidad: UNIT_BYTES.
+   * Counter delta per bucket | Unit: UNIT_BYTES (overlay n2x RX bytes; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_N2X_RX_BYTES = 4;
@@ -877,7 +883,7 @@ export enum Metric {
   NODE_N2X_RX_BYTES = 4,
 
   /**
-   * Unidad: UNIT_BYTES.
+   * Counter delta per bucket | Unit: UNIT_BYTES (overlay n2x TX bytes; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_N2X_TX_BYTES = 5;
@@ -885,7 +891,7 @@ export enum Metric {
   NODE_N2X_TX_BYTES = 5,
 
   /**
-   * Unidad: UNIT_LOAD.
+   * Gauge | Unit: UNIT_LOAD (1-minute host load average).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_LOAD_1 = 6;
@@ -893,7 +899,7 @@ export enum Metric {
   NODE_LOAD_1 = 6,
 
   /**
-   * Unidad: UNIT_COUNT.
+   * Counter delta per bucket | Unit: UNIT_COUNT (allowed flows observed in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_ALLOWED = 7;
@@ -901,7 +907,7 @@ export enum Metric {
   FLOWS_ALLOWED = 7,
 
   /**
-   * Unidad: UNIT_COUNT.
+   * Counter delta per bucket | Unit: UNIT_COUNT (denied flows observed in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_DENIED = 8;
@@ -909,7 +915,7 @@ export enum Metric {
   FLOWS_DENIED = 8,
 
   /**
-   * Unidad: UNIT_RATIO.
+   * Gauge (ratio) | Unit: UNIT_RATIO (0.0-1.0 fraction of denied flows in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_DENY_RATE = 9;
@@ -917,7 +923,7 @@ export enum Metric {
   FLOWS_DENY_RATE = 9,
 
   /**
-   * Unidad: UNIT_MILLISECONDS.
+   * Gauge (percentile) | Unit: UNIT_MILLISECONDS (p50 connect latency in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: CONNECT_LATENCY_P50_MS = 10;
@@ -925,7 +931,7 @@ export enum Metric {
   CONNECT_LATENCY_P50_MS = 10,
 
   /**
-   * Unidad: UNIT_MILLISECONDS.
+   * Gauge (percentile) | Unit: UNIT_MILLISECONDS (p95 connect latency in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: CONNECT_LATENCY_P95_MS = 11;
@@ -933,7 +939,7 @@ export enum Metric {
   CONNECT_LATENCY_P95_MS = 11,
 
   /**
-   * Unidad: UNIT_COUNT.
+   * Counter delta per bucket | Unit: UNIT_COUNT (accepted workload connections in bucket).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: WORKLOAD_CONNECTIONS = 12;
@@ -941,7 +947,7 @@ export enum Metric {
   WORKLOAD_CONNECTIONS = 12,
 
   /**
-   * Unidad: UNIT_COUNT. Sin fuente desde v0.8.0: devuelve buckets sin value.
+   * Counter delta per bucket | Unit: UNIT_COUNT (unpopulated since v0.8.0; returns empty buckets without value).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: WORKLOAD_REQUESTS = 13;
@@ -949,7 +955,7 @@ export enum Metric {
   WORKLOAD_REQUESTS = 13,
 
   /**
-   * Unidad: UNIT_BYTES. Interfaces del host salvo lo y la interfaz n2x.
+   * Counter delta per bucket | Unit: UNIT_BYTES (host NIC RX bytes excluding lo and n2x; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_NET_RX_BYTES = 14;
@@ -957,7 +963,7 @@ export enum Metric {
   NODE_NET_RX_BYTES = 14,
 
   /**
-   * Unidad: UNIT_BYTES. Interfaces del host salvo lo y la interfaz n2x.
+   * Counter delta per bucket | Unit: UNIT_BYTES (host NIC TX bytes excluding lo and n2x; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_NET_TX_BYTES = 15;
@@ -965,7 +971,7 @@ export enum Metric {
   NODE_NET_TX_BYTES = 15,
 
   /**
-   * Unidad: UNIT_BYTES. Bytes hacia la carga por el tunel de su nodo.
+   * Counter delta per bucket | Unit: UNIT_BYTES (tunnel bytes toward workload; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: WORKLOAD_BYTES_IN = 16;
@@ -973,7 +979,7 @@ export enum Metric {
   WORKLOAD_BYTES_IN = 16,
 
   /**
-   * Unidad: UNIT_BYTES. Bytes desde la carga por el tunel de su nodo.
+   * Counter delta per bucket | Unit: UNIT_BYTES (tunnel bytes from workload; divide by bucket_seconds for bytes/s throughput).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: WORKLOAD_BYTES_OUT = 17;
@@ -981,7 +987,7 @@ export enum Metric {
   WORKLOAD_BYTES_OUT = 17,
 
   /**
-   * Unidad: UNIT_COUNT. Dials fallidos del tunel al backend local.
+   * Counter delta per bucket | Unit: UNIT_COUNT (failed tunnel dials to local workload backend).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: WORKLOAD_DIAL_ERRORS = 18;
@@ -989,7 +995,7 @@ export enum Metric {
   WORKLOAD_DIAL_ERRORS = 18,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (allowed TCP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_TCP_ALLOWED = 19;
@@ -997,7 +1003,7 @@ export enum Metric {
   FLOWS_TCP_ALLOWED = 19,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (denied TCP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_TCP_DENIED = 20;
@@ -1005,7 +1011,7 @@ export enum Metric {
   FLOWS_TCP_DENIED = 20,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (allowed UDP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_UDP_ALLOWED = 21;
@@ -1013,7 +1019,7 @@ export enum Metric {
   FLOWS_UDP_ALLOWED = 21,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (denied UDP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_UDP_DENIED = 22;
@@ -1021,7 +1027,7 @@ export enum Metric {
   FLOWS_UDP_DENIED = 22,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (allowed ICMP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_ICMP_ALLOWED = 23;
@@ -1029,7 +1035,7 @@ export enum Metric {
   FLOWS_ICMP_ALLOWED = 23,
 
   /**
-   * Unidad: UNIT_COUNT. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_COUNT (denied ICMP flows; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: FLOWS_ICMP_DENIED = 24;
@@ -1037,7 +1043,7 @@ export enum Metric {
   FLOWS_ICMP_DENIED = 24,
 
   /**
-   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_BYTES (overlay TCP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_N2X_TCP_BYTES = 25;
@@ -1045,7 +1051,7 @@ export enum Metric {
   NODE_N2X_TCP_BYTES = 25,
 
   /**
-   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_BYTES (overlay UDP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_N2X_UDP_BYTES = 26;
@@ -1053,7 +1059,7 @@ export enum Metric {
   NODE_N2X_UDP_BYTES = 26,
 
   /**
-   * Unidad: UNIT_BYTES. Sujetos: node_id y tenant.
+   * Counter delta per bucket | Unit: UNIT_BYTES (overlay ICMP bytes; divide by bucket_seconds for bytes/s throughput; subjects: node_id, tenant).
    * buf:lint:ignore ENUM_VALUE_PREFIX
    *
    * @generated from enum value: NODE_N2X_ICMP_BYTES = 27;
@@ -1146,31 +1152,43 @@ export enum Unit {
   UNSPECIFIED = 0,
 
   /**
+   * Percentage in [0, 100] (gauge).
+   *
    * @generated from enum value: UNIT_PERCENT = 1;
    */
   PERCENT = 1,
 
   /**
+   * Byte count per bucket (counter delta).
+   *
    * @generated from enum value: UNIT_BYTES = 2;
    */
   BYTES = 2,
 
   /**
+   * Discrete event or flow count per bucket (counter delta).
+   *
    * @generated from enum value: UNIT_COUNT = 3;
    */
   COUNT = 3,
 
   /**
+   * Unitless ratio in [0.0, 1.0] (gauge).
+   *
    * @generated from enum value: UNIT_RATIO = 4;
    */
   RATIO = 4,
 
   /**
+   * Latency or duration in milliseconds (gauge/percentile).
+   *
    * @generated from enum value: UNIT_MILLISECONDS = 5;
    */
   MILLISECONDS = 5,
 
   /**
+   * Host load average (gauge).
+   *
    * @generated from enum value: UNIT_LOAD = 6;
    */
   LOAD = 6,
@@ -1285,9 +1303,11 @@ export declare const ExportStatusSchema: GenEnum<ExportStatus>;
  */
 export declare const MetricsService: GenService<{
   /**
-   * Requiere el permiso de lectura del tenant, el mismo que GetState de nodos
-   * y cargas. Una metrica no soportada por el sujeto devuelve InvalidArgument.
-   * Sin datos se devuelve Series con buckets sin value; nunca se inventa cero.
+   * Requires tenant nodes.read permission (same as GetState for nodes and workloads).
+   * Queries time series buckets on demand (1h to 30d) for CPU, memory, disk,
+   * bandwidth, throughput, traffic bytes, flows, and connect latency.
+   * Unsupported (subject, metric) pairs return InvalidArgument. Missing data returns
+   * buckets with absent value; servers never fabricate zeros.
    *
    * @generated from rpc n0x.metrics.v1.MetricsService.GetSeries
    */

@@ -552,6 +552,24 @@ export declare type DataQuery = Message<"n0x.observability.v1.DataQuery"> & {
    * @generated from field: string sort_dir = 13;
    */
   sortDir: string;
+
+  /**
+   * Optional workload IDs restricting metrics or flow queries to specific workloads.
+   * Every workload ID MUST belong to the request account_id/tenant_id.
+   *
+   * @generated from field: repeated string workload_ids = 14;
+   */
+  workloadIds: string[];
+
+  /**
+   * Explicitly requests tenant-wide aggregation. Validation rules:
+   * - tenant_wide = true with non-empty node_ids or workload_ids -> InvalidArgument.
+   * - When node_ids, workload_ids, and tenant_wide are all empty/false, preserves
+   *   v1.0.1 semantics (returns all nodes the caller is authorized for in the tenant).
+   *
+   * @generated from field: bool tenant_wide = 15;
+   */
+  tenantWide: boolean;
 };
 
 /**
@@ -1153,6 +1171,8 @@ export declare const DeleteDashboardResponseSchema: GenMessage<DeleteDashboardRe
  */
 export declare const ObservabilityService: GenService<{
   /**
+   * Returns live host and overlay diagnostics, processes, sockets, mounts, topology peers, and top ports for one node.
+   *
    * @generated from rpc n0x.observability.v1.ObservabilityService.GetNodeDiagnostics
    */
   getNodeDiagnostics: {
@@ -1161,6 +1181,8 @@ export declare const ObservabilityService: GenService<{
     output: typeof GetNodeDiagnosticsResponseSchema;
   },
   /**
+   * Returns bounded recent log and event log entries from a node.
+   *
    * @generated from rpc n0x.observability.v1.ObservabilityService.QueryNodeLogs
    */
   queryNodeLogs: {
@@ -1177,6 +1199,8 @@ export declare const ObservabilityService: GenService<{
     output: typeof GetRetentionPolicyResponseSchema;
   },
   /**
+   * Queries L2-L7 traffic flows, bandwidth, throughput, and top talkers across overlay and host interfaces.
+   *
    * @generated from rpc n0x.observability.v1.ObservabilityService.QueryFlows
    */
   queryFlows: {
@@ -1185,6 +1209,8 @@ export declare const ObservabilityService: GenService<{
     output: typeof QueryFlowsResponseSchema;
   },
   /**
+   * Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
+   *
    * @generated from rpc n0x.observability.v1.ObservabilityService.ExecuteDataQuery
    */
   executeDataQuery: {

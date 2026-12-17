@@ -527,40 +527,101 @@ export declare type MemoryEntry = Message$1<"n0x.agent.v1.MemoryEntry"> & {
 export declare const MemoryEntrySchema: GenMessage<MemoryEntry>;
 
 /**
- * @generated from message n0x.agent.v1.TurnMetrics
+ * Internal-only model, routing, and token diagnostics omitted from default public
+ * wire responses and populated only when a caller authorized with agent.manage
+ * sets include_diagnostics = true. Responses on RPCs without include_diagnostics
+ * (WatchAgentActivity, GetSharedThread, ListThreads, SendMessage, CancelTurn)
+ * ALWAYS redact TurnMetrics internal model/tier/router/token fields and omit diagnostics.
+ *
+ * @generated from message n0x.agent.v1.TurnDiagnostics
  */
-export declare type TurnMetrics = Message$1<"n0x.agent.v1.TurnMetrics"> & {
+export declare type TurnDiagnostics = Message$1<"n0x.agent.v1.TurnDiagnostics"> & {
   /**
    * @generated from field: string effective_model = 1;
    */
   effectiveModel: string;
 
   /**
+   * @generated from field: int64 router_ms = 2;
+   */
+  routerMs: bigint;
+
+  /**
+   * @generated from field: int64 prompt_tokens = 3;
+   */
+  promptTokens: bigint;
+
+  /**
+   * @generated from field: int64 cached_tokens = 4;
+   */
+  cachedTokens: bigint;
+
+  /**
+   * @generated from field: int64 completion_tokens = 5;
+   */
+  completionTokens: bigint;
+
+  /**
+   * @generated from field: int64 reasoning_tokens = 6;
+   */
+  reasoningTokens: bigint;
+};
+
+/**
+ * Describes the message n0x.agent.v1.TurnDiagnostics.
+ * Use `create(TurnDiagnosticsSchema)` to create a new message.
+ */
+export declare const TurnDiagnosticsSchema: GenMessage<TurnDiagnostics>;
+
+/**
+ * @generated from message n0x.agent.v1.TurnMetrics
+ */
+export declare type TurnMetrics = Message$1<"n0x.agent.v1.TurnMetrics"> & {
+  /**
+   * Redacted in default public wire responses; prefer diagnostics.effective_model when opted in.
+   *
+   * @generated from field: string effective_model = 1;
+   */
+  effectiveModel: string;
+
+  /**
+   * Unused / internal-only; redacted in default public wire responses.
+   *
    * @generated from field: string effective_tier = 2;
    */
   effectiveTier: string;
 
   /**
+   * Unused / internal-only; redacted in default public wire responses. Prefer diagnostics.router_ms.
+   *
    * @generated from field: int64 router_ms = 3;
    */
   routerMs: bigint;
 
   /**
+   * Redacted in default public wire responses; prefer diagnostics.prompt_tokens when opted in.
+   *
    * @generated from field: int64 prompt_tokens = 4;
    */
   promptTokens: bigint;
 
   /**
+   * Redacted in default public wire responses; prefer diagnostics.cached_tokens when opted in.
+   *
    * @generated from field: int64 cached_tokens = 5;
    */
   cachedTokens: bigint;
 
   /**
+   * Redacted in default public wire responses; prefer diagnostics.completion_tokens when opted in.
+   *
    * @generated from field: int64 completion_tokens = 6;
    */
   completionTokens: bigint;
 
   /**
+   * Redacted in default public wire responses; prefer diagnostics.reasoning_tokens when opted in.
+   *
    * @generated from field: int64 reasoning_tokens = 7;
    */
   reasoningTokens: bigint;
@@ -574,6 +635,13 @@ export declare type TurnMetrics = Message$1<"n0x.agent.v1.TurnMetrics"> & {
    * @generated from field: int64 duration_ms = 9;
    */
   durationMs: bigint;
+
+  /**
+   * Populated only when caller holds agent.manage and sets include_diagnostics = true.
+   *
+   * @generated from field: n0x.agent.v1.TurnDiagnostics diagnostics = 10;
+   */
+  diagnostics?: TurnDiagnostics | undefined;
 };
 
 /**
@@ -592,6 +660,8 @@ export declare type ToolActivity = Message$1<"n0x.agent.v1.ToolActivity"> & {
   tool: AgentTool;
 
   /**
+   * Human-readable server-authored step summary (never raw RPC method names).
+   *
    * @generated from field: string summary = 2;
    */
   summary: string;
@@ -634,8 +704,12 @@ export declare type ToolActivity = Message$1<"n0x.agent.v1.ToolActivity"> & {
 export declare const ToolActivitySchema: GenMessage<ToolActivity>;
 
 /**
- * Structured evidence card rendered by the console by fetching authoritative x-api
- * data itself; never carries raw unverified model values or private turn_id.
+ * Structured evidence card strictly server-constructed and rendered by the console
+ * by fetching authoritative x-api data itself; never carries raw unverified model
+ * values, private turn_id, or secrets (including inside NOTE.text or embedded
+ * probe/simulation results). spec_json MUST conform to the per-kind schema
+ * documented on EvidenceArtifactKind (<= 8192 UTF-8 bytes, strict JSON with zero
+ * unknown keys, zero null, zero empty strings except where explicitly noted).
  *
  * @generated from message n0x.agent.v1.EvidenceArtifact
  */
@@ -666,6 +740,8 @@ export declare type EvidenceArtifact = Message$1<"n0x.agent.v1.EvidenceArtifact"
   rationale: string;
 
   /**
+   * Server-constructed strict JSON matching EvidenceArtifactKind schema (<= 8192 UTF-8 bytes, zero secrets).
+   *
    * @generated from field: string spec_json = 6;
    */
   specJson: string;
@@ -2156,6 +2232,13 @@ export declare type Thread = Message$1<"n0x.agent.v1.Thread"> & {
    * @generated from field: google.protobuf.Timestamp updated_at = 15;
    */
   updatedAt?: Timestamp | undefined;
+
+  /**
+   * Monotonic per-thread sequence counter incremented on every thread or active-turn mutation.
+   *
+   * @generated from field: uint64 sequence = 16;
+   */
+  sequence: bigint;
 };
 
 /**
@@ -2288,6 +2371,13 @@ export declare type GetThreadRequest = Message$1<"n0x.agent.v1.GetThreadRequest"
    * @generated from field: string thread_id = 1;
    */
   threadId: string;
+
+  /**
+   * When true and caller holds agent.manage, populates TurnMetrics.diagnostics.
+   *
+   * @generated from field: bool include_diagnostics = 2;
+   */
+  includeDiagnostics: boolean;
 };
 
 /**
@@ -2374,6 +2464,53 @@ export declare type SendMessageResponse = Message$1<"n0x.agent.v1.SendMessageRes
 export declare const SendMessageResponseSchema: GenMessage<SendMessageResponse>;
 
 /**
+ * @generated from message n0x.agent.v1.CancelTurnRequest
+ */
+export declare type CancelTurnRequest = Message$1<"n0x.agent.v1.CancelTurnRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * @generated from field: string thread_id = 3;
+   */
+  threadId: string;
+
+  /**
+   * @generated from field: string turn_id = 4;
+   */
+  turnId: string;
+};
+
+/**
+ * Describes the message n0x.agent.v1.CancelTurnRequest.
+ * Use `create(CancelTurnRequestSchema)` to create a new message.
+ */
+export declare const CancelTurnRequestSchema: GenMessage<CancelTurnRequest>;
+
+/**
+ * @generated from message n0x.agent.v1.CancelTurnResponse
+ */
+export declare type CancelTurnResponse = Message$1<"n0x.agent.v1.CancelTurnResponse"> & {
+  /**
+   * @generated from field: n0x.agent.v1.Thread thread = 1;
+   */
+  thread?: Thread | undefined;
+};
+
+/**
+ * Describes the message n0x.agent.v1.CancelTurnResponse.
+ * Use `create(CancelTurnResponseSchema)` to create a new message.
+ */
+export declare const CancelTurnResponseSchema: GenMessage<CancelTurnResponse>;
+
+/**
  * @generated from message n0x.agent.v1.WatchThreadRequest
  */
 export declare type WatchThreadRequest = Message$1<"n0x.agent.v1.WatchThreadRequest"> & {
@@ -2391,6 +2528,13 @@ export declare type WatchThreadRequest = Message$1<"n0x.agent.v1.WatchThreadRequ
    * @generated from field: string from_version = 3;
    */
   fromVersion: string;
+
+  /**
+   * When true and caller holds agent.manage, populates TurnMetrics.diagnostics.
+   *
+   * @generated from field: bool include_diagnostics = 4;
+   */
+  includeDiagnostics: boolean;
 };
 
 /**
@@ -4828,6 +4972,13 @@ export declare type ListActivityRequest = Message$1<"n0x.agent.v1.ListActivityRe
    * @generated from field: n0x.common.v2.PageRequest page = 7;
    */
   page?: PageRequest | undefined;
+
+  /**
+   * Requires agent.manage permission (agent.read alone is insufficient); populates ActivityEntry.usage.diagnostics.
+   *
+   * @generated from field: bool include_diagnostics = 8;
+   */
+  includeDiagnostics: boolean;
 };
 
 /**
@@ -4875,6 +5026,13 @@ export declare type GetActivityRequest = Message$1<"n0x.agent.v1.GetActivityRequ
    * @generated from field: string activity_id = 3;
    */
   activityId: string;
+
+  /**
+   * Requires agent.manage permission (agent.read alone is insufficient); populates ActivityEntry.usage.diagnostics.
+   *
+   * @generated from field: bool include_diagnostics = 4;
+   */
+  includeDiagnostics: boolean;
 };
 
 /**
@@ -6125,6 +6283,16 @@ export enum ToolOutcome {
 export declare const ToolOutcomeSchema: GenEnum<ToolOutcome>;
 
 /**
+ * Canonical spec_json schemas for EvidenceArtifact (<= 8192 UTF-8 bytes, strict
+ * JSON object with zero unknown keys, zero null values, zero empty/blank strings
+ * except where explicitly noted, canonical camelCase ProtoJSON spelling matching
+ * x-console/frontend/src/agent/canvas/types.ts).
+ * EvidenceArtifact records are strictly server-constructed and MUST contain ZERO
+ * secrets, credentials, or tokens anywhere in spec_json (including NOTE.text and
+ * embedded probe/simulation results). Never carries account_id, tenant_id,
+ * network_id, partition_id, Scope, thread_id, or turn_id. IDs are <= 512 chars
+ * with no whitespace or ASCII control characters.
+ *
  * @generated from enum n0x.agent.v1.EvidenceArtifactKind
  */
 export enum EvidenceArtifactKind {
@@ -6134,51 +6302,105 @@ export enum EvidenceArtifactKind {
   UNSPECIFIED = 0,
 
   /**
+   * v1.0.1 baseline spec_json: {"nodeIds": string[] (1..64), "metric": MetricName,
+   * "range": "1h"|"6h"|"24h"|"7d"|"30d"|RangeName|RangeInt, "compare"?: bool}.
+   * v1.1.0 additive extension (requires console >= v1.1.0 parser): allows "nodeIds"
+   * 0..64 (omitted or [] for tenant-wide) and optional "workloadIds"?: string[] (0..64).
+   * Timestamp anchoring uses EvidenceArtifact.created_at (NEVER inside spec_json).
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_METRIC_SERIES = 1;
    */
   METRIC_SERIES = 1,
 
   /**
+   * v1.0.1 baseline spec_json: {"nodeIds": string[] (1..64), "metric": MetricName,
+   * "range": Range, "compare"?: bool}.
+   * v1.1.0 additive extension (requires console >= v1.1.0 parser): allows "nodeIds"
+   * 0..64 (omitted or [] for tenant-wide) and optional "workloadIds"?: string[] (0..64).
+   * compare is strictly boolean; timestamp anchoring uses EvidenceArtifact.created_at.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_METRIC_COMPARISON = 2;
    */
   METRIC_COMPARISON = 2,
 
   /**
+   * spec_json: {"nodeId": string}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_NODE_DETAIL = 3;
    */
   NODE_DETAIL = 3,
 
   /**
+   * spec_json: {"nodeIds": string[] (0..64), "range": Range,
+   * "protocol": "any"|"tcp"|"udp"|"icmp", "appProto"?: string,
+   * "scope"?: "all"|"overlay"|"host", "port"?: int (1..65535)}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_TRAFFIC_FLOWS = 4;
    */
   TRAFFIC_FLOWS = 4,
 
   /**
+   * spec_json: {"sourceIdentityId": string, "targetIdentityId": string,
+   * "protocol": "TCP"|"UDP"|"ICMP"|ProtocolInt,
+   * "port": int (REQUIRED 1..65535 for TCP/UDP; MUST be 0 or omitted for ICMP),
+   * "timeoutMs"?: int (1..10000), "probeId"?: string,
+   * "verdict"?: "REACHABLE"|"BLOCKED"|"TIMEOUT"|"INCONCLUSIVE"|"UNSPECIFIED"|VerdictInt,
+   * "rttMs"?: number (>=0), "detail"?: string (<=1024), "completedAt"?: ISO8601 (<=48),
+   * "appliedRevision"?: string|int (>=1), "firewallReason"?: string (<=512),
+   * "denialEventId"?: string,
+   * "enforcementPoints"?: [{"identityId"?, "kind"?, "status"?, "confirmedAt"?, "detail"?}] (0..64),
+   * "samples"?: [{"verdict"?, "rttMs"?}] (0..16)}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_CONNECTIVITY_PROBE = 5;
    */
   CONNECTIVITY_PROBE = 5,
 
   /**
+   * v1.0.1 baseline spec_json: {"actionId"?: string, "proposalId"?: string,
+   * "receiptId"?: string, "changeId"?: string} (requires at least one ID).
+   * v1.1.0 additive extension (requires console >= v1.1.0 parser): revision pair
+   * {"beforeRevision": uint64|string, "afterRevision": uint64|string}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_POLICY_DIFF = 6;
    */
   POLICY_DIFF = 6,
 
   /**
+   * v1.0.1 baseline spec_json: either ref form {"actionId"?: string, "proposalId"?: string}
+   * (requires actionId or proposalId), or pair form {"actionId"?: string,
+   * "proposalId"?: string, "sourceIdentityId": string, "targetIdentityId": string,
+   * "protocol": "any"|"ANY"|"TCP"|"UDP"|"ICMP"|ProtocolInt,
+   * "port": int (REQUIRED 1..65535 for TCP/UDP; MUST be 0 or omitted for ICMP/ANY),
+   * "action": "allow"|"deny"}.
+   * v1.1.0 additive extension (requires console >= v1.1.0 parser): optional per-probe
+   * "results"?: [{"probeId"?, "sourceIdentityId"?, "targetIdentityId"?, "protocol"?,
+   * "port"?, "allowed": bool, "matchingPolicyIds"?: string[], "reason"?: string}].
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_POLICY_SIMULATION = 7;
    */
   POLICY_SIMULATION = 7,
 
   /**
+   * spec_json: {"nodeIds": string[] (0..64; [] for tenant topology)}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_TOPOLOGY = 8;
    */
   TOPOLOGY = 8,
 
   /**
+   * spec_json: {"nodeIds": string[] (0..64), "kinds": string[] (0..64),
+   * "from"?: ISO8601 (<=48), "minLevel"?: "info"|"warn"|"error",
+   * "contains"?: string (<=120),
+   * "highlights"?: [{"pattern": string (<=80), "color": "error"|"warn"|"ok"|"info"|"brand",
+   * "label"?: string (<=40)}] (0..6)}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_EVENT_LOG = 9;
    */
   EVENT_LOG = 9,
 
   /**
+   * spec_json: {"nodeIds": string[] (0..64), "metric"?: "" | MetricName}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_ALERTS = 10;
    */
   ALERTS = 10,
@@ -6186,22 +6408,36 @@ export enum EvidenceArtifactKind {
   /**
    * QUERY_VIEW reads strictly OPERATION_KIND_READ operations within tenant scope.
    * spec_json never carries account_id, tenant_id, network_id, partition_id, or Scope.
+   * spec_json: {"operation": "ListNodes"|"ListWorkloads"|"ListIdentities"|"ListEvents"|"ListPolicies",
+   * "request": {"nodeIds"?: string[] (0..64), "pageSize"?: int (1..100)},
+   * "columns": string[] (0..24)}.
    *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_QUERY_VIEW = 11;
    */
   QUERY_VIEW = 11,
 
   /**
+   * spec_json: {"text": string (<=8192), "tone"?: "info"|"warning"}.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_NOTE = 12;
    */
   NOTE = 12,
 
   /**
+   * spec_json: {"viz": "timeseries"|"area"|"bar"|"horizontal_bar"|"donut"|"stat"|"table"|"sankey",
+   * "queries": DataQuery[] (1..4 strict n0x.observability.v1.DataQuery JSON objects),
+   * "options"?: {"height"?: int (160..560)}}.
+   * v1.0.1 baseline accepts v1.0.1 DataQuery fields; v1.1.0 additive extensions
+   * ("workloadIds", "tenantWide") require console >= v1.1.0 parser support.
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_DATA_PANEL = 13;
    */
   DATA_PANEL = 13,
 
   /**
+   * spec_json: {"actionId"?: string, "proposalId"?: string, "receiptId"?: string}
+   * (requires receiptId or actionId).
+   *
    * @generated from enum value: EVIDENCE_ARTIFACT_KIND_EXECUTION_RECEIPT = 14;
    */
   EXECUTION_RECEIPT = 14,
@@ -6316,6 +6552,18 @@ export declare const AgentChatService: GenService<{
     methodKind: "unary";
     input: typeof SendMessageRequestSchema;
     output: typeof SendMessageResponseSchema;
+  },
+  /**
+   * Owner-only cancellation of an in-flight active turn on a private thread (M5).
+   * Returns NotFound for non-owners or account/tenant scope mismatches, and is
+   * idempotent on already-finished turns.
+   *
+   * @generated from rpc n0x.agent.v1.AgentChatService.CancelTurn
+   */
+  cancelTurn: {
+    methodKind: "unary";
+    input: typeof CancelTurnRequestSchema;
+    output: typeof CancelTurnResponseSchema;
   },
   /**
    * @generated from rpc n0x.agent.v1.AgentChatService.WatchThread
