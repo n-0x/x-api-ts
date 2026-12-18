@@ -334,6 +334,26 @@ export declare type AuthorityGrant = Message<"n0x.signed.v1.AuthorityGrant"> & {
    * @generated from field: int64 expires_at = 15;
    */
   expiresAt: bigint;
+
+  /**
+   * Authority-signed Merkle root (32-byte SHA-256) committing the set of
+   * (incarnation_id, node_config_hash) leaves for every projected
+   * NodeConfigDocument of this config_revision (FINAL-AUDIT-V2 T1-F01). Absent
+   * on grants issued before Merkle commitments; verifiers must then fall back
+   * to the existing config_hash anchoring.
+   *
+   * @generated from field: bytes projected_merkle_root = 16;
+   */
+  projectedMerkleRoot: Uint8Array;
+
+  /**
+   * controlmesh instance that owns the scope when the grant is emitted
+   * (FINAL-AUDIT-V2 T2B-F05). Binds OwnerInstance inside the authority-signed
+   * grant instead of an unsigned wire header. Empty on legacy grants.
+   *
+   * @generated from field: string owner_instance = 17;
+   */
+  ownerInstance: string;
 };
 
 /**
@@ -472,6 +492,16 @@ export declare type NodeConfigEnvelope = Message<"n0x.signed.v1.NodeConfigEnvelo
    * @generated from field: int64 expires_at = 10;
    */
   expiresAt: bigint;
+
+  /**
+   * Inclusion proof, ordered leaf to root, showing that
+   * (incarnation_id, node_config_hash) is committed by the embedded
+   * AuthorityGrant.projected_merkle_root (FINAL-AUDIT-V2 T1-F01). Empty when
+   * the grant carries no projected_merkle_root.
+   *
+   * @generated from field: repeated n0x.signed.v1.MerkleProofStep merkle_proof = 11;
+   */
+  merkleProof: MerkleProofStep[];
 };
 
 /**
@@ -479,6 +509,34 @@ export declare type NodeConfigEnvelope = Message<"n0x.signed.v1.NodeConfigEnvelo
  * Use `create(NodeConfigEnvelopeSchema)` to create a new message.
  */
 export declare const NodeConfigEnvelopeSchema: GenMessage<NodeConfigEnvelope>;
+
+/**
+ * One sibling hash on the path from a projected-config leaf to the Merkle root.
+ *
+ * @generated from message n0x.signed.v1.MerkleProofStep
+ */
+export declare type MerkleProofStep = Message<"n0x.signed.v1.MerkleProofStep"> & {
+  /**
+   * 32-byte SHA-256 hash of the sibling node.
+   *
+   * @generated from field: bytes sibling_hash = 1;
+   */
+  siblingHash: Uint8Array;
+
+  /**
+   * True when the sibling is the left child, so the running hash is the right
+   * operand when combining; false when the sibling is the right child.
+   *
+   * @generated from field: bool sibling_is_left = 2;
+   */
+  siblingIsLeft: boolean;
+};
+
+/**
+ * Describes the message n0x.signed.v1.MerkleProofStep.
+ * Use `create(MerkleProofStepSchema)` to create a new message.
+ */
+export declare const MerkleProofStepSchema: GenMessage<MerkleProofStep>;
 
 /**
  * @generated from message n0x.signed.v1.ActivationChallenge

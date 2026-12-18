@@ -491,7 +491,8 @@ export declare type DataQuery = Message<"n0x.observability.v1.DataQuery"> & {
   name: string;
 
   /**
-   * flows, metrics, logs, events, or nodes.
+   * flows, metrics, logs, events, or nodes. The events source requires the
+   * events.read permission in addition to nodes.read.
    *
    * @generated from field: string source = 3;
    */
@@ -1210,6 +1211,9 @@ export declare const ObservabilityService: GenService<{
   },
   /**
    * Executes declarative time series, chart, bandwidth, throughput, top talkers, event log, and topology queries.
+   * The operation permission is nodes.read. A DataQuery whose source is events
+   * additionally requires events.read, which the server checks per query
+   * (FINAL-AUDIT-V2 T2B-F04).
    *
    * @generated from rpc n0x.observability.v1.ObservabilityService.ExecuteDataQuery
    */

@@ -866,6 +866,66 @@ export declare type RenewIdentityCredentialsResponse = Message<"n0x.identities.v
 export declare const RenewIdentityCredentialsResponseSchema: GenMessage<RenewIdentityCredentialsResponse>;
 
 /**
+ * @generated from message n0x.identities.v1.RenewServiceAccountSVIDRequest
+ */
+export declare type RenewServiceAccountSVIDRequest = Message<"n0x.identities.v1.RenewServiceAccountSVIDRequest"> & {
+  /**
+   * @generated from field: string account_id = 1;
+   */
+  accountId: string;
+
+  /**
+   * @generated from field: string tenant_id = 2;
+   */
+  tenantId: string;
+
+  /**
+   * Must match the authenticated service-account mTLS identity. Recheck
+   * current state and account expiration; no bootstrap secret is reused.
+   *
+   * @generated from field: string identity_id = 3;
+   */
+  identityId: string;
+
+  /**
+   * @generated from field: string certificate_signing_request_pem = 4;
+   */
+  certificateSigningRequestPem: string;
+
+  /**
+   * @generated from field: string request_id = 5;
+   */
+  requestId: string;
+
+  /**
+   * @generated from field: string reason = 6;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message n0x.identities.v1.RenewServiceAccountSVIDRequest.
+ * Use `create(RenewServiceAccountSVIDRequestSchema)` to create a new message.
+ */
+export declare const RenewServiceAccountSVIDRequestSchema: GenMessage<RenewServiceAccountSVIDRequest>;
+
+/**
+ * @generated from message n0x.identities.v1.RenewServiceAccountSVIDResponse
+ */
+export declare type RenewServiceAccountSVIDResponse = Message<"n0x.identities.v1.RenewServiceAccountSVIDResponse"> & {
+  /**
+   * @generated from field: n0x.identities.v1.IdentityCredentials credentials = 1;
+   */
+  credentials?: IdentityCredentials | undefined;
+};
+
+/**
+ * Describes the message n0x.identities.v1.RenewServiceAccountSVIDResponse.
+ * Use `create(RenewServiceAccountSVIDResponseSchema)` to create a new message.
+ */
+export declare const RenewServiceAccountSVIDResponseSchema: GenMessage<RenewServiceAccountSVIDResponse>;
+
+/**
  * @generated from message n0x.identities.v1.ReissueBootstrapSecretRequest
  */
 export declare type ReissueBootstrapSecretRequest = Message<"n0x.identities.v1.ReissueBootstrapSecretRequest"> & {
@@ -1924,6 +1984,18 @@ export declare const IdentitiesService: GenService<{
     methodKind: "unary";
     input: typeof RenewIdentityCredentialsRequestSchema;
     output: typeof RenewIdentityCredentialsResponseSchema;
+  },
+  /**
+   * FINAL-AUDIT-V2 W1-P07: renews the SVID of a service account using its
+   * current mTLS identity; never accepts an expired certificate. Service
+   * accounts only; node identities keep using RenewIdentityCredentials.
+   *
+   * @generated from rpc n0x.identities.v1.IdentitiesService.RenewServiceAccountSVID
+   */
+  renewServiceAccountSVID: {
+    methodKind: "unary";
+    input: typeof RenewServiceAccountSVIDRequestSchema;
+    output: typeof RenewServiceAccountSVIDResponseSchema;
   },
   /**
    * ADR 0025 D6/D10: recovery after offline credentials expire. Human tenant

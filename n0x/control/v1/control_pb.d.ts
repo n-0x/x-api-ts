@@ -5,6 +5,7 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { NodeDiagnosticsQuery, NodeFlowsQuery, NodeFlowTapQuery, NodeLogsQuery, NodeMetricsQuery, NodeProbeQuery, NodeReport } from "../../signed/v1/signed_pb.js";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { ListeningPort, RegisterWorkloadFromHostRequest as RegisterWorkloadFromHostRequest$1, RegisterWorkloadFromHostResponse as RegisterWorkloadFromHostResponse$1 } from "../../workloads/v1/workloads_pb.js";
 import type { AdmitResult, AdmitWorkloadOfferRequest as AdmitWorkloadOfferRequest$1, AdmitWorkloadOfferResponse as AdmitWorkloadOfferResponse$1, RenewWorkloadOfferRequest as RenewWorkloadOfferRequest$1, RenewWorkloadOfferResponse as RenewWorkloadOfferResponse$1 } from "../../connectivity/v1/connectivity_pb.js";
 import type { Alert, Rule } from "../../alerts/v1/alerts_pb.js";
@@ -448,6 +449,16 @@ export declare type ObservationView = Message<"n0x.control.v1.ObservationView"> 
    * @generated from field: bool ready = 14;
    */
   ready: boolean;
+
+  /**
+   * Last time the controller received any authenticated contact (report,
+   * lease renewal or observation) from this incarnation. Decoupled from
+   * observed_at, fresh and ready, which keep their existing semantics
+   * (FINAL-AUDIT-V2 T3-P2). Absent when no contact has been recorded.
+   *
+   * @generated from field: google.protobuf.Timestamp last_contact_at = 15;
+   */
+  lastContactAt?: Timestamp | undefined;
 
   /**
    * @generated from field: n0x.control.v1.FlowTelemetry telemetry = 50;
