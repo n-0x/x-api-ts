@@ -50,6 +50,72 @@ export declare type Operation = Message<"n0x.catalog.v1.Operation"> & {
    * @generated from field: n0x.catalog.v1.AutoClass auto_class = 4;
    */
   autoClass: AutoClass;
+
+  /**
+   * --- Metadatos v2 (n0x.agent.v2). Aditivos: los consumidores v1 los ignoran.
+   * CI los exige en los servicios n0x.agent.v2 (AGENT_V2_SERVICES en
+   * scripts/check-catalog.mjs); en los demas servicios son opcionales durante el
+   * despliegue por fases y, si aparecen, se validan igual.
+   * Dominio de capacidad de la operacion; debe coincidir con el del servicio.
+   *
+   * @generated from field: n0x.catalog.v1.CapabilityDomain domain = 5;
+   */
+  domain: CapabilityDomain;
+
+  /**
+   * Clase de riesgo; UNSPECIFIED se trata como EXCLUDED (fail-closed).
+   *
+   * @generated from field: n0x.catalog.v1.RiskClass risk_class = 6;
+   */
+  riskClass: RiskClass;
+
+  /**
+   * El servidor sabe producir el inverso exacto (ActionUndo) tras ejecutarla.
+   *
+   * @generated from field: bool reversible = 7;
+   */
+  reversible: boolean;
+
+  /**
+   * La peticion o la respuesta lleva material secreto en claro. Solo en
+   * PERSON_ONLY o EXCLUDED.
+   *
+   * @generated from field: bool secret_bearing = 8;
+   */
+  secretBearing: boolean;
+
+  /**
+   * Invariante de seguridad que ninguna politica del agente levanta: kill
+   * switch, autoescalada de permisos, aprobaciones, bloqueos de proteccion y
+   * emision de secretos en claro. Solo en PERSON_ONLY.
+   *
+   * @generated from field: bool human_only_invariant = 9;
+   */
+  humanOnlyInvariant: boolean;
+
+  /**
+   * Como deriva el servidor el ambito de la peticion.
+   *
+   * @generated from field: n0x.catalog.v1.ScopeExtractor scope_extractor = 10;
+   */
+  scopeExtractor: ScopeExtractor;
+
+  /**
+   * Ruta opcional del campo de la peticion que identifica el objetivo, por
+   * ejemplo "workload_id", "incarnation_id", "policy_id" o "rule.rule_id".
+   * CI comprueba que la ruta existe en el mensaje de peticion.
+   *
+   * @generated from field: string target_id_field = 11;
+   */
+  targetIdField: string;
+
+  /**
+   * Valor por defecto de doble aprobacion (4-eyes) cuando la operacion acaba
+   * como Action pendiente; AgentPolicy o PermissionScope pueden endurecerlo.
+   *
+   * @generated from field: bool default_require_four_eyes = 12;
+   */
+  defaultRequireFourEyes: boolean;
 };
 
 /**
@@ -162,6 +228,188 @@ export enum AutoClass {
  * Describes the enum n0x.catalog.v1.AutoClass.
  */
 export declare const AutoClassSchema: GenEnum<AutoClass>;
+
+/**
+ * Dominio de capacidad del agente v2 (n0x.agent.v2.AgentPolicy). Agrupa los
+ * servicios expuestos en siete dominios que el administrador concede por
+ * separado. UNSPECIFIED se trata como fuera de todo dominio (OFF).
+ *
+ * @generated from enum n0x.catalog.v1.CapabilityDomain
+ */
+export enum CapabilityDomain {
+  /**
+   * @generated from enum value: CAPABILITY_DOMAIN_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * n0x.policy.v1.NetworkPolicyService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_NETWORK_POLICIES = 1;
+   */
+  NETWORK_POLICIES = 1,
+
+  /**
+   * n0x.workloads.v1.WorkloadsService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_WORKLOADS = 2;
+   */
+  WORKLOADS = 2,
+
+  /**
+   * n0x.authority.v1.ResourceService, n0x.workloads.v2.EnforcementPointsService
+   * y n0x.authority.v1.TenantService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_NODES = 3;
+   */
+  NODES = 3,
+
+  /**
+   * n0x.identities.v1.IdentitiesService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_IDENTITIES_GROUPS = 4;
+   */
+  IDENTITIES_GROUPS = 4,
+
+  /**
+   * n0x.alerts.v1.AlertService, n0x.observability.v1.ObservabilityService,
+   * n0x.observability.v2.ObservabilityQueryService, n0x.metrics.v1.MetricsService
+   * y n0x.events.v1.EventsService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_ALERTS_DASHBOARDS = 5;
+   */
+  ALERTS_DASHBOARDS = 5,
+
+  /**
+   * n0x.authority.v1.IamService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_IAM_ACCESS = 6;
+   */
+  IAM_ACCESS = 6,
+
+  /**
+   * n0x.agent.v2.AgentService y n0x.agent.v2.AgentChatService.
+   *
+   * @generated from enum value: CAPABILITY_DOMAIN_AGENT_AUTOMATIONS = 7;
+   */
+  AGENT_AUTOMATIONS = 7,
+}
+
+/**
+ * Describes the enum n0x.catalog.v1.CapabilityDomain.
+ */
+export declare const CapabilityDomainSchema: GenEnum<CapabilityDomain>;
+
+/**
+ * Clase de riesgo v2 de una operacion. Los consumidores tratan UNSPECIFIED
+ * como EXCLUDED (fail-closed). Ningun AgentPolicy, PermissionScope ni
+ * OperationOverride rebaja la clase declarada aqui.
+ *
+ * @generated from enum n0x.catalog.v1.RiskClass
+ */
+export enum RiskClass {
+  /**
+   * @generated from enum value: RISK_CLASS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * No cambia estado. Exclusiva de OPERATION_KIND_READ.
+   *
+   * @generated from enum value: RISK_CLASS_READ_ONLY = 1;
+   */
+  READ_ONLY = 1,
+
+  /**
+   * Mutacion con simulador determinista (overlay + blast radius). Exige
+   * auto_class AUTO_CLASS_SIMULATABLE_POLICY_MUTATION.
+   *
+   * @generated from enum value: RISK_CLASS_SIMULATABLE = 2;
+   */
+  SIMULATABLE = 2,
+
+  /**
+   * Mutacion acotada de configuracion, etiquetas, borradores o contabilidad
+   * del agente, sin simulador de trafico.
+   *
+   * @generated from enum value: RISK_CLASS_REVERSIBLE = 3;
+   */
+  REVERSIBLE = 3,
+
+  /**
+   * Mutacion destructiva, de alto impacto o que concede capacidades.
+   *
+   * @generated from enum value: RISK_CLASS_CRITICAL = 4;
+   */
+  CRITICAL = 4,
+
+  /**
+   * Fuera del agente. Exigida en OPERATION_KIND_EXCLUDED.
+   *
+   * @generated from enum value: RISK_CLASS_EXCLUDED = 5;
+   */
+  EXCLUDED = 5,
+}
+
+/**
+ * Describes the enum n0x.catalog.v1.RiskClass.
+ */
+export declare const RiskClassSchema: GenEnum<RiskClass>;
+
+/**
+ * Como deriva el servidor el ambito (cuenta, tenant y objetivo) de una
+ * peticion para compararlo con los PermissionScope del agente v2.
+ * UNSPECIFIED se trata como NONE: no hay ambito demostrable y ninguna
+ * concesion acotada aplica.
+ *
+ * @generated from enum n0x.catalog.v1.ScopeExtractor
+ */
+export enum ScopeExtractor {
+  /**
+   * @generated from enum value: SCOPE_EXTRACTOR_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * La peticion lleva account_id y tenant_id de forma directa.
+   *
+   * @generated from enum value: SCOPE_EXTRACTOR_TENANT_DIRECT = 1;
+   */
+  TENANT_DIRECT = 1,
+
+  /**
+   * El tenant y los objetivos salen del cuerpo de la politica (selectores).
+   *
+   * @generated from enum value: SCOPE_EXTRACTOR_POLICY_PAYLOAD = 2;
+   */
+  POLICY_PAYLOAD = 2,
+
+  /**
+   * Recurso IAM con tenant propio (rol, binding, cuenta de servicio, clave).
+   *
+   * @generated from enum value: SCOPE_EXTRACTOR_IAM_TENANT_RESOURCE = 3;
+   */
+  IAM_TENANT_RESOURCE = 3,
+
+  /**
+   * El servidor resuelve el tenant propietario del objetivo por lookup.
+   *
+   * @generated from enum value: SCOPE_EXTRACTOR_LOOKUP_TENANT_OWNERSHIP = 4;
+   */
+  LOOKUP_TENANT_OWNERSHIP = 4,
+
+  /**
+   * Sin ambito por tenant; solo concesiones sin selector pueden cubrirla.
+   *
+   * @generated from enum value: SCOPE_EXTRACTOR_NONE = 5;
+   */
+  NONE = 5,
+}
+
+/**
+ * Describes the enum n0x.catalog.v1.ScopeExtractor.
+ */
+export declare const ScopeExtractorSchema: GenEnum<ScopeExtractor>;
 
 /**
  * Rango 50000-99999: uso interno de una organizacion (descriptor.proto).

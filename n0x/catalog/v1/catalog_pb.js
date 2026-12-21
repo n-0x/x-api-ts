@@ -9,7 +9,7 @@ import { file_google_protobuf_descriptor } from "@bufbuild/protobuf/wkt";
  * Describes the file n0x/catalog/v1/catalog.proto.
  */
 export const file_n0x_catalog_v1_catalog = /*@__PURE__*/
-  fileDesc("ChxuMHgvY2F0YWxvZy92MS9jYXRhbG9nLnByb3RvEg5uMHguY2F0YWxvZy52MSKMAQoJT3BlcmF0aW9uEisKBGtpbmQYASABKA4yHS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25LaW5kEhIKCnBlcm1pc3Npb24YAiABKAkSDwoHc3VtbWFyeRgDIAEoCRItCgphdXRvX2NsYXNzGAQgASgOMhkubjB4LmNhdGFsb2cudjEuQXV0b0NsYXNzKr0BCg1PcGVyYXRpb25LaW5kEh4KGk9QRVJBVElPTl9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTT1BFUkFUSU9OX0tJTkRfUkVBRBABEhsKF09QRVJBVElPTl9LSU5EX0dPVkVSTkVEEAISGQoVT1BFUkFUSU9OX0tJTkRfRUZGRUNUEAMSHgoaT1BFUkFUSU9OX0tJTkRfUEVSU09OX09OTFkQBBIbChdPUEVSQVRJT05fS0lORF9FWENMVURFRBAFKqgBCglBdXRvQ2xhc3MSGgoWQVVUT19DTEFTU19VTlNQRUNJRklFRBAAEioKJkFVVE9fQ0xBU1NfU0lNVUxBVEFCTEVfUE9MSUNZX01VVEFUSU9OEAESKQolQVVUT19DTEFTU19SRVZFUlNJQkxFX0NPTkZJR19NVVRBVElPThACEigKJEFVVE9fQ0xBU1NfTk9OX1NJTVVMQVRBQkxFX0hJR0hfUklTSxADOlkKCW9wZXJhdGlvbhIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGJaMAyABKAsyGS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25SCW9wZXJhdGlvbkIvWi1naXRodWIuY29tL24tMHgveC1hcGktZ28vY2F0YWxvZy92MTtjYXRhbG9ndjFiBnByb3RvMw", [file_google_protobuf_descriptor]);
+  fileDesc("ChxuMHgvY2F0YWxvZy92MS9jYXRhbG9nLnByb3RvEg5uMHguY2F0YWxvZy52MSKsAwoJT3BlcmF0aW9uEisKBGtpbmQYASABKA4yHS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25LaW5kEhIKCnBlcm1pc3Npb24YAiABKAkSDwoHc3VtbWFyeRgDIAEoCRItCgphdXRvX2NsYXNzGAQgASgOMhkubjB4LmNhdGFsb2cudjEuQXV0b0NsYXNzEjAKBmRvbWFpbhgFIAEoDjIgLm4weC5jYXRhbG9nLnYxLkNhcGFiaWxpdHlEb21haW4SLQoKcmlza19jbGFzcxgGIAEoDjIZLm4weC5jYXRhbG9nLnYxLlJpc2tDbGFzcxISCgpyZXZlcnNpYmxlGAcgASgIEhYKDnNlY3JldF9iZWFyaW5nGAggASgIEhwKFGh1bWFuX29ubHlfaW52YXJpYW50GAkgASgIEjcKD3Njb3BlX2V4dHJhY3RvchgKIAEoDjIeLm4weC5jYXRhbG9nLnYxLlNjb3BlRXh0cmFjdG9yEhcKD3RhcmdldF9pZF9maWVsZBgLIAEoCRIhChlkZWZhdWx0X3JlcXVpcmVfZm91cl9leWVzGAwgASgIKr0BCg1PcGVyYXRpb25LaW5kEh4KGk9QRVJBVElPTl9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTT1BFUkFUSU9OX0tJTkRfUkVBRBABEhsKF09QRVJBVElPTl9LSU5EX0dPVkVSTkVEEAISGQoVT1BFUkFUSU9OX0tJTkRfRUZGRUNUEAMSHgoaT1BFUkFUSU9OX0tJTkRfUEVSU09OX09OTFkQBBIbChdPUEVSQVRJT05fS0lORF9FWENMVURFRBAFKqgBCglBdXRvQ2xhc3MSGgoWQVVUT19DTEFTU19VTlNQRUNJRklFRBAAEioKJkFVVE9fQ0xBU1NfU0lNVUxBVEFCTEVfUE9MSUNZX01VVEFUSU9OEAESKQolQVVUT19DTEFTU19SRVZFUlNJQkxFX0NPTkZJR19NVVRBVElPThACEigKJEFVVE9fQ0xBU1NfTk9OX1NJTVVMQVRBQkxFX0hJR0hfUklTSxADKrgCChBDYXBhYmlsaXR5RG9tYWluEiEKHUNBUEFCSUxJVFlfRE9NQUlOX1VOU1BFQ0lGSUVEEAASJgoiQ0FQQUJJTElUWV9ET01BSU5fTkVUV09SS19QT0xJQ0lFUxABEh8KG0NBUEFCSUxJVFlfRE9NQUlOX1dPUktMT0FEUxACEhsKF0NBUEFCSUxJVFlfRE9NQUlOX05PREVTEAMSJwojQ0FQQUJJTElUWV9ET01BSU5fSURFTlRJVElFU19HUk9VUFMQBBInCiNDQVBBQklMSVRZX0RPTUFJTl9BTEVSVFNfREFTSEJPQVJEUxAFEiAKHENBUEFCSUxJVFlfRE9NQUlOX0lBTV9BQ0NFU1MQBhInCiNDQVBBQklMSVRZX0RPTUFJTl9BR0VOVF9BVVRPTUFUSU9OUxAHKqoBCglSaXNrQ2xhc3MSGgoWUklTS19DTEFTU19VTlNQRUNJRklFRBAAEhgKFFJJU0tfQ0xBU1NfUkVBRF9PTkxZEAESGgoWUklTS19DTEFTU19TSU1VTEFUQUJMRRACEhkKFVJJU0tfQ0xBU1NfUkVWRVJTSUJMRRADEhcKE1JJU0tfQ0xBU1NfQ1JJVElDQUwQBBIXChNSSVNLX0NMQVNTX0VYQ0xVREVEEAUq6AEKDlNjb3BlRXh0cmFjdG9yEh8KG1NDT1BFX0VYVFJBQ1RPUl9VTlNQRUNJRklFRBAAEiEKHVNDT1BFX0VYVFJBQ1RPUl9URU5BTlRfRElSRUNUEAESIgoeU0NPUEVfRVhUUkFDVE9SX1BPTElDWV9QQVlMT0FEEAISJwojU0NPUEVfRVhUUkFDVE9SX0lBTV9URU5BTlRfUkVTT1VSQ0UQAxIrCidTQ09QRV9FWFRSQUNUT1JfTE9PS1VQX1RFTkFOVF9PV05FUlNISVAQBBIYChRTQ09QRV9FWFRSQUNUT1JfTk9ORRAFOlkKCW9wZXJhdGlvbhIeLmdvb2dsZS5wcm90b2J1Zi5NZXRob2RPcHRpb25zGJaMAyABKAsyGS5uMHguY2F0YWxvZy52MS5PcGVyYXRpb25SCW9wZXJhdGlvbkIvWi1naXRodWIuY29tL24tMHgveC1hcGktZ28vY2F0YWxvZy92MTtjYXRhbG9ndjFiBnByb3RvMw", [file_google_protobuf_descriptor]);
 
 /**
  * Describes the message n0x.catalog.v1.Operation.
@@ -48,6 +48,55 @@ export const AutoClassSchema = /*@__PURE__*/
  */
 export const AutoClass = /*@__PURE__*/
   tsEnum(AutoClassSchema);
+
+/**
+ * Describes the enum n0x.catalog.v1.CapabilityDomain.
+ */
+export const CapabilityDomainSchema = /*@__PURE__*/
+  enumDesc(file_n0x_catalog_v1_catalog, 2);
+
+/**
+ * Dominio de capacidad del agente v2 (n0x.agent.v2.AgentPolicy). Agrupa los
+ * servicios expuestos en siete dominios que el administrador concede por
+ * separado. UNSPECIFIED se trata como fuera de todo dominio (OFF).
+ *
+ * @generated from enum n0x.catalog.v1.CapabilityDomain
+ */
+export const CapabilityDomain = /*@__PURE__*/
+  tsEnum(CapabilityDomainSchema);
+
+/**
+ * Describes the enum n0x.catalog.v1.RiskClass.
+ */
+export const RiskClassSchema = /*@__PURE__*/
+  enumDesc(file_n0x_catalog_v1_catalog, 3);
+
+/**
+ * Clase de riesgo v2 de una operacion. Los consumidores tratan UNSPECIFIED
+ * como EXCLUDED (fail-closed). Ningun AgentPolicy, PermissionScope ni
+ * OperationOverride rebaja la clase declarada aqui.
+ *
+ * @generated from enum n0x.catalog.v1.RiskClass
+ */
+export const RiskClass = /*@__PURE__*/
+  tsEnum(RiskClassSchema);
+
+/**
+ * Describes the enum n0x.catalog.v1.ScopeExtractor.
+ */
+export const ScopeExtractorSchema = /*@__PURE__*/
+  enumDesc(file_n0x_catalog_v1_catalog, 4);
+
+/**
+ * Como deriva el servidor el ambito (cuenta, tenant y objetivo) de una
+ * peticion para compararlo con los PermissionScope del agente v2.
+ * UNSPECIFIED se trata como NONE: no hay ambito demostrable y ninguna
+ * concesion acotada aplica.
+ *
+ * @generated from enum n0x.catalog.v1.ScopeExtractor
+ */
+export const ScopeExtractor = /*@__PURE__*/
+  tsEnum(ScopeExtractorSchema);
 
 /**
  * Rango 50000-99999: uso interno de una organizacion (descriptor.proto).
